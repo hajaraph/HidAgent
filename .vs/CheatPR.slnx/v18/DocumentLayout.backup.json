@@ -1,0 +1,38 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Games\\Recoil\\CheatPR\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8E3C8897-5399-462A-807F-EBCB649F7AFF}|CheatPR.vcxproj|D:\\Games\\Recoil\\CheatPR\\CheatPR.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{8E3C8897-5399-462A-807F-EBCB649F7AFF}|CheatPR.vcxproj|solutionrelative:CheatPR.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CheatPR.cpp",
+              "DocumentMoniker": "D:\\Games\\Recoil\\CheatPR\\CheatPR.cpp",
+              "RelativeDocumentMoniker": "CheatPR.cpp",
+              "ToolTip": "D:\\Games\\Recoil\\CheatPR\\CheatPR.cpp",
+              "RelativeToolTip": "CheatPR.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-11-28T18:53:04.759Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

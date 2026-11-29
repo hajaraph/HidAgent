@@ -1,0 +1,142 @@
+<NavigationView xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                x:Name="Navigation" RequestedTheme="Dark" PaneTitle="HidAgent"
+                IsSettingsVisible="False" IsBackButtonVisible="Collapsed"
+                IsPaneOpen="True" OpenPaneLength="180" CompactPaneLength="48"
+                ExpandedModeThresholdWidth="700" CompactModeThresholdWidth="500"
+                Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+  <NavigationView.MenuItems>
+    <NavigationViewItem x:Name="FireMenu" Content="Tir" Tag="fire">
+      <NavigationViewItem.Icon><SymbolIcon Symbol="Play" /></NavigationViewItem.Icon>
+    </NavigationViewItem>
+    <NavigationViewItem x:Name="AimMenu" Content="Visée" Tag="aim">
+      <NavigationViewItem.Icon><SymbolIcon Symbol="Find" /></NavigationViewItem.Icon>
+    </NavigationViewItem>
+  </NavigationView.MenuItems>
+  <Grid Margin="24,12,24,20" RowSpacing="20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Spacing="4">
+      <TextBlock x:Name="PageTitle" Text="Tir" Style="{ThemeResource TitleTextBlockStyle}" />
+      <TextBlock x:Name="PageSubtitle" Text="Cadence et correction du recul."
+                 Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+    </StackPanel>
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <Grid>
+        <StackPanel x:Name="FirePage" Spacing="16">
+          <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                  BorderThickness="1" CornerRadius="8" Padding="20,16">
+            <StackPanel Spacing="8">
+              <ToggleSwitch x:Name="Multitap" Header="Activer le multitap"
+                            OffContent="Désactivé" OnContent="Activé" />
+              <TextBlock Text="Raccourci : pavé numérique 0" Style="{ThemeResource CaptionTextBlockStyle}"
+                         Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+          </Border>
+          <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                  BorderThickness="1" CornerRadius="8" Padding="20,16">
+            <ContentControl x:Name="FireSettings" HorizontalContentAlignment="Stretch">
+            <StackPanel Spacing="20">
+              <ToggleSwitch x:Name="Repeat" Header="Répétition" OffContent="Un tir par appui" OnContent="Rafale" />
+              <ContentControl x:Name="CadenceSettings" HorizontalContentAlignment="Stretch">
+              <StackPanel Spacing="4">
+                <Grid>
+                  <TextBlock Text="Cadence" />
+                  <TextBlock x:Name="CpsValue" HorizontalAlignment="Right" />
+                </Grid>
+                <Slider x:Name="Cps" Minimum="1" Maximum="100" StepFrequency="1"
+                        AutomationProperties.Name="Cadence de tir" />
+              </StackPanel>
+              </ContentControl>
+              <ToggleSwitch x:Name="Recoil" Header="Anti-recul" OffContent="Désactivé" OnContent="Activé" />
+              <ContentControl x:Name="RecoilSettings" HorizontalContentAlignment="Stretch">
+              <StackPanel Spacing="16">
+                <StackPanel Spacing="4">
+                  <Grid>
+                    <TextBlock Text="Échelle" />
+                    <TextBlock x:Name="ScaleValue" HorizontalAlignment="Right" />
+                  </Grid>
+                  <Slider x:Name="Scale" Minimum="0" Maximum="300" StepFrequency="1"
+                          AutomationProperties.Name="Échelle du recul" />
+                </StackPanel>
+                <NumberBox x:Name="Vertical" Header="Correction verticale · pas par clic à 100 %"
+                           Minimum="0" Maximum="100" SmallChange="0.1" LargeChange="1"
+                           SpinButtonPlacementMode="Inline" />
+              </StackPanel>
+              </ContentControl>
+              <StackPanel Spacing="4">
+                <Grid>
+                  <TextBlock Text="Humanisation" />
+                  <TextBlock x:Name="JitterValue" HorizontalAlignment="Right" />
+                </Grid>
+                <Slider x:Name="Jitter" Minimum="0" Maximum="30" StepFrequency="1"
+                        AutomationProperties.Name="Humanisation" />
+              </StackPanel>
+            </StackPanel>
+            </ContentControl>
+          </Border>
+        </StackPanel>
+        <StackPanel x:Name="AimPage" Spacing="16" Visibility="Collapsed">
+          <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                  BorderThickness="1" CornerRadius="8" Padding="20,16">
+            <ToggleSwitch x:Name="Aim" Header="Activer l’aim" OffContent="Désactivé" OnContent="Activé" />
+          </Border>
+          <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                  BorderThickness="1" CornerRadius="8" Padding="20,16">
+            <ContentControl x:Name="AimSettings" HorizontalContentAlignment="Stretch">
+            <StackPanel Spacing="20">
+              <ToggleSwitch x:Name="Zone" Header="Cercle de zone" OffContent="Masqué" OnContent="Visible" />
+              <StackPanel Spacing="4">
+                <Grid>
+                  <TextBlock Text="Vitesse" />
+                  <TextBlock x:Name="SpeedValue" HorizontalAlignment="Right" />
+                </Grid>
+                <Slider x:Name="Speed" Minimum="5" Maximum="100" StepFrequency="1"
+                        AutomationProperties.Name="Vitesse de visée" />
+              </StackPanel>
+              <StackPanel Spacing="4">
+                <Grid>
+                  <TextBlock Text="Zone morte" />
+                  <TextBlock x:Name="DeadzoneValue" HorizontalAlignment="Right" />
+                </Grid>
+                <Slider x:Name="Deadzone" Minimum="0" Maximum="30" StepFrequency="1"
+                        AutomationProperties.Name="Zone morte" />
+              </StackPanel>
+              <StackPanel Spacing="4">
+                <Grid>
+                  <TextBlock Text="Cadence" />
+                  <TextBlock x:Name="FpsValue" HorizontalAlignment="Right" />
+                </Grid>
+                <Slider x:Name="Fps" Minimum="0" Maximum="360" StepFrequency="1"
+                        AutomationProperties.Name="Cadence de visée" />
+              </StackPanel>
+              <ComboBox x:Name="Trigger" Header="Déclencheur" HorizontalAlignment="Stretch">
+                <ComboBoxItem Content="Clic gauche" />
+                <ComboBoxItem Content="Clic droit" />
+                <ComboBoxItem Content="Les deux boutons" />
+                <ComboBoxItem Content="Touche du clavier" />
+              </ComboBox>
+              <Button x:Name="ChooseKey" Content="Choisir une touche" HorizontalAlignment="Left" />
+            </StackPanel>
+            </ContentControl>
+          </Border>
+        </StackPanel>
+      </Grid>
+    </ScrollViewer>
+    <StackPanel Grid.Row="2" Spacing="8">
+      <TextBlock Text="Actions" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+      <StackPanel Orientation="Horizontal">
+        <Button x:Name="TestClicks" Content="Test 10 clics" Margin="0,0,8,8" />
+        <Button x:Name="Reload" Content="Recharger les réglages" Margin="0,0,8,8" />
+        <Button x:Name="Quit" Content="Quitter" Margin="0,0,0,8" />
+      </StackPanel>
+    </StackPanel>
+  </Grid>
+</NavigationView>

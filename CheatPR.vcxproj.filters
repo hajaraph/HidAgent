@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src">
+      <UniqueIdentifier>{4b1f5cc0-9d21-4a2c-8f0e-1c0a2d3e4f50}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="third_party">
+      <UniqueIdentifier>{4b1f5cc0-9d21-4a2c-8f0e-1c0a2d3e4f51}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="resources">
+      <UniqueIdentifier>{4b1f5cc0-9d21-4a2c-8f0e-1c0a2d3e4f52}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="src\aim.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\core.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\hook.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\input.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\memory.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\overlay.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\recoil.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\screen.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\target.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\ui.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="third_party\imgui\imgui.cpp"><Filter>third_party</Filter></ClCompile>
+    <ClCompile Include="third_party\imgui\imgui_draw.cpp"><Filter>third_party</Filter></ClCompile>
+    <ClCompile Include="third_party\imgui\imgui_tables.cpp"><Filter>third_party</Filter></ClCompile>
+    <ClCompile Include="third_party\imgui\imgui_widgets.cpp"><Filter>third_party</Filter></ClCompile>
+    <ClCompile Include="third_party\imgui\backends\imgui_impl_win32.cpp"><Filter>third_party</Filter></ClCompile>
+    <ClCompile Include="third_party\imgui\backends\imgui_impl_dx11.cpp"><Filter>third_party</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="framework.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="targetver.h" />
+    <ClInclude Include="src\aim.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\core.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\hook.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\input.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\memory.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\overlay.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\recoil.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\screen.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\target.h"><Filter>src</Filter></ClInclude>
+    <ClInclude Include="src\ui.h"><Filter>src</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="CheatPR.rc"><Filter>resources</Filter></ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="CheatPR.ico"><Filter>resources</Filter></Image>
+    <Image Include="small.ico"><Filter>resources</Filter></Image>
+  </ItemGroup>
+</Project>

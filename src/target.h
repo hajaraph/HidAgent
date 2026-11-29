@@ -1,0 +1,101 @@
+#pragma once
+
+#include <cstdint>
+#include <string>
+#include <vector>
+
+#include "core.h"
+#include "memory.h"
+
+namespace nr {
+
+// Matrice vue-projection du jeu, telle qu'elle est stockee en memoire (lignes de 4 flottants).
+struct Matrix4x4 {
+    float m[4][4]{};
+};
+
+struct Pt2 {
+    double x = 0;
+    double y = 0;
+};
+
+// Projette un point du monde vers l'ecran. Faux si le point est derriere la camera.
+bool worldToScreen(const Matrix4x4& matrix, double x, double y, double z, Pt2& out);
+
+// Source de cible par lecture memoire : camera du joueur local et liste d'acteurs du niveau.
+// On en sort un ecart angulaire (degres), converti en pixels par l'appelant.
+class MemoryTarget {
+public:
+    explicit MemoryTarget(const Offsets& offsets);
+
+    bool ready() const { return mem_.attached(); }
+    const std::string& lastError() const { return mem_.lastError(); }
+
+    // 0 = pas de jeu/service, 1 = protege ou injoignable, 2 = chaine utilisable.
+    int state() const { return !mem_.opened() ? 0 : !mem_.attached() ? 1 : 2; }
+
+    struct View {
+        double yaw = 0;
+        double pitch = 0;
+        double x = 0;
+        double y = 0;
+        double z = 0;
+        double fov = 90;
+    };
+
+    bool readView(View& view);
+
+    struct Target {
+        double dYaw = 0;
+        double dPitch = 0;
+        double dist = 0;
+        int scanned = 0;
+        double fov = 90;
+
+        // Renseignes quand la matrice est disponible : ecart en pixels depuis le centre.
+        bool hasPixels = false;
+        double pxX = 0;
+        double pxY = 0;
+    };
+
+    // Meilleure cible : ecart en pixels si la matrice est connue, sinon ecart angulaire.
+    bool findEnemy(Target& target);
+
+    bool readMatrix(Matrix4x4& matrix);
+
+    // Attache immediate (demarrage) : une ligne de statut, sans scan de signature.
+    std::string probe();
+
+    // Rapport hop par hop : dit precisement quel maillon casse apres un patch.
+    std::string diagnose();
+
+    struct ChainHit {
+        uint64_t gameInstance = 0;
+        uint64_t localPlayers = 0;
+        uint64_t playerController = 0;
+        uint64_t cameraManager = 0;
+        double yaw = 0;
+        double pitch = 0;
+        double fov = 0;
+    };
+
+    // Retrouve les offsets de la chaine camera par force brute, valides par une POV plausible.
+    // Evite de dependre d'un dumper externe a chaque patch.
+    std::vector<ChainHit> findCameraChain(size_t maxHits = 5);
+
+    // Retrouve la paire (level, actors) : pointeur suivi d'un compteur d'acteurs plausible.
+    bool findActorList(uint64_t& levelOffset, uint64_t& actorsOffset);
+
+private:
+    uint64_t world();
+    uint64_t chain(uint64_t offset);
+    uint64_t localPawn();
+    int localTeam();
+
+    const Offsets& offsets_;
+    Memory mem_;
+    uint64_t gWorldSlot_ = 0;
+    int64_t lastAttachTry_ = 0;
+};
+
+}  // namespace nr

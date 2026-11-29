@@ -1,0 +1,46 @@
+name: Release Windows
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*.[0-9]*.[0-9]*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-2025-vs2026
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: microsoft/setup-msbuild@v3
+        with:
+          msbuild-architecture: x64
+
+      - name: Construire l'EXE autonome
+        shell: powershell
+        run: |
+          MSBuild.exe CheatPR.vcxproj /restore /p:Configuration=Release /p:Platform=x64 /m /nologo /verbosity:minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\tests\package_hidagent.ps1 -InputDirectory obj\winui\bin -OutputDirectory dist
+
+      - name: Construire le MSI
+        shell: powershell
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          if ($env:RELEASE_TAG -notmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') { throw 'Tag attendu : vMAJEUR.MINEUR.CORRECTIF' }
+          .\tests\build_msi.ps1 -Version $env:RELEASE_TAG.Substring(1)
+
+      - name: Publier la release
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          $version = $env:RELEASE_TAG.Substring(1)
+          gh release create $env:RELEASE_TAG dist\HidAgent.exe "dist\HidAgent-$version.msi" --title $env:RELEASE_TAG --generate-notes --verify-tag
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

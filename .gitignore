@@ -1,0 +1,10 @@
+.env*
+*.key
+*.pem
+*.p12
+*.pfx
+obj/
+packages/
+*.vcxproj.user
+.codegraph
+dist

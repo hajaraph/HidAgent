@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "CheatPR\\x64\\Debug\\CheatPR.obj",
+            "outputs": [
+                "CheatPR\\x64\\Debug\\CheatPR.cpp.obj.dt.module.json",
+                "CheatPR\\x64\\Debug\\CheatPR.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

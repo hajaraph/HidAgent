@@ -1,0 +1,117 @@
+#pragma once
+
+#include <windows.h>
+
+#include <cstdint>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+namespace nr {
+
+// ---------- Horloge ----------
+
+int64_t nowTicks();
+int64_t ticksOf(double ms);
+double msOf(int64_t ticks);
+void waitUntil(int64_t deadline);
+double frameMs();          // duree d'une image a l'ecran, re-mesuree une fois par seconde
+void highResTimer(bool on);
+
+// ---------- INI ----------
+
+struct Ini {
+    struct Section {
+        std::unordered_map<std::string, std::string> kv;
+    };
+
+    std::unordered_map<std::string, Section> sections;
+
+    bool has(const char* section, const char* key) const;
+    std::string str(const char* section, const char* key, const std::string& fallback) const;
+    double num(const char* section, const char* key, double fallback) const;
+    uint64_t hex(const char* section, const char* key, uint64_t fallback) const;
+};
+
+Ini parseIni(const std::string& text);
+std::string exeDir();
+std::string iniPath();
+
+// Journal non bloquant : le hook ecrit deux lignes par clic, une ecriture disque sur son
+// thread retarderait l'event suivant — donc nos propres clics, pris pour ceux du joueur.
+void logLine(const std::string& line);
+void logShutdown();
+
+// ---------- Reglages ----------
+
+struct Recoil {
+    double down = 3.0;
+    double right = 0.9;
+    double left = -0.9;
+    int sway = 4;
+};
+
+struct Settings {
+    int cps = 10;
+    int scale = 100;
+    static constexpr int JitterMax = 30;
+
+    // Etat arme au demarrage : sans persistance, l'outil repartait a l'arret et semblait casse.
+    bool enabled = true;
+    int jitter = JitterMax;
+    bool useCps = true;
+    bool useScale = true;
+    bool useAim = false;
+    int aimZone = 160;
+    int aimSpeed = 55;
+    int aimDeadzone = 3;
+    int aimTolerance = 0;
+    int aimFps = 0;
+    bool showZone = false;
+    int aimTrigger = 2;
+    int aimKey = 0x02;
+    int aimMinW = 10;
+    int aimMaxW = 260;
+    int aimMinH = 4;
+    int aimMaxH = 90;
+    int aimFill = 22;
+    int aimOffset = 0;
+    Recoil recoil;
+};
+
+struct Offsets {
+    std::string process = "SolarlandClient-Win64-Shipping";
+    // Module qui porte la signature : vide = l'exe du jeu, ou une DLL ("client.dll").
+    std::string module;
+    std::string gworldSig = "48 8B 05 ? ? ? ? 48 8B 88 ? ? ? ? 48 85 C9";
+
+    uint64_t owningGameInstance = 0x1B8;
+    uint64_t localPlayers = 0x38;
+    uint64_t playerController = 0x30;
+    uint64_t playerCameraManager = 0x478;
+    uint64_t cameraCache = 0x440;
+    uint64_t povRotation = 0xC;
+    uint64_t povFov = 0x18;
+    // Matrice vue-projection (4x4 flottants) relative au PlayerCameraManager. 0 = pas de
+    // matrice : on retombe sur le calcul par angles.
+    uint64_t viewMatrix = 0;
+
+    uint64_t persistentLevel = 0x30;
+    uint64_t actors = 0xA0;
+    uint64_t actorStride = 8;
+
+    uint64_t rootComponent = 0x130;
+    uint64_t relativeLocation = 0x11C;
+    uint64_t controller = 0x298;
+    uint64_t playerState = 0x240;
+    uint64_t teamId = 0x2A0;
+    uint64_t localPawn = 0x2D8;
+
+    double maxDistance = 20000;
+    bool useTeamFilter = true;
+};
+
+void loadProfile(Settings& s, Offsets& o);
+void saveProfile(const Settings& s, const Offsets& o);
+
+}  // namespace nr
