@@ -67,14 +67,17 @@ try {
         $registry.SetAttribute('KeyPath', 'yes')
         $null = $component.AppendChild($registry)
 
-        $remove = $doc.CreateElement('RemoveFolder', $doc.DocumentElement.NamespaceURI)
-        $remove.SetAttribute('Id', 'Remove_' + $component.GetAttribute('Id'))
-        $remove.SetAttribute('On', 'uninstall')
-        $null = $component.AppendChild($remove)
     }
 }
 finally {
     $sha.Dispose()
+}
+foreach ($directory in $doc.SelectNodes('//w:Directory', $ns)) {
+    $remove = $doc.CreateElement('RemoveFolder', $doc.DocumentElement.NamespaceURI)
+    $remove.SetAttribute('Id', 'Remove_' + $directory.GetAttribute('Id'))
+    $remove.SetAttribute('Directory', $directory.GetAttribute('Id'))
+    $remove.SetAttribute('On', 'uninstall')
+    $null = $components[0].AppendChild($remove)
 }
 $doc.Save($harvest)
 
@@ -85,7 +88,9 @@ if ($LASTEXITCODE -ne 0) { throw "Candle (produit) a echoue : $LASTEXITCODE" }
 & $candle -nologo -arch x64 "-dPayloadDir=$payload" -out $payloadObject $harvest
 if ($LASTEXITCODE -ne 0) { throw "Candle (fichiers) a echoue : $LASTEXITCODE" }
 $msi = Join-Path $dist "HidAgent-$Version.msi"
-& $light -nologo -out $msi $productObject $payloadObject
+# shortcut: ICE03 rejette les langues de certains MUI Windows App SDK; retirer ce filtre quand WiX les valide.
+# ICE91 concerne une installation machine, alors que ce MSI est installe uniquement par utilisateur.
+& $light -nologo -sice:ICE03 -sice:ICE91 -out $msi $productObject $payloadObject
 if ($LASTEXITCODE -ne 0) { throw "Light a echoue : $LASTEXITCODE" }
 if (-not (Test-Path -LiteralPath $msi -PathType Leaf) -or (Get-Item -LiteralPath $msi).Length -le 0) {
     throw 'MSI absent ou vide apres compilation.'
