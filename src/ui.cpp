@@ -42,6 +42,7 @@ bool Shell::init(HWND hwnd, ID3D11Device* device, ID3D11DeviceContext* context) 
 
     hook_ = std::make_unique<MouseHook>();
     hook_->panel = hwnd;
+    hook_->fireTrigger.store(settings_.fireTrigger);
     {
         RECT box{};
         GetWindowRect(hwnd, &box);
@@ -49,13 +50,13 @@ bool Shell::init(HWND hwnd, ID3D11Device* device, ID3D11DeviceContext* context) 
             " w=" + std::to_string(box.right - box.left) + " h=" + std::to_string(box.bottom - box.top));
     }
     hook_->shouldHandle = [this] { return engine_->enabled(); };
-    // Le hook absorbe le clic physique. Ses callbacks suivent l'appui et le relachement
+    // Le hook absorbe le clic physique choisi. Ses callbacks suivent l'appui et le relachement
     // meme lorsque Windows voit le bouton relache entre deux clics synthetiques.
-    hook_->leftDown = [this] {
+    hook_->triggerDown = [this] {
         log("appui tirs=" + std::to_string(engine_->shotsFired()));
         engine_->beginHold();
     };
-    hook_->leftUp = [this] {
+    hook_->triggerUp = [this] {
         log("relachement tirs=" + std::to_string(engine_->shotsFired()));
         engine_->endHold();
     };
@@ -155,6 +156,7 @@ void Shell::renderOverlay() {
 }
 
 void Shell::syncToUi() {
+    hook_->fireTrigger.store(settings_.fireTrigger);
     engine_->setVerticalCorrection(settings_.recoil.down);
     engine_->resetOffsets();
     refreshOverlays();

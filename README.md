@@ -12,7 +12,7 @@ La lecture mémoire dépend des offsets du jeu définis dans la section `[Memory
 
 ## Installer et lancer
 
-La version compilée est publiée dans l’onglet **Releases** de ce dépôt GitHub. La release `v2.4.1.0` fournit `HidAgent-v2.4.1.0.exe` et `HidAgent-2.4.1.0.msi` :
+La version compilée est publiée dans l’onglet **Releases** de ce dépôt GitHub. Pour le tag `v2.5.0`, GitHub Actions générera `HidAgent-v2.5.0.exe` et `HidAgent-2.5.0.msi` :
 
 - L'EXE déploie ses fichiers dans `%LOCALAPPDATA%\HidAgent`, puis lance l'application depuis ce dossier.
 - Le MSI installe l'application pour l'utilisateur courant dans `%LOCALAPPDATA%\Programs\HidAgent` et crée des raccourcis sur le Bureau et dans le menu Démarrer.
@@ -49,10 +49,10 @@ Le résultat est `dist\HidAgent.exe`. La première construction peut aussi tél�
 Pour construire le MSI, installez WiX Toolset 3.14, puis exécutez après la construction de l'EXE :
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\build_msi.ps1 -Version 2.4.1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\build_msi.ps1 -Version 2.5.0
 ```
 
-Le résultat local est `dist\HidAgent-2.4.1.msi`. GitHub Actions publie l'EXE et le MSI avec un tag `vMAJEUR.MINEUR.CORRECTIF` ou `vMAJEUR.MINEUR.CORRECTIF.0`. Quand une note existe dans `.github/release-notes/`, le workflow l'ajoute à la description GitHub de la release ; sinon, il génère les notes automatiquement. La note de `v2.4.1.0` est dans [`.github/release-notes/2.4.1.0.md`](.github/release-notes/2.4.1.0.md).
+Le résultat local est `dist\HidAgent-2.5.0.msi`. GitHub Actions publie l'EXE et le MSI avec un tag `vMAJEUR.MINEUR.CORRECTIF` ou `vMAJEUR.MINEUR.CORRECTIF.0`. Quand une note existe dans `.github/release-notes/`, le workflow l'ajoute à la description GitHub de la release ; sinon, il génère les notes automatiquement. La note de `v2.5.0` est dans [`.github/release-notes/2.5.0.md`](.github/release-notes/2.5.0.md).
 
 ## Vérifier
 

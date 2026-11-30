@@ -42,6 +42,11 @@
                   BorderThickness="1" CornerRadius="8" Padding="20,16">
             <ContentControl x:Name="FireSettings" HorizontalContentAlignment="Stretch">
             <StackPanel Spacing="20">
+              <ComboBox x:Name="FireTrigger" Header="Déclencheur souris" HorizontalAlignment="Stretch">
+                <ComboBoxItem Content="Clic gauche" />
+                <ComboBoxItem Content="Clic droit" />
+                <ComboBoxItem Content="Les deux boutons" />
+              </ComboBox>
               <ToggleSwitch x:Name="Repeat" Header="Répétition" OffContent="Un tir par appui" OnContent="Rafale" />
               <ContentControl x:Name="CadenceSettings" HorizontalContentAlignment="Stretch">
               <StackPanel Spacing="4">

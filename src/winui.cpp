@@ -57,6 +57,16 @@ void Shell::bindPanel() {
         refreshOverlays();
         refreshPanel();
     });
+    control<ComboBox>(L"FireTrigger").SelectionChanged([this](auto const& sender, auto const&) {
+        if (syncing_)
+            return;
+        const int index = sender.template as<ComboBox>().SelectedIndex();
+        if (index < 0 || index > 2)
+            return;
+        settings_.fireTrigger = index + 1;
+        hook_->fireTrigger.store(settings_.fireTrigger);
+        refreshPanel();
+    });
 
     struct ToggleBinding { const wchar_t* name; bool Settings::*member; };
     const ToggleBinding toggles[] = {
@@ -171,6 +181,7 @@ void Shell::refreshPanel() {
     control<Slider>(L"Deadzone").Value(settings_.aimDeadzone);
     control<Slider>(L"Fps").Value(settings_.aimFps);
     control<NumberBox>(L"Vertical").Value(settings_.recoil.down);
+    control<ComboBox>(L"FireTrigger").SelectedIndex(std::clamp(settings_.fireTrigger - 1, 0, 2));
     control<ComboBox>(L"Trigger").SelectedIndex(std::clamp(settings_.aimTrigger - 1, 0, 3));
     control<TextBlock>(L"CpsValue").Text(to_hstring(settings_.cps) + L" tirs/s");
     control<TextBlock>(L"ScaleValue").Text(to_hstring(settings_.scale) + L" %");

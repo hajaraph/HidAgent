@@ -4,8 +4,8 @@
 #include <winver.h>
 
 1 VERSIONINFO
-FILEVERSION     2,4,1,0
-PRODUCTVERSION  2,4,1,0
+FILEVERSION     2,5,0,0
+PRODUCTVERSION  2,5,0,0
 FILEOS          VOS_NT_WINDOWS32
 
 FILETYPE        VFT_APP
@@ -16,12 +16,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName",      "Nexon Studio"
             VALUE "FileDescription",  "HID Agent"
-            VALUE "FileVersion",      "2.4.1.0"
+            VALUE "FileVersion",      "2.5.0.0"
             VALUE "InternalName",     "HidAgent"
             VALUE "OriginalFilename", "HidAgent.exe"
             VALUE "ProductName",      "HID Agent"
-            VALUE "ProductVersion",   "2.4.1.0"
-            VALUE "LegalCopyright",   "Copyright (C) 2026"
+            VALUE "ProductVersion",   "2.5.0.0"
+            VALUE "LegalCopyright",   "Copyright (C) 2026 by Demondra"
         END
     END
     BLOCK "VarFileInfo"

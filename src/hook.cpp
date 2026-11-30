@@ -39,14 +39,14 @@ void MouseHook::forceRelease() {
     if (!down_.exchange(false))
         return;
     logLine("hook action=relachement_force");
-    if (leftUp)
-        leftUp();
+    if (triggerUp)
+        triggerUp();
 }
 
 MouseHook::~MouseHook() {
     if (down_) {
-        if (leftUp)
-            leftUp();
+        if (triggerUp)
+            triggerUp();
         down_ = false;
     }
     if (threadId_ != 0)
@@ -89,10 +89,12 @@ void MouseHook::pump() {
         POINT cursor{};
         GetCursorPos(&cursor);
         const bool leftDownNow = (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0;
+        const bool rightDownNow = (GetAsyncKeyState(VK_RBUTTON) & 0x8000) != 0;
         const bool moved = cursor.x != lastCursor_.x || cursor.y != lastCursor_.y ||
-                           leftDownNow != lastLeftDown_;
+                           leftDownNow != lastLeftDown_ || rightDownNow != lastRightDown_;
         lastCursor_ = cursor;
         lastLeftDown_ = leftDownNow;
+        lastRightDown_ = rightDownNow;
 
         if (!moved || now - lastEvent_.load() < ticksOf(3000))
             continue;
@@ -153,15 +155,18 @@ LRESULT CALLBACK MouseHook::callback(int code, WPARAM wParam, LPARAM lParam) {
         return CallNextHookEx(self->hook_, code, wParam, lParam);
     }
 
-    if (msg != WM_LBUTTONDOWN && msg != WM_LBUTTONUP)
+    const bool left = msg == WM_LBUTTONDOWN || msg == WM_LBUTTONUP;
+    const bool right = msg == WM_RBUTTONDOWN || msg == WM_RBUTTONUP;
+    if (!left && !right)
         return CallNextHookEx(self->hook_, code, wParam, lParam);
+    const bool isDown = msg == WM_LBUTTONDOWN || msg == WM_RBUTTONDOWN;
+    const char* button = left ? "gauche" : "droit";
 
     // Seuls les boutons consomment une annonce : un WM_MOUSEMOVE intercale (notre deplacement
     // de compensation part juste avant le clic) mangerait le jeton et ferait passer notre propre
     // clic pour un clic du joueur.
     const DWORD eventAge = GetTickCount() - info->time;
-    const auto origin = sync::classifyButton(info->dwExtraInfo, (info->flags & LLMHF_INJECTED) != 0,
-                                             msg == WM_LBUTTONDOWN);
+    const auto origin = sync::classifyButton(info->dwExtraInfo, (info->flags & LLMHF_INJECTED) != 0, isDown);
     const bool synthetic = origin.source != sync::ButtonSource::Physical;
 
     // Classe de la fenetre au premier plan, jointe a chaque clic du joueur : sans elle, un clic
@@ -176,7 +181,7 @@ LRESULT CALLBACK MouseHook::callback(int code, WPARAM wParam, LPARAM lParam) {
             fg.push_back(*p < 0x80 ? static_cast<char>(*p) : '?');
     }
 
-    logLine(std::string("hook btn=") + (msg == WM_LBUTTONDOWN ? "appui" : "relachement") +
+    logLine(std::string("hook btn=") + button + " " + (isDown ? "appui" : "relachement") +
             " origine=" + buttonSourceName(origin.source) +
             " mv=" + std::to_string(self->movePx_.exchange(0)) + " info=" + hexPtr(info->dwExtraInfo) +
             " flags=" + std::to_string(info->flags) + " age_evenement_ms=" + std::to_string(eventAge) +
@@ -190,76 +195,91 @@ LRESULT CALLBACK MouseHook::callback(int code, WPARAM wParam, LPARAM lParam) {
         // L'anneau du cercle d'abord : il prime sur la fenetre principale, qui peut le
         // recouvrir. Clic physique seulement — nos clics de rafale sont synthetiques, sinon un
         // viseur qui derive pres de l'anneau transformait chaque rafale en glissade.
-        if (msg == WM_LBUTTONDOWN) {
+        if (left && isDown) {
             if (self->ringAt && self->ringAt(info->pt) > 0) {
                 logLine("hook action=intercepte raison=anneau");
                 self->ring_ = true;
                 return 1;  // clic avale : il regle la zone, il ne tire pas
             }
-
-            if (overTool) {
-                logLine("hook action=transmis raison=panneau x=" + std::to_string(info->pt.x) +
-                        " y=" + std::to_string(info->pt.y));
-                self->overTool_ = true;
-                return CallNextHookEx(self->hook_, code, wParam, lParam);
-            }
-        } else {
-            // Tout relachement physique ferme la rafale, quel que soit l'etat laisse par un
-            // clic precedent : une glissade d'anneau ou un survol non solde laissait sinon la
-            // rafale tourner indefiniment.
-            const bool wasRing = self->ring_;
-            const bool wasOver = self->overTool_;
+        } else if (left && self->ring_) {
             self->ring_ = false;
-            self->overTool_ = false;
-
-            if (self->down_) {
-                self->down_ = false;
-                logLine("hook action=intercepte raison=fin_maintien");
-                if (self->leftUp)
-                    self->leftUp();
-                return 1;
-            }
-
-            if (wasOver) {
-                logLine("hook action=transmis raison=relachement_panneau");
-                return CallNextHookEx(self->hook_, code, wParam, lParam);
-            }
-
-            if (wasRing) {
-                logLine("hook action=intercepte raison=relachement_anneau");
-                return 1;  // fin de glissade : rien a transmettre
-            }
+            logLine("hook action=intercepte raison=relachement_anneau");
+            return 1;
         }
 
-        if (self->shouldHandle && self->shouldHandle()) {
-            if (msg == WM_LBUTTONDOWN) {
-                if (self->down_) {
-                    logLine("hook action=intercepte raison=maintien_deja_actif");
-                    return 1;  // appui parasite pendant une prise : on ne relance pas la rafale
-                }
-                self->down_ = true;
-                logLine("hook action=intercepte raison=debut_maintien");
-                if (self->leftDown)
-                    self->leftDown();
+        if (isDown && overTool) {
+            if (left) {
+                self->overToolLeft_ = true;
+                self->physicalLeftDown_ = false;
+                self->consumeLeft_ = false;
+            } else {
+                self->overToolRight_ = true;
+                self->physicalRightDown_ = false;
+            }
+            logLine("hook action=transmis raison=panneau bouton=" + std::string(button) +
+                    " x=" + std::to_string(info->pt.x) + " y=" + std::to_string(info->pt.y));
+            return CallNextHookEx(self->hook_, code, wParam, lParam);
+        }
+
+        if (!isDown && ((left && self->overToolLeft_) || (right && self->overToolRight_))) {
+            if (left) {
+                self->overToolLeft_ = false;
+                self->physicalLeftDown_ = false;
+            } else {
+                self->overToolRight_ = false;
+                self->physicalRightDown_ = false;
+            }
+            logLine("hook action=transmis raison=relachement_panneau bouton=" + std::string(button));
+            return CallNextHookEx(self->hook_, code, wParam, lParam);
+        }
+
+        const int configured = self->fireTrigger.load();
+        const int selected = configured >= 1 && configured <= 3 ? configured : 1;
+        const bool enabled = self->shouldHandle && self->shouldHandle();
+        if (left) {
+            self->physicalLeftDown_ = isDown;
+            if (isDown)
+                self->consumeLeft_ = enabled &&
+                                     (selected == 1 || (selected == 3 && self->physicalRightDown_));
+        } else {
+            self->physicalRightDown_ = isDown;
+        }
+
+        const bool active = selected == 1 ? self->physicalLeftDown_
+                            : selected == 2 ? self->physicalRightDown_
+                                            : self->physicalLeftDown_ && self->physicalRightDown_;
+        const bool trigger = enabled && active;
+        if (trigger && !self->down_.exchange(true)) {
+            logLine("hook action=intercepte raison=debut_maintien bouton=" + std::string(button));
+            if (self->triggerDown)
+                self->triggerDown();
+        } else if (!trigger && self->down_.exchange(false)) {
+            logLine("hook action=intercepte raison=fin_maintien bouton=" + std::string(button));
+            if (self->triggerUp)
+                self->triggerUp();
+        }
+
+        if (left) {
+            const bool consume = self->consumeLeft_;
+            if (!isDown)
+                self->consumeLeft_ = false;
+            if (consume) {
+                logLine(std::string("hook action=intercepte raison=") +
+                        (isDown ? (trigger ? "declencheur_gauche" : "attente_second_bouton")
+                                : "relachement_declencheur") +
+                        " bouton=" + button);
                 return 1;
             }
-
-            // UP sans DOWN vu (evenement perdu en route) : l'etat repart a plat. Le porter a
-            // vrai faisait prendre le clic suivant pour un appui deja en cours — il etait avale
-            // et le tir multiple ne partait plus.
-            self->down_ = false;
-            logLine("hook action=intercepte raison=relachement_sans_appui");
-            if (self->leftUp)
-                self->leftUp();
-            return 1;  // clic avale : seul le tir synthetique atteint le jeu
         }
-        logLine("hook action=transmis raison=multitap_desactive");
+        logLine(std::string("hook action=transmis raison=") +
+                (enabled ? "declencheur_non_selectionne" : "multitap_desactive") +
+                " bouton=" + button);
     }
 
     const LRESULT next = CallNextHookEx(self->hook_, code, wParam, lParam);
     if (synthetic && next != 0)
         logLine("hook suivant resultat=" + std::to_string(next) + " btn=" +
-                (msg == WM_LBUTTONDOWN ? "appui" : "relachement"));
+                button + (isDown ? " appui" : " relachement"));
     return next;
 }
 

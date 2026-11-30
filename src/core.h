@@ -59,6 +59,7 @@ struct Settings {
     // Etat arme au demarrage : sans persistance, l'outil repartait a l'arret et semblait casse.
     bool enabled = true;
     int jitter = JitterMax;
+    int fireTrigger = 1;
     bool useCps = true;
     bool useScale = true;
     bool useAim = false;

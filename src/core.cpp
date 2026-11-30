@@ -281,6 +281,7 @@ void loadProfile(Settings& s, Offsets& o) {
     s.cps = std::clamp(static_cast<int>(ini.num("Multitap", "cps", s.cps)), 1, 100);
     s.scale = std::clamp(static_cast<int>(ini.num("Multitap", "scale", s.scale)), 0, 300);
     s.jitter = std::clamp(static_cast<int>(ini.num("Multitap", "jitter", s.jitter)), 0, Settings::JitterMax);
+    s.fireTrigger = std::clamp(static_cast<int>(ini.num("Multitap", "firetrigger", s.fireTrigger)), 1, 3);
     s.enabled = ini.num("Multitap", "enabled", 1) != 0;
     s.useCps = ini.num("Multitap", "usecps", 1) != 0;
     s.useScale = ini.num("Multitap", "usescale", 1) != 0;
@@ -379,6 +380,7 @@ void saveProfile(const Settings& s, const Offsets& o) {
     out << "cps=" << std::clamp(s.cps, 1, 100) << "\n";
     out << "scale=" << std::clamp(s.scale, 0, 300) << "\n";
     out << "jitter=" << std::clamp(s.jitter, 0, Settings::JitterMax) << "\n";
+    out << "firetrigger=" << std::clamp(s.fireTrigger, 1, 3) << "\n";
     out << "enabled=" << (s.enabled ? 1 : 0) << "\n";
     out << "usecps=" << (s.useCps ? 1 : 0) << "\n";
     out << "usescale=" << (s.useScale ? 1 : 0) << "\n";
