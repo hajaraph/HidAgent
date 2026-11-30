@@ -28,11 +28,11 @@ public:
 
     std::atomic<int> measuredHz{0};
     std::atomic<int> lastRed{0};
+    int activeWeaponId() const { return activeWeaponId_.load(std::memory_order_relaxed); }
     long frames() const { return frames_; }
 
     void dispose();
     std::string diagnose() { return target_.diagnose(); }
-    std::string probe() { return target_.probe(); }
     std::vector<MemoryTarget::ChainHit> findChain(size_t max) { return target_.findCameraChain(max); }
     bool findActors(uint64_t& levelOffset, uint64_t& actorsOffset) {
         return target_.findActorList(levelOffset, actorsOffset);
@@ -77,6 +77,10 @@ private:
     int stall_ = 0;
 
     int64_t logAt_ = 0;
+    int64_t recoilTraceAt_ = 0;
+    std::atomic<int> activeWeaponId_{0};
+    int64_t recoilLogAt_ = 0;
+    std::string lastRecoilTrace_;
     double periodMs_ = 1000.0 / 60.0;
     int64_t periodAt_ = 0;
     int offFps_ = -1;

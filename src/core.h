@@ -3,6 +3,7 @@
 #include <windows.h>
 
 #include <cstdint>
+#include <map>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -78,6 +79,12 @@ struct Settings {
     int aimFill = 22;
     int aimOffset = 0;
     Recoil recoil;
+    std::map<int, double> weaponDown;
+
+    double recoilDown(int weaponId) const {
+        const auto it = weaponDown.find(weaponId);
+        return weaponId > 0 && it != weaponDown.end() ? it->second : recoil.down;
+    }
 };
 
 struct Offsets {
@@ -90,9 +97,9 @@ struct Offsets {
     uint64_t localPlayers = 0x38;
     uint64_t playerController = 0x30;
     uint64_t playerCameraManager = 0x390;
-    uint64_t cameraCache = 0x360; // CameraCache + 0x350, puis POV + 0x10.
+    uint64_t cameraCache = 0x2E70; // CameraCachePrivate + 0x2E60, puis POV + 0x10.
     uint64_t povRotation = 0xC;
-    uint64_t povFov = 0x18;
+    uint64_t povFov = 0x80;
     // Matrice vue-projection (4x4 flottants) relative au PlayerCameraManager. 0 = pas de
     // matrice : on retombe sur le calcul par angles.
     uint64_t viewMatrix = 0;
@@ -114,7 +121,7 @@ struct Offsets {
     bool useTeamFilter = true;
 };
 
-void loadProfile(Settings& s, Offsets& o);
-void saveProfile(const Settings& s, const Offsets& o);
+void loadProfile(Settings& s, Offsets& o, const std::string& path = iniPath());
+void saveProfile(const Settings& s, const Offsets& o, const std::string& path = iniPath());
 
 }  // namespace nr

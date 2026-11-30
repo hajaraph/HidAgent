@@ -36,6 +36,111 @@ double normaliseDeg(double deg) {
 
 MemoryTarget::MemoryTarget(const Offsets& offsets) : offsets_(offsets) {}
 
+std::string MemoryTarget::recoilTrace(int* activeWeaponId) {
+    if (activeWeaponId)
+        *activeWeaponId = 0;
+    if (!mem_.attached())
+        return "etape=attache erreur=" + (mem_.lastError().empty() ? "processus_termine" : mem_.lastError());
+    if (offsets_.process.find("SolarlandClient-Win64-Shipping") == std::string::npos)
+        return "etape=jeu_non_Farlight";
+
+    auto missing = [](const char* stage, uint64_t parent) {
+        char line[128];
+        std::snprintf(line, sizeof(line), "etape=%s parent=0x%llX", stage,
+                      static_cast<unsigned long long>(parent));
+        return std::string(line);
+    };
+
+    const uint64_t w = world();
+    if (w == 0)
+        return gWorldSlot_ == 0 ? "etape=signature_gworld" : "etape=gworld";
+    const uint64_t gi = mem_.readPtr(w + offsets_.owningGameInstance);
+    if (gi == 0)
+        return missing("game_instance", w);
+    const uint64_t players = mem_.readPtr(gi + offsets_.localPlayers);
+    if (players == 0)
+        return missing("local_players", gi);
+    const uint64_t localPlayer = mem_.readPtr(players);
+    if (localPlayer == 0)
+        return missing("local_player", players);
+    const uint64_t pc = mem_.readPtr(localPlayer + offsets_.playerController);
+    if (pc == 0)
+        return missing("player_controller", localPlayer);
+    const uint64_t pawn = mem_.readPtr(pc + offsets_.localPawn);
+    if (pawn == 0)
+        return missing("pawn", pc);
+
+    const uint64_t config = mem_.readPtr(gi + 0x758);
+    const uint64_t recoilTable = config == 0 ? 0 : mem_.readPtr(config + 0x80);
+    const uint64_t weaponSystem = mem_.readPtr(pawn + 0x3E68);
+    if (weaponSystem == 0)
+        return missing("weapon_system", pawn);
+
+    uint8_t state[2]{};
+    if (!mem_.read(weaponSystem + 0x272, state, sizeof(state)))
+        return missing("weapon_state_read", weaponSystem);
+    uint64_t handle = 0;
+    if (state[0] == 1 || state[0] == 2)
+        handle = weaponSystem + 0x258;
+    else if (state[1] == 1 || state[1] == 2)
+        handle = weaponSystem + 0x264;
+    if (handle == 0) {
+        char line[160];
+        std::snprintf(line, sizeof(line), "etape=weapon_unavailable system=0x%llX state=%u,%u",
+                      static_cast<unsigned long long>(weaponSystem), state[0], state[1]);
+        return line;
+    }
+
+    int32_t weak[2]{};
+    if (!mem_.read(handle, weak, sizeof(weak)))
+        return missing("weak_handle_read", handle);
+    int32_t count = 0;
+    if (!mem_.read(mem_.base() + 0xBB4782C, &count, sizeof(count)))
+        return missing("object_count_read", mem_.base() + 0xBB4782C);
+    if (weak[0] < 0 || weak[1] == 0 || count <= 0 || count > 16000000 || weak[0] >= count) {
+        char line[160];
+        std::snprintf(line, sizeof(line), "etape=weak_handle_invalid index=%d serial=%d objects=%d",
+                      weak[0], weak[1], count);
+        return line;
+    }
+
+    const uint64_t chunks = mem_.readPtr(mem_.base() + 0xBB47818);
+    if (chunks == 0)
+        return missing("object_chunks", mem_.base() + 0xBB47818);
+    const uint64_t chunk = mem_.readPtr(chunks + (static_cast<uint32_t>(weak[0]) >> 16) * 8);
+    if (chunk == 0)
+        return missing("object_chunk", chunks);
+    const uint64_t entry = chunk + (static_cast<uint32_t>(weak[0]) & 0xFFFF) * 0x18;
+    uint64_t weapon = 0;
+    uint32_t flags = 0;
+    int32_t serial = 0;
+    if (!mem_.read(entry, &weapon, sizeof(weapon)) ||
+        !mem_.read(entry + 8, &flags, sizeof(flags)) ||
+        !mem_.read(entry + 0x10, &serial, sizeof(serial)))
+        return missing("object_entry_read", entry);
+    if (weapon == 0 || serial != weak[1] || (flags & 0x30000000) != 0)
+        return missing("object_entry_stale", entry);
+
+    int32_t weaponId = 0;
+    if (!mem_.read(weapon + 0x500, &weaponId, sizeof(weaponId)))
+        return missing("weapon_id_read", weapon);
+    if (activeWeaponId && weaponId > 0)
+        *activeWeaponId = weaponId;
+    const uint64_t spread = mem_.readPtr(weapon + 0x3AB0);
+    if (spread == 0)
+        return missing("spread_and_recoil", weapon);
+    const uint64_t hip = mem_.readPtr(spread + 0x38);
+    const uint64_t ads = mem_.readPtr(spread + 0x40);
+    const uint64_t recovery = mem_.readPtr(spread + 0x48);
+    char line[256];
+    std::snprintf(line, sizeof(line),
+                  "etape=ok arme=%d weapon=0x%llX spread=0x%llX hip=0x%llX ads=0x%llX recovery=0x%llX recoil_dt=0x%llX",
+                  weaponId, static_cast<unsigned long long>(weapon), static_cast<unsigned long long>(spread),
+                  static_cast<unsigned long long>(hip), static_cast<unsigned long long>(ads),
+                  static_cast<unsigned long long>(recovery), static_cast<unsigned long long>(recoilTable));
+    return line;
+}
+
 uint64_t MemoryTarget::chain(uint64_t offset) {
     const uint64_t w = world();
     if (w == 0)
@@ -51,12 +156,25 @@ uint64_t MemoryTarget::world() {
         if (now - lastAttachTry_ < ticksOf(1000))
             return 0;
         lastAttachTry_ = now;
-        if (!mem_.attach(offsets_.process, offsets_.module))
+        if (!mem_.attach(offsets_.process, offsets_.module)) {
+            if (lastAttachError_ != mem_.lastError()) {
+                lastAttachError_ = mem_.lastError();
+                logLine("memoire attache=0 " + lastAttachError_);
+            }
             return 0;
+        }
+        lastAttachError_.clear();
+        logLine("memoire attache=1");
         gWorldSlot_ = 0;
+        lastWorldScanTry_ = 0;
     }
 
     if (gWorldSlot_ == 0) {
+        const int64_t now = nowTicks();
+        // Un motif absent ne justifie pas de rescanner tout le module a chaque image.
+        if (lastWorldScanTry_ != 0 && now - lastWorldScanTry_ < ticksOf(5000))
+            return 0;
+        lastWorldScanTry_ = now;
         std::vector<uint8_t> pattern;
         std::vector<uint8_t> mask;
         if (!Memory::parseSignature(offsets_.gworldSig, pattern, mask))

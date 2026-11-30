@@ -1,6 +1,7 @@
 #include "core.h"
 
 #include <algorithm>
+#include <climits>
 #include <cmath>
 #include <condition_variable>
 #include <cstdio>
@@ -269,10 +270,10 @@ void logShutdown() {
 
 // ---------- Profils ----------
 
-void loadProfile(Settings& s, Offsets& o) {
+void loadProfile(Settings& s, Offsets& o, const std::string& path) {
     std::string text;
-    if (!readTextFile(iniPath(), text)) {
-        saveProfile(s, o);
+    if (!readTextFile(path, text)) {
+        saveProfile(s, o, path);
         return;
     }
 
@@ -306,6 +307,22 @@ void loadProfile(Settings& s, Offsets& o) {
     s.recoil.right = ini.num("Multitap", "right", s.recoil.right);
     s.recoil.left = ini.num("Multitap", "left", s.recoil.left);
     s.recoil.sway = std::max(1, static_cast<int>(ini.num("Multitap", "sway", s.recoil.sway)));
+
+    s.weaponDown.clear();
+    const auto weaponSection = ini.sections.find("weaponrecoil");
+    if (weaponSection != ini.sections.end()) {
+        for (const auto& [key, rawValue] : weaponSection->second.kv) {
+            char* idEnd = nullptr;
+            const long id = std::strtol(key.c_str(), &idEnd, 10);
+            std::string value = rawValue;
+            std::replace(value.begin(), value.end(), ',', '.');
+            char* valueEnd = nullptr;
+            const double down = std::strtod(value.c_str(), &valueEnd);
+            if (idEnd != key.c_str() && *idEnd == '\0' && id > 0 && id <= INT_MAX &&
+                valueEnd != value.c_str() && *valueEnd == '\0' && std::isfinite(down) && down >= 0 && down <= 100)
+                s.weaponDown[static_cast<int>(id)] = down;
+        }
+    }
 
     o.process = ini.str("Memory", "process", o.process);
     o.module = ini.str("Memory", "module", o.module);
@@ -355,6 +372,12 @@ void loadProfile(Settings& s, Offsets& o) {
                !ini.has("Memory", "statcomponent") && o.teamId == 0xDE8) {
         o.teamId = current.teamId;
     }
+    if (o.process == current.process && o.module.empty() && o.gworldSig == current.gworldSig) {
+        if (o.cameraCache == 0x360)
+            o.cameraCache = current.cameraCache;
+        if (o.povFov == 0x18)
+            o.povFov = current.povFov;
+    }
 }
 
 static std::string hexOf(uint64_t v) {
@@ -374,7 +397,7 @@ static std::string numOf(double v) {
     return s;
 }
 
-void saveProfile(const Settings& s, const Offsets& o) {
+void saveProfile(const Settings& s, const Offsets& o, const std::string& path) {
     std::ostringstream out;
     out << "[Multitap]\n";
     out << "cps=" << std::clamp(s.cps, 1, 100) << "\n";
@@ -408,10 +431,18 @@ void saveProfile(const Settings& s, const Offsets& o) {
     out << "left=" << numOf(s.recoil.left) << "\n";
     out << "sway=" << s.recoil.sway << "\n";
     out << "\n";
+    if (!s.weaponDown.empty()) {
+        out << "[WeaponRecoil]\n";
+        for (const auto& [id, down] : s.weaponDown)
+            if (id > 0 && std::isfinite(down) && down >= 0 && down <= 100)
+                out << id << "=" << numOf(down) << "\n";
+        out << "\n";
+    }
     out << "; --- Lecture memoire (aim assist) : offsets dependants de la version du jeu ---\n";
     out << "; Tout est en lecture seule, rien n'est ecrit dans le jeu.\n";
     out << "[Memory]\n";
     out << "process=" << o.process << "\n";
+    out << "module=" << o.module << "\n";
     out << "gworldsig=" << o.gworldSig << "\n";
     out << "owninggameinstance=" << hexOf(o.owningGameInstance) << "\n";
     out << "localplayers=" << hexOf(o.localPlayers) << "\n";
@@ -434,7 +465,7 @@ void saveProfile(const Settings& s, const Offsets& o) {
     out << "maxdistance=" << numOf(o.maxDistance) << "\n";
     out << "useteamfilter=" << (o.useTeamFilter ? 1 : 0) << "\n";
 
-    writeTextFile(iniPath(), out.str());
+    writeTextFile(path, out.str());
 }
 
 }  // namespace nr

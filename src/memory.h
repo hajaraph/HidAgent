@@ -21,7 +21,11 @@ public:
 
     const std::string& moduleName() const { return moduleName_; }
 
-    bool attached() const { return handle_ != nullptr && base_ != 0 && size_ > 0; }
+    bool attached() const {
+        DWORD exitCode = 0;
+        return handle_ != nullptr && base_ != 0 && size_ > 0 && GetExitCodeProcess(handle_, &exitCode) &&
+               exitCode == STILL_ACTIVE;
+    }
     bool opened() const { return handle_ != nullptr; }
     uint64_t base() const { return base_; }
 

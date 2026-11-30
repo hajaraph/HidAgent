@@ -1,1344 +1,416 @@
-17:50:02.153 moteur activation=1
-17:50:02.153 moteur appui_accepte mode=rafale cps=50.000000 echelle=100.000000 jitter=0
-17:50:02.154 moteur debut_rafale tentatives=0
-17:50:02.154 moteur mode=rafale tentative=1 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.170 moteur mode=rafale tentative=1 cycle_appui_ms=15.318500
-17:50:02.176 moteur mode=rafale tentative=2 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.190 moteur mode=rafale tentative=2 cycle_appui_ms=14.009700
-17:50:02.197 moteur mode=rafale tentative=3 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.211 moteur mode=rafale tentative=3 cycle_appui_ms=13.986600
-17:50:02.219 moteur mode=rafale tentative=4 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.233 moteur mode=rafale tentative=4 cycle_appui_ms=13.985500
-17:50:02.239 moteur mode=rafale tentative=5 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.253 moteur mode=rafale tentative=5 cycle_appui_ms=14.015900
-17:50:02.261 moteur mode=rafale tentative=6 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.276 moteur mode=rafale tentative=6 cycle_appui_ms=15.040400
-17:50:02.282 moteur mode=rafale tentative=7 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.296 moteur mode=rafale tentative=7 cycle_appui_ms=14.000800
-17:50:02.302 moteur mode=rafale tentative=8 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.316 moteur mode=rafale tentative=8 cycle_appui_ms=13.992800
-17:50:02.323 moteur mode=rafale tentative=9 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.337 moteur mode=rafale tentative=9 cycle_appui_ms=14.011800
-17:50:02.343 moteur mode=rafale tentative=10 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.359 moteur mode=rafale tentative=10 cycle_appui_ms=15.213300
-17:50:02.364 moteur mode=rafale tentative=11 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.378 moteur mode=rafale tentative=11 cycle_appui_ms=13.971500
-17:50:02.386 moteur mode=rafale tentative=12 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.400 moteur mode=rafale tentative=12 cycle_appui_ms=14.003800
-17:50:02.407 moteur mode=rafale tentative=13 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.421 moteur mode=rafale tentative=13 cycle_appui_ms=14.539900
-17:50:02.427 moteur mode=rafale tentative=14 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.441 moteur mode=rafale tentative=14 cycle_appui_ms=13.998100
-17:50:02.448 moteur mode=rafale tentative=15 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.462 moteur mode=rafale tentative=15 cycle_appui_ms=13.978200
-17:50:02.469 moteur mode=rafale tentative=16 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.483 moteur mode=rafale tentative=16 cycle_appui_ms=13.962800
-17:50:02.490 moteur mode=rafale tentative=17 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.504 moteur mode=rafale tentative=17 cycle_appui_ms=14.023700
-17:50:02.511 moteur mode=rafale tentative=18 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.525 moteur mode=rafale tentative=18 cycle_appui_ms=14.030700
-17:50:02.531 moteur mode=rafale tentative=19 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.545 moteur mode=rafale tentative=19 cycle_appui_ms=14.006300
-17:50:02.551 moteur mode=rafale tentative=20 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:50:02.563 moteur relachement tentatives=20 bouton_ouvert=1
-17:50:02.565 moteur mode=rafale tentative=20 cycle_appui_ms=13.982900
-17:50:02.573 moteur fin_rafale tentatives=20 actif=1 maintien=0
-17:50:02.624 moteur arret_thread
-17:50:02.624 moteur activation=1
-17:50:02.624 moteur appui_accepte mode=simple
-17:50:02.626 moteur mode=simple tentative=1
-17:50:02.686 moteur relachement tentatives=1 bouton_ouvert=1
-17:50:02.686 moteur arret_thread
-17:50:02.686 moteur activation=1
-17:50:02.686 moteur appui_accepte mode=rafale cps=100.000000 echelle=100.000000 jitter=0
-17:50:02.686 moteur debut_rafale tentatives=0
-17:50:02.686 moteur mode=rafale tentative=1 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:02.694 moteur mode=rafale tentative=1 cycle_appui_ms=7.639200
-17:50:02.697 moteur mode=rafale tentative=2 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:02.705 moteur mode=rafale tentative=2 cycle_appui_ms=8.020000
-17:50:02.708 moteur mode=rafale tentative=3 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:02.716 moteur mode=rafale tentative=3 cycle_appui_ms=8.029100
-17:50:02.719 moteur mode=rafale tentative=4 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:02.727 moteur mode=rafale tentative=4 cycle_appui_ms=7.988700
-17:50:02.730 moteur mode=rafale tentative=5 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:02.738 moteur mode=rafale tentative=5 cycle_appui_ms=7.994800
-17:50:02.741 moteur mode=rafale tentative=6 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:02.749 moteur mode=rafale tentative=6 cycle_appui_ms=7.998200
-17:50:02.752 moteur mode=rafale tentative=7 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:02.760 moteur mode=rafale tentative=7 cycle_appui_ms=7.814500
-17:50:02.763 moteur mode=rafale tentative=8 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:02.771 moteur mode=rafale tentative=8 cycle_appui_ms=7.959800
-17:50:02.774 moteur mode=rafale tentative=9 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:02.782 moteur mode=rafale tentative=9 cycle_appui_ms=7.979600
-17:50:02.785 moteur mode=rafale tentative=10 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:02.793 moteur mode=rafale tentative=10 cycle_appui_ms=7.992100
-17:50:02.796 moteur mode=rafale tentative=11 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:02.804 moteur mode=rafale tentative=11 cycle_appui_ms=7.999800
-17:50:02.807 moteur mode=rafale tentative=12 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:02.811 moteur activation=0
-17:50:02.815 moteur mode=rafale tentative=12 cycle_appui_ms=7.988400
-17:50:02.818 moteur fin_rafale tentatives=12 actif=0 maintien=0
-17:50:02.932 moteur appui_ignore actif=0 maintien=0
-17:50:02.992 moteur arret_thread
-17:50:02.992 moteur activation=1
-17:50:02.992 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=30
-17:50:02.992 moteur debut_rafale tentatives=0
-17:50:02.992 moteur mode=rafale tentative=1 pression_cible_ms=8.019914 periode_cible_ms=10.693218
-17:50:03.001 moteur mode=rafale tentative=1 cycle_appui_ms=8.560000
-17:50:03.004 moteur mode=rafale tentative=2 pression_cible_ms=7.749204 periode_cible_ms=10.332272
-17:50:03.012 moteur mode=rafale tentative=2 cycle_appui_ms=7.994800
-17:50:03.015 moteur mode=rafale tentative=3 pression_cible_ms=7.011041 periode_cible_ms=9.348055
-17:50:03.022 moteur mode=rafale tentative=3 cycle_appui_ms=7.048900
-17:50:03.025 moteur mode=rafale tentative=4 pression_cible_ms=7.160051 periode_cible_ms=9.546735
-17:50:03.033 moteur mode=rafale tentative=4 cycle_appui_ms=8.068600
-17:50:03.036 moteur mode=rafale tentative=5 pression_cible_ms=8.480272 periode_cible_ms=11.307030
-17:50:03.045 moteur mode=rafale tentative=5 cycle_appui_ms=9.010500
-17:50:03.048 moteur mode=rafale tentative=6 pression_cible_ms=8.351962 periode_cible_ms=11.135949
-17:50:03.057 moteur mode=rafale tentative=6 cycle_appui_ms=9.008300
-17:50:03.060 moteur mode=rafale tentative=7 pression_cible_ms=7.792050 periode_cible_ms=10.389399
-17:50:03.068 moteur mode=rafale tentative=7 cycle_appui_ms=7.948400
-17:50:03.071 moteur mode=rafale tentative=8 pression_cible_ms=7.610196 periode_cible_ms=10.146928
-17:50:03.079 moteur mode=rafale tentative=8 cycle_appui_ms=7.967100
-17:50:03.082 moteur mode=rafale tentative=9 pression_cible_ms=6.682250 periode_cible_ms=8.909667
-17:50:03.089 moteur mode=rafale tentative=9 cycle_appui_ms=6.969700
-17:50:03.092 moteur mode=rafale tentative=10 pression_cible_ms=8.063491 periode_cible_ms=10.751321
-17:50:03.101 moteur mode=rafale tentative=10 cycle_appui_ms=9.002000
-17:50:03.104 moteur mode=rafale tentative=11 pression_cible_ms=6.402067 periode_cible_ms=8.536089
-17:50:03.111 moteur mode=rafale tentative=11 cycle_appui_ms=6.999200
-17:50:03.114 moteur mode=rafale tentative=12 pression_cible_ms=7.042383 periode_cible_ms=9.389845
-17:50:03.122 moteur mode=rafale tentative=12 cycle_appui_ms=7.995600
-17:50:03.124 moteur mode=rafale tentative=13 pression_cible_ms=8.200540 periode_cible_ms=10.934053
-17:50:03.133 moteur mode=rafale tentative=13 cycle_appui_ms=8.833200
-17:50:03.136 moteur mode=rafale tentative=14 pression_cible_ms=7.678439 periode_cible_ms=10.237919
-17:50:03.144 moteur mode=rafale tentative=14 cycle_appui_ms=8.038000
-17:50:03.147 moteur mode=rafale tentative=15 pression_cible_ms=8.586673 periode_cible_ms=11.448897
-17:50:03.152 moteur relachement tentatives=15 bouton_ouvert=1
-17:50:03.156 moteur mode=rafale tentative=15 cycle_appui_ms=8.974200
-17:50:03.159 moteur fin_rafale tentatives=15 actif=1 maintien=0
-17:50:03.192 moteur arret_thread
-17:50:03.192 moteur activation=1
-17:50:03.192 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=0
-17:50:03.193 moteur debut_rafale tentatives=0
-17:50:03.193 moteur mode=rafale tentative=1 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:03.201 moteur mode=rafale tentative=1 cycle_appui_ms=7.888200
-17:50:03.204 moteur mode=rafale tentative=2 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:03.211 moteur mode=rafale tentative=2 cycle_appui_ms=7.542200
-17:50:03.214 moteur mode=rafale tentative=3 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:03.223 moteur mode=rafale tentative=3 cycle_appui_ms=8.949500
-17:50:03.225 moteur mode=rafale tentative=4 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:03.232 moteur mode=rafale tentative=4 cycle_appui_ms=7.563000
-17:50:03.235 moteur mode=rafale tentative=5 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:03.243 moteur mode=rafale tentative=5 cycle_appui_ms=7.963400
-17:50:03.246 moteur mode=rafale tentative=6 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:03.254 moteur mode=rafale tentative=6 cycle_appui_ms=7.982300
-17:50:03.257 moteur mode=rafale tentative=7 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:03.265 moteur mode=rafale tentative=7 cycle_appui_ms=7.975700
-17:50:03.265 moteur fin_maintien raison=sonde_bouton_relache
-17:50:03.265 moteur fin_rafale tentatives=7 actif=1 maintien=0
-17:50:03.542 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=0
-17:50:03.542 moteur debut_rafale tentatives=7
-17:50:03.542 moteur mode=rafale tentative=8 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:03.550 moteur mode=rafale tentative=8 cycle_appui_ms=7.853400
-17:50:03.553 moteur mode=rafale tentative=9 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:03.561 moteur mode=rafale tentative=9 cycle_appui_ms=8.009500
-17:50:03.564 moteur mode=rafale tentative=10 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:03.572 moteur mode=rafale tentative=10 cycle_appui_ms=8.029500
-17:50:03.575 moteur mode=rafale tentative=11 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:03.583 moteur mode=rafale tentative=11 cycle_appui_ms=8.027600
-17:50:03.586 moteur mode=rafale tentative=12 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:03.594 moteur mode=rafale tentative=12 cycle_appui_ms=7.930200
-17:50:03.597 moteur mode=rafale tentative=13 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:03.605 moteur mode=rafale tentative=13 cycle_appui_ms=8.001100
-17:50:03.608 moteur mode=rafale tentative=14 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:03.616 moteur mode=rafale tentative=14 cycle_appui_ms=7.975900
-17:50:03.619 moteur mode=rafale tentative=15 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:03.627 moteur mode=rafale tentative=15 cycle_appui_ms=7.992800
-17:50:03.630 moteur mode=rafale tentative=16 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:03.638 moteur mode=rafale tentative=16 cycle_appui_ms=7.949700
-17:50:03.641 moteur mode=rafale tentative=17 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:03.649 moteur mode=rafale tentative=17 cycle_appui_ms=7.999300
-17:50:03.652 moteur mode=rafale tentative=18 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:50:03.660 moteur mode=rafale tentative=18 cycle_appui_ms=8.083300
-17:50:03.662 moteur relachement tentatives=18 bouton_ouvert=0
-17:50:03.663 moteur fin_rafale tentatives=18 actif=1 maintien=0
-17:50:03.723 moteur arret_thread
-17:54:50.912 moteur activation=1
-17:54:50.912 moteur appui_accepte mode=rafale cps=50.000000 echelle=100.000000 jitter=0
-17:54:50.912 moteur debut_rafale tentatives=0
-17:54:50.912 moteur mode=rafale tentative=1 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:50.928 moteur mode=rafale tentative=1 cycle_appui_ms=15.053400
-17:54:50.934 moteur mode=rafale tentative=2 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:50.948 moteur mode=rafale tentative=2 cycle_appui_ms=13.952800
-17:54:50.955 moteur mode=rafale tentative=3 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:50.969 moteur mode=rafale tentative=3 cycle_appui_ms=13.949900
-17:54:50.977 moteur mode=rafale tentative=4 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:50.991 moteur mode=rafale tentative=4 cycle_appui_ms=14.035800
-17:54:50.997 moteur mode=rafale tentative=5 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:51.012 moteur mode=rafale tentative=5 cycle_appui_ms=15.253700
-17:54:51.018 moteur mode=rafale tentative=6 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:51.032 moteur mode=rafale tentative=6 cycle_appui_ms=13.970800
-17:54:51.040 moteur mode=rafale tentative=7 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:51.054 moteur mode=rafale tentative=7 cycle_appui_ms=13.990500
-17:54:51.060 moteur mode=rafale tentative=8 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:51.074 moteur mode=rafale tentative=8 cycle_appui_ms=13.974000
-17:54:51.081 moteur mode=rafale tentative=9 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:51.095 moteur mode=rafale tentative=9 cycle_appui_ms=13.997100
-17:54:51.102 moteur mode=rafale tentative=10 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:51.116 moteur mode=rafale tentative=10 cycle_appui_ms=14.024600
-17:54:51.122 moteur mode=rafale tentative=11 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:51.136 moteur mode=rafale tentative=11 cycle_appui_ms=13.936700
-17:54:51.144 moteur mode=rafale tentative=12 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:51.158 moteur mode=rafale tentative=12 cycle_appui_ms=13.990100
-17:54:51.165 moteur mode=rafale tentative=13 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:51.179 moteur mode=rafale tentative=13 cycle_appui_ms=13.995300
-17:54:51.187 moteur mode=rafale tentative=14 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:51.201 moteur mode=rafale tentative=14 cycle_appui_ms=13.963900
-17:54:51.208 moteur mode=rafale tentative=15 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:51.222 moteur mode=rafale tentative=15 cycle_appui_ms=13.997200
-17:54:51.229 moteur mode=rafale tentative=16 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:51.243 moteur mode=rafale tentative=16 cycle_appui_ms=14.039100
-17:54:51.249 moteur mode=rafale tentative=17 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:51.263 moteur mode=rafale tentative=17 cycle_appui_ms=13.981000
-17:54:51.269 moteur mode=rafale tentative=18 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:51.284 moteur mode=rafale tentative=18 cycle_appui_ms=15.216300
-17:54:51.290 moteur mode=rafale tentative=19 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:51.304 moteur mode=rafale tentative=19 cycle_appui_ms=13.987700
-17:54:51.312 moteur mode=rafale tentative=20 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-17:54:51.316 moteur relachement tentatives=20 bouton_ouvert=1
-17:54:51.327 moteur mode=rafale tentative=20 cycle_appui_ms=15.312900
-17:54:51.333 moteur fin_rafale tentatives=20 actif=1 maintien=0
-17:54:51.377 moteur arret_thread
-17:54:51.377 moteur activation=1
-17:54:51.377 moteur appui_accepte mode=simple
-17:54:51.379 moteur mode=simple tentative=1
-17:54:51.439 moteur relachement tentatives=1 bouton_ouvert=1
-17:54:51.439 moteur arret_thread
-17:54:51.439 moteur activation=1
-17:54:51.439 moteur appui_accepte mode=rafale cps=100.000000 echelle=100.000000 jitter=0
-17:54:51.440 moteur debut_rafale tentatives=0
-17:54:51.440 moteur mode=rafale tentative=1 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:51.448 moteur mode=rafale tentative=1 cycle_appui_ms=7.892000
-17:54:51.450 moteur mode=rafale tentative=2 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:51.458 moteur mode=rafale tentative=2 cycle_appui_ms=7.686900
-17:54:51.461 moteur mode=rafale tentative=3 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:51.469 moteur mode=rafale tentative=3 cycle_appui_ms=7.806900
-17:54:51.472 moteur mode=rafale tentative=4 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:51.480 moteur mode=rafale tentative=4 cycle_appui_ms=8.044300
-17:54:51.483 moteur mode=rafale tentative=5 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:51.491 moteur mode=rafale tentative=5 cycle_appui_ms=7.796800
-17:54:51.493 moteur mode=rafale tentative=6 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:51.501 moteur mode=rafale tentative=6 cycle_appui_ms=7.979200
-17:54:51.504 moteur mode=rafale tentative=7 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:51.512 moteur mode=rafale tentative=7 cycle_appui_ms=7.995900
-17:54:51.515 moteur mode=rafale tentative=8 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:51.523 moteur mode=rafale tentative=8 cycle_appui_ms=7.999100
-17:54:51.526 moteur mode=rafale tentative=9 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:51.534 moteur mode=rafale tentative=9 cycle_appui_ms=7.600700
-17:54:51.537 moteur mode=rafale tentative=10 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:51.545 moteur mode=rafale tentative=10 cycle_appui_ms=7.992600
-17:54:51.548 moteur mode=rafale tentative=11 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:51.556 moteur mode=rafale tentative=11 cycle_appui_ms=7.862600
-17:54:51.559 moteur mode=rafale tentative=12 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:51.563 moteur activation=0
-17:54:51.567 moteur mode=rafale tentative=12 cycle_appui_ms=8.022500
-17:54:51.570 moteur fin_rafale tentatives=12 actif=0 maintien=0
-17:54:51.683 moteur appui_ignore actif=0 maintien=0
-17:54:51.744 moteur arret_thread
-17:54:51.744 moteur activation=1
-17:54:51.744 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=30
-17:54:51.744 moteur debut_rafale tentatives=0
-17:54:51.744 moteur mode=rafale tentative=1 pression_cible_ms=7.362839 periode_cible_ms=9.817118
-17:54:51.752 moteur mode=rafale tentative=1 cycle_appui_ms=7.626000
-17:54:51.755 moteur mode=rafale tentative=2 pression_cible_ms=7.066899 periode_cible_ms=9.422532
-17:54:51.763 moteur mode=rafale tentative=2 cycle_appui_ms=7.989500
-17:54:51.765 moteur mode=rafale tentative=3 pression_cible_ms=8.278462 periode_cible_ms=11.037950
-17:54:51.774 moteur mode=rafale tentative=3 cycle_appui_ms=8.997300
-17:54:51.777 moteur mode=rafale tentative=4 pression_cible_ms=6.454359 periode_cible_ms=8.605812
-17:54:51.784 moteur mode=rafale tentative=4 cycle_appui_ms=7.020500
-17:54:51.787 moteur mode=rafale tentative=5 pression_cible_ms=7.391134 periode_cible_ms=9.854845
-17:54:51.795 moteur mode=rafale tentative=5 cycle_appui_ms=7.991200
-17:54:51.798 moteur mode=rafale tentative=6 pression_cible_ms=6.803607 periode_cible_ms=9.071476
-17:54:51.805 moteur mode=rafale tentative=6 cycle_appui_ms=6.989000
-17:54:51.808 moteur mode=rafale tentative=7 pression_cible_ms=6.495561 periode_cible_ms=8.660748
-17:54:51.814 moteur mode=rafale tentative=7 cycle_appui_ms=6.581800
-17:54:51.817 moteur mode=rafale tentative=8 pression_cible_ms=6.862658 periode_cible_ms=9.150211
-17:54:51.824 moteur mode=rafale tentative=8 cycle_appui_ms=6.975900
-17:54:51.827 moteur mode=rafale tentative=9 pression_cible_ms=7.140050 periode_cible_ms=9.520067
-17:54:51.835 moteur mode=rafale tentative=9 cycle_appui_ms=7.999100
-17:54:51.838 moteur mode=rafale tentative=10 pression_cible_ms=7.557422 periode_cible_ms=10.076563
-17:54:51.846 moteur mode=rafale tentative=10 cycle_appui_ms=7.987700
-17:54:51.849 moteur mode=rafale tentative=11 pression_cible_ms=6.910590 periode_cible_ms=9.214120
-17:54:51.856 moteur mode=rafale tentative=11 cycle_appui_ms=7.000800
-17:54:51.859 moteur mode=rafale tentative=12 pression_cible_ms=7.396794 periode_cible_ms=9.862392
-17:54:51.867 moteur mode=rafale tentative=12 cycle_appui_ms=7.982500
-17:54:51.870 moteur mode=rafale tentative=13 pression_cible_ms=7.313432 periode_cible_ms=9.751242
-17:54:51.878 moteur mode=rafale tentative=13 cycle_appui_ms=7.959100
-17:54:51.881 moteur mode=rafale tentative=14 pression_cible_ms=7.495733 periode_cible_ms=9.994311
-17:54:51.890 moteur mode=rafale tentative=14 cycle_appui_ms=8.959800
-17:54:51.892 moteur mode=rafale tentative=15 pression_cible_ms=6.984040 periode_cible_ms=9.312053
-17:54:51.899 moteur mode=rafale tentative=15 cycle_appui_ms=7.014400
-17:54:51.902 moteur mode=rafale tentative=16 pression_cible_ms=8.134446 periode_cible_ms=10.845928
-17:54:51.904 moteur relachement tentatives=16 bouton_ouvert=1
-17:54:51.910 moteur mode=rafale tentative=16 cycle_appui_ms=8.851200
-17:54:51.913 moteur fin_rafale tentatives=16 actif=1 maintien=0
-17:54:51.944 moteur arret_thread
-17:54:51.944 moteur activation=1
-17:54:51.944 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=0
-17:54:51.945 moteur debut_rafale tentatives=0
-17:54:51.945 moteur mode=rafale tentative=1 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:51.953 moteur mode=rafale tentative=1 cycle_appui_ms=7.855700
-17:54:51.956 moteur mode=rafale tentative=2 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:51.964 moteur mode=rafale tentative=2 cycle_appui_ms=7.977100
-17:54:51.967 moteur mode=rafale tentative=3 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:51.975 moteur mode=rafale tentative=3 cycle_appui_ms=7.909700
-17:54:51.978 moteur mode=rafale tentative=4 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:51.986 moteur mode=rafale tentative=4 cycle_appui_ms=7.976100
-17:54:51.989 moteur mode=rafale tentative=5 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:51.997 moteur mode=rafale tentative=5 cycle_appui_ms=7.965400
-17:54:52.000 moteur mode=rafale tentative=6 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:52.008 moteur mode=rafale tentative=6 cycle_appui_ms=8.014500
-17:54:52.011 moteur mode=rafale tentative=7 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:52.019 moteur mode=rafale tentative=7 cycle_appui_ms=7.948500
-17:54:52.019 moteur fin_maintien raison=sonde_bouton_relache
-17:54:52.019 moteur fin_rafale tentatives=7 actif=1 maintien=0
-17:54:52.293 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=0
-17:54:52.293 moteur debut_rafale tentatives=7
-17:54:52.293 moteur mode=rafale tentative=8 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:52.301 moteur mode=rafale tentative=8 cycle_appui_ms=7.905400
-17:54:52.304 moteur mode=rafale tentative=9 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:52.312 moteur mode=rafale tentative=9 cycle_appui_ms=7.969500
-17:54:52.315 moteur mode=rafale tentative=10 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:52.323 moteur mode=rafale tentative=10 cycle_appui_ms=7.995800
-17:54:52.326 moteur mode=rafale tentative=11 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:52.334 moteur mode=rafale tentative=11 cycle_appui_ms=8.018800
-17:54:52.337 moteur mode=rafale tentative=12 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:52.345 moteur mode=rafale tentative=12 cycle_appui_ms=8.016400
-17:54:52.348 moteur mode=rafale tentative=13 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:52.356 moteur mode=rafale tentative=13 cycle_appui_ms=8.023500
-17:54:52.359 moteur mode=rafale tentative=14 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:52.367 moteur mode=rafale tentative=14 cycle_appui_ms=8.037600
-17:54:52.370 moteur mode=rafale tentative=15 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:52.378 moteur mode=rafale tentative=15 cycle_appui_ms=8.001200
-17:54:52.381 moteur mode=rafale tentative=16 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:52.389 moteur mode=rafale tentative=16 cycle_appui_ms=7.996300
-17:54:52.392 moteur mode=rafale tentative=17 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:52.401 moteur mode=rafale tentative=17 cycle_appui_ms=8.847200
-17:54:52.402 moteur mode=rafale tentative=18 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:52.410 moteur mode=rafale tentative=18 cycle_appui_ms=8.031100
-17:54:52.413 moteur mode=rafale tentative=19 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-17:54:52.413 moteur relachement tentatives=19 bouton_ouvert=1
-17:54:52.421 moteur mode=rafale tentative=19 cycle_appui_ms=8.033300
-17:54:52.424 moteur fin_rafale tentatives=19 actif=1 maintien=0
-17:54:52.473 moteur arret_thread
-18:06:37.275 moteur activation=1
-18:06:37.275 moteur appui_accepte mode=rafale cps=50.000000 echelle=100.000000 jitter=0
-18:06:37.275 moteur debut_rafale tentatives=0
-18:06:37.276 moteur mode=rafale tentative=1 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.280 moteur mode=rafale tentative=1 correction_dx=2 correction_dy=2 correction_ms=3.717200
-18:06:37.291 moteur mode=rafale tentative=1 cycle_appui_ms=14.753000
-18:06:37.297 moteur mode=rafale tentative=2 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.301 moteur mode=rafale tentative=2 correction_dx=2 correction_dy=2 correction_ms=3.975000
-18:06:37.311 moteur mode=rafale tentative=2 cycle_appui_ms=13.992100
-18:06:37.318 moteur mode=rafale tentative=3 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.322 moteur mode=rafale tentative=3 correction_dx=-2 correction_dy=2 correction_ms=3.988800
-18:06:37.332 moteur mode=rafale tentative=3 cycle_appui_ms=13.986100
-18:06:37.340 moteur mode=rafale tentative=4 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.344 moteur mode=rafale tentative=4 correction_dx=-2 correction_dy=2 correction_ms=3.997700
-18:06:37.354 moteur mode=rafale tentative=4 cycle_appui_ms=13.999000
-18:06:37.360 moteur mode=rafale tentative=5 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.364 moteur mode=rafale tentative=5 correction_dx=2 correction_dy=2 correction_ms=3.957600
-18:06:37.374 moteur mode=rafale tentative=5 cycle_appui_ms=13.967900
-18:06:37.381 moteur mode=rafale tentative=6 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.385 moteur mode=rafale tentative=6 correction_dx=2 correction_dy=2 correction_ms=4.001800
-18:06:37.395 moteur mode=rafale tentative=6 cycle_appui_ms=14.060900
-18:06:37.401 moteur mode=rafale tentative=7 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.405 moteur mode=rafale tentative=7 correction_dx=-2 correction_dy=2 correction_ms=3.989800
-18:06:37.415 moteur mode=rafale tentative=7 cycle_appui_ms=14.019900
-18:06:37.423 moteur mode=rafale tentative=8 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.427 moteur mode=rafale tentative=8 correction_dx=-2 correction_dy=2 correction_ms=3.995000
-18:06:37.437 moteur mode=rafale tentative=8 cycle_appui_ms=13.998300
-18:06:37.443 moteur mode=rafale tentative=9 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.447 moteur mode=rafale tentative=9 correction_dx=2 correction_dy=2 correction_ms=3.975400
-18:06:37.457 moteur mode=rafale tentative=9 cycle_appui_ms=13.991900
-18:06:37.464 moteur mode=rafale tentative=10 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.468 moteur mode=rafale tentative=10 correction_dx=2 correction_dy=2 correction_ms=3.974900
-18:06:37.478 moteur mode=rafale tentative=10 cycle_appui_ms=13.984500
-18:06:37.486 moteur mode=rafale tentative=11 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.490 moteur mode=rafale tentative=11 correction_dx=-2 correction_dy=2 correction_ms=3.981800
-18:06:37.500 moteur mode=rafale tentative=11 cycle_appui_ms=13.983400
-18:06:37.507 moteur mode=rafale tentative=12 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.511 moteur mode=rafale tentative=12 correction_dx=-2 correction_dy=2 correction_ms=3.997500
-18:06:37.522 moteur mode=rafale tentative=12 cycle_appui_ms=14.904000
-18:06:37.528 moteur mode=rafale tentative=13 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.532 moteur mode=rafale tentative=13 correction_dx=2 correction_dy=2 correction_ms=3.996700
-18:06:37.542 moteur mode=rafale tentative=13 cycle_appui_ms=14.037600
-18:06:37.548 moteur mode=rafale tentative=14 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.552 moteur mode=rafale tentative=14 correction_dx=2 correction_dy=2 correction_ms=3.992500
-18:06:37.562 moteur mode=rafale tentative=14 cycle_appui_ms=13.986300
-18:06:37.568 moteur mode=rafale tentative=15 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.572 moteur mode=rafale tentative=15 correction_dx=-2 correction_dy=2 correction_ms=3.968000
-18:06:37.582 moteur mode=rafale tentative=15 cycle_appui_ms=13.982800
-18:06:37.590 moteur mode=rafale tentative=16 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.594 moteur mode=rafale tentative=16 correction_dx=-2 correction_dy=2 correction_ms=4.011500
-18:06:37.604 moteur mode=rafale tentative=16 cycle_appui_ms=13.999700
-18:06:37.610 moteur mode=rafale tentative=17 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.614 moteur mode=rafale tentative=17 correction_dx=2 correction_dy=2 correction_ms=3.967100
-18:06:37.623 moteur mode=rafale tentative=17 cycle_appui_ms=13.950100
-18:06:37.631 moteur mode=rafale tentative=18 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.635 moteur mode=rafale tentative=18 correction_dx=2 correction_dy=2 correction_ms=3.987400
-18:06:37.645 moteur mode=rafale tentative=18 cycle_appui_ms=14.026500
-18:06:37.651 moteur mode=rafale tentative=19 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.655 moteur mode=rafale tentative=19 correction_dx=-2 correction_dy=2 correction_ms=3.985700
-18:06:37.665 moteur mode=rafale tentative=19 cycle_appui_ms=13.997400
-18:06:37.672 moteur mode=rafale tentative=20 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:06:37.676 moteur mode=rafale tentative=20 correction_dx=-2 correction_dy=2 correction_ms=4.000900
-18:06:37.686 moteur relachement tentatives=20 bouton_ouvert=1
-18:06:37.686 moteur mode=rafale tentative=20 cycle_appui_ms=14.023300
-18:06:37.693 moteur fin_rafale tentatives=20 actif=1 maintien=0
-18:06:37.747 moteur arret_thread
-18:06:37.747 moteur activation=1
-18:06:37.747 moteur appui_accepte mode=simple
-18:06:37.747 moteur mode=simple tentative=1
-18:06:37.810 moteur relachement tentatives=1 bouton_ouvert=1
-18:06:37.810 moteur arret_thread
-18:06:37.810 moteur activation=1
-18:06:37.810 moteur appui_accepte mode=rafale cps=100.000000 echelle=100.000000 jitter=0
-18:06:37.810 moteur debut_rafale tentatives=0
-18:06:37.810 moteur mode=rafale tentative=1 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:37.814 moteur mode=rafale tentative=1 correction_dx=1 correction_dy=1 correction_ms=3.934300
-18:06:37.818 moteur mode=rafale tentative=1 cycle_appui_ms=7.931200
-18:06:37.821 moteur mode=rafale tentative=2 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:37.825 moteur mode=rafale tentative=2 correction_dx=1 correction_dy=1 correction_ms=4.026200
-18:06:37.829 moteur mode=rafale tentative=2 cycle_appui_ms=7.997800
-18:06:37.832 moteur mode=rafale tentative=3 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:37.836 moteur mode=rafale tentative=3 correction_dx=1 correction_dy=2 correction_ms=3.997200
-18:06:37.840 moteur mode=rafale tentative=3 cycle_appui_ms=8.004200
-18:06:37.843 moteur mode=rafale tentative=4 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:37.847 moteur mode=rafale tentative=4 correction_dx=1 correction_dy=1 correction_ms=4.001000
-18:06:37.851 moteur mode=rafale tentative=4 cycle_appui_ms=8.000300
-18:06:37.854 moteur mode=rafale tentative=5 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:37.858 moteur mode=rafale tentative=5 correction_dx=-1 correction_dy=1 correction_ms=3.974900
-18:06:37.862 moteur mode=rafale tentative=5 cycle_appui_ms=7.971500
-18:06:37.865 moteur mode=rafale tentative=6 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:37.869 moteur mode=rafale tentative=6 correction_dx=-1 correction_dy=1 correction_ms=4.004700
-18:06:37.873 moteur mode=rafale tentative=6 cycle_appui_ms=8.012500
-18:06:37.876 moteur mode=rafale tentative=7 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:37.880 moteur mode=rafale tentative=7 correction_dx=-1 correction_dy=1 correction_ms=4.026500
-18:06:37.884 moteur mode=rafale tentative=7 cycle_appui_ms=8.005300
-18:06:37.887 moteur mode=rafale tentative=8 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:37.891 moteur mode=rafale tentative=8 correction_dx=-1 correction_dy=2 correction_ms=3.527600
-18:06:37.896 moteur mode=rafale tentative=8 cycle_appui_ms=8.986700
-18:06:37.898 moteur mode=rafale tentative=9 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:37.902 moteur mode=rafale tentative=9 correction_dx=1 correction_dy=1 correction_ms=3.961900
-18:06:37.906 moteur mode=rafale tentative=9 cycle_appui_ms=7.995400
-18:06:37.909 moteur mode=rafale tentative=10 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:37.913 moteur mode=rafale tentative=10 correction_dx=1 correction_dy=1 correction_ms=4.003100
-18:06:37.917 moteur mode=rafale tentative=10 cycle_appui_ms=7.997800
-18:06:37.919 moteur mode=rafale tentative=11 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:37.923 moteur mode=rafale tentative=11 correction_dx=1 correction_dy=1 correction_ms=3.987500
-18:06:37.927 moteur mode=rafale tentative=11 cycle_appui_ms=7.980400
-18:06:37.930 moteur mode=rafale tentative=12 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:37.934 moteur activation=0
-18:06:37.934 moteur mode=rafale tentative=12 correction_dx=1 correction_dy=1 correction_ms=4.001400
-18:06:37.938 moteur mode=rafale tentative=12 cycle_appui_ms=7.995800
-18:06:37.941 moteur fin_rafale tentatives=12 actif=0 maintien=0
-18:06:38.054 moteur appui_ignore actif=0 maintien=0
-18:06:38.114 moteur arret_thread
-18:06:38.114 moteur activation=1
-18:06:38.114 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=30
-18:06:38.114 moteur debut_rafale tentatives=0
-18:06:38.116 moteur mode=rafale tentative=1 pression_cible_ms=7.964480 periode_cible_ms=10.619306
-18:06:38.124 moteur mode=rafale tentative=1 cycle_appui_ms=8.071500
-18:06:38.127 moteur mode=rafale tentative=2 pression_cible_ms=7.482822 periode_cible_ms=9.977096
-18:06:38.135 moteur mode=rafale tentative=2 cycle_appui_ms=7.997200
-18:06:38.138 moteur mode=rafale tentative=3 pression_cible_ms=8.050397 periode_cible_ms=10.733863
-18:06:38.147 moteur mode=rafale tentative=3 cycle_appui_ms=8.976800
-18:06:38.150 moteur mode=rafale tentative=4 pression_cible_ms=7.437079 periode_cible_ms=9.916106
-18:06:38.158 moteur mode=rafale tentative=4 cycle_appui_ms=8.007600
-18:06:38.161 moteur mode=rafale tentative=5 pression_cible_ms=6.735258 periode_cible_ms=8.980344
-18:06:38.168 moteur mode=rafale tentative=5 cycle_appui_ms=6.997000
-18:06:38.171 moteur mode=rafale tentative=6 pression_cible_ms=7.084161 periode_cible_ms=9.445548
-18:06:38.179 moteur mode=rafale tentative=6 cycle_appui_ms=8.024800
-18:06:38.181 moteur mode=rafale tentative=7 pression_cible_ms=6.987352 periode_cible_ms=9.316470
-18:06:38.188 moteur mode=rafale tentative=7 cycle_appui_ms=7.019500
-18:06:38.191 moteur mode=rafale tentative=8 pression_cible_ms=8.580440 periode_cible_ms=11.440587
-18:06:38.200 moteur mode=rafale tentative=8 cycle_appui_ms=9.003600
-18:06:38.203 moteur mode=rafale tentative=9 pression_cible_ms=8.380783 periode_cible_ms=11.174378
-18:06:38.212 moteur mode=rafale tentative=9 cycle_appui_ms=8.608500
-18:06:38.215 moteur mode=rafale tentative=10 pression_cible_ms=7.286757 periode_cible_ms=9.715676
-18:06:38.223 moteur mode=rafale tentative=10 cycle_appui_ms=7.993300
-18:06:38.226 moteur mode=rafale tentative=11 pression_cible_ms=7.077160 periode_cible_ms=9.436213
-18:06:38.234 moteur mode=rafale tentative=11 cycle_appui_ms=8.005700
-18:06:38.235 moteur mode=rafale tentative=12 pression_cible_ms=6.519006 periode_cible_ms=8.692008
-18:06:38.242 moteur mode=rafale tentative=12 cycle_appui_ms=6.995500
-18:06:38.245 moteur mode=rafale tentative=13 pression_cible_ms=8.123422 periode_cible_ms=10.831229
-18:06:38.254 moteur mode=rafale tentative=13 cycle_appui_ms=9.003800
-18:06:38.257 moteur mode=rafale tentative=14 pression_cible_ms=8.301165 periode_cible_ms=11.068219
-18:06:38.266 moteur mode=rafale tentative=14 cycle_appui_ms=8.998000
-18:06:38.269 moteur mode=rafale tentative=15 pression_cible_ms=8.093098 periode_cible_ms=10.790797
-18:06:38.274 moteur relachement tentatives=15 bouton_ouvert=1
-18:06:38.278 moteur mode=rafale tentative=15 cycle_appui_ms=8.974000
-18:06:38.281 moteur fin_rafale tentatives=15 actif=1 maintien=0
-18:06:38.314 moteur arret_thread
-18:06:38.314 moteur activation=1
-18:06:38.314 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=0
-18:06:38.314 moteur debut_rafale tentatives=0
-18:06:38.314 moteur mode=rafale tentative=1 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.322 moteur mode=rafale tentative=1 cycle_appui_ms=7.560700
-18:06:38.325 moteur mode=rafale tentative=2 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.333 moteur mode=rafale tentative=2 cycle_appui_ms=7.987800
-18:06:38.336 moteur mode=rafale tentative=3 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.344 moteur mode=rafale tentative=3 cycle_appui_ms=7.998600
-18:06:38.347 moteur mode=rafale tentative=4 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.355 moteur mode=rafale tentative=4 cycle_appui_ms=8.001400
-18:06:38.358 moteur mode=rafale tentative=5 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.366 moteur mode=rafale tentative=5 cycle_appui_ms=8.004000
-18:06:38.369 moteur mode=rafale tentative=6 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.377 moteur mode=rafale tentative=6 cycle_appui_ms=7.997500
-18:06:38.380 moteur mode=rafale tentative=7 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.388 moteur mode=rafale tentative=7 cycle_appui_ms=7.954600
-18:06:38.388 moteur fin_maintien raison=sonde_bouton_relache
-18:06:38.388 moteur fin_rafale tentatives=7 actif=1 maintien=0
-18:06:38.663 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=0
-18:06:38.663 moteur debut_rafale tentatives=7
-18:06:38.663 moteur mode=rafale tentative=8 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.671 moteur mode=rafale tentative=8 cycle_appui_ms=7.874200
-18:06:38.674 moteur mode=rafale tentative=9 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.682 moteur mode=rafale tentative=9 cycle_appui_ms=7.986200
-18:06:38.685 moteur mode=rafale tentative=10 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.693 moteur mode=rafale tentative=10 cycle_appui_ms=7.978800
-18:06:38.696 moteur mode=rafale tentative=11 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.704 moteur mode=rafale tentative=11 cycle_appui_ms=7.817800
-18:06:38.707 moteur mode=rafale tentative=12 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.715 moteur mode=rafale tentative=12 cycle_appui_ms=7.982300
-18:06:38.718 moteur mode=rafale tentative=13 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.726 moteur mode=rafale tentative=13 cycle_appui_ms=8.001700
-18:06:38.729 moteur mode=rafale tentative=14 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.737 moteur mode=rafale tentative=14 cycle_appui_ms=7.662600
-18:06:38.740 moteur mode=rafale tentative=15 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.748 moteur mode=rafale tentative=15 cycle_appui_ms=8.001900
-18:06:38.751 moteur mode=rafale tentative=16 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.759 moteur mode=rafale tentative=16 cycle_appui_ms=7.999400
-18:06:38.762 moteur mode=rafale tentative=17 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.770 moteur mode=rafale tentative=17 cycle_appui_ms=7.992300
-18:06:38.773 moteur mode=rafale tentative=18 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.781 moteur mode=rafale tentative=18 cycle_appui_ms=8.001300
-18:06:38.784 moteur mode=rafale tentative=19 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:06:38.784 moteur relachement tentatives=19 bouton_ouvert=1
-18:06:38.792 moteur mode=rafale tentative=19 cycle_appui_ms=7.977600
-18:06:38.795 moteur fin_rafale tentatives=19 actif=1 maintien=0
-18:06:38.844 moteur arret_thread
-18:07:22.696 moteur activation=1
-18:07:22.696 moteur appui_accepte mode=rafale cps=50.000000 echelle=100.000000 jitter=0
-18:07:22.697 moteur debut_rafale tentatives=0
-18:07:22.697 moteur mode=rafale tentative=1 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:22.701 moteur mode=rafale tentative=1 correction_dx=2 correction_dy=2 correction_ms=3.861800
-18:07:22.712 moteur mode=rafale tentative=1 cycle_appui_ms=14.866700
-18:07:22.718 moteur mode=rafale tentative=2 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:22.722 moteur mode=rafale tentative=2 correction_dx=2 correction_dy=2 correction_ms=4.001100
-18:07:22.732 moteur mode=rafale tentative=2 cycle_appui_ms=13.992400
-18:07:22.740 moteur mode=rafale tentative=3 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:22.744 moteur mode=rafale tentative=3 correction_dx=-2 correction_dy=2 correction_ms=4.009200
-18:07:22.754 moteur mode=rafale tentative=3 cycle_appui_ms=14.041400
-18:07:22.760 moteur mode=rafale tentative=4 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:22.764 moteur mode=rafale tentative=4 correction_dx=-2 correction_dy=2 correction_ms=3.988900
-18:07:22.774 moteur mode=rafale tentative=4 cycle_appui_ms=13.993800
-18:07:22.781 moteur mode=rafale tentative=5 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:22.785 moteur mode=rafale tentative=5 correction_dx=2 correction_dy=2 correction_ms=3.972900
-18:07:22.795 moteur mode=rafale tentative=5 cycle_appui_ms=13.966600
-18:07:22.803 moteur mode=rafale tentative=6 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:22.807 moteur mode=rafale tentative=6 correction_dx=2 correction_dy=2 correction_ms=3.994700
-18:07:22.817 moteur mode=rafale tentative=6 cycle_appui_ms=14.008700
-18:07:22.824 moteur mode=rafale tentative=7 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:22.828 moteur mode=rafale tentative=7 correction_dx=-2 correction_dy=2 correction_ms=3.996700
-18:07:22.838 moteur mode=rafale tentative=7 cycle_appui_ms=13.992100
-18:07:22.844 moteur mode=rafale tentative=8 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:22.848 moteur mode=rafale tentative=8 correction_dx=-2 correction_dy=2 correction_ms=3.981100
-18:07:22.859 moteur mode=rafale tentative=8 cycle_appui_ms=15.206900
-18:07:22.865 moteur mode=rafale tentative=9 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:22.869 moteur mode=rafale tentative=9 correction_dx=2 correction_dy=2 correction_ms=3.979500
-18:07:22.879 moteur mode=rafale tentative=9 cycle_appui_ms=13.985200
-18:07:22.887 moteur mode=rafale tentative=10 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:22.891 moteur mode=rafale tentative=10 correction_dx=2 correction_dy=2 correction_ms=3.745200
-18:07:22.902 moteur mode=rafale tentative=10 cycle_appui_ms=14.765000
-18:07:22.908 moteur mode=rafale tentative=11 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:22.912 moteur mode=rafale tentative=11 correction_dx=-2 correction_dy=2 correction_ms=4.063600
-18:07:22.922 moteur mode=rafale tentative=11 cycle_appui_ms=14.064500
-18:07:22.928 moteur mode=rafale tentative=12 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:22.932 moteur mode=rafale tentative=12 correction_dx=-2 correction_dy=2 correction_ms=3.985100
-18:07:22.942 moteur mode=rafale tentative=12 cycle_appui_ms=13.931700
-18:07:22.949 moteur mode=rafale tentative=13 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:22.953 moteur mode=rafale tentative=13 correction_dx=2 correction_dy=2 correction_ms=3.950200
-18:07:22.963 moteur mode=rafale tentative=13 cycle_appui_ms=13.952000
-18:07:22.971 moteur mode=rafale tentative=14 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:22.975 moteur mode=rafale tentative=14 correction_dx=2 correction_dy=2 correction_ms=3.950800
-18:07:22.985 moteur mode=rafale tentative=14 cycle_appui_ms=13.952900
-18:07:22.992 moteur mode=rafale tentative=15 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:22.996 moteur mode=rafale tentative=15 correction_dx=-2 correction_dy=2 correction_ms=4.002000
-18:07:23.006 moteur mode=rafale tentative=15 cycle_appui_ms=13.999300
-18:07:23.012 moteur mode=rafale tentative=16 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:23.016 moteur mode=rafale tentative=16 correction_dx=-2 correction_dy=2 correction_ms=3.967000
-18:07:23.026 moteur mode=rafale tentative=16 cycle_appui_ms=14.007800
-18:07:23.032 moteur mode=rafale tentative=17 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:23.036 moteur mode=rafale tentative=17 correction_dx=2 correction_dy=2 correction_ms=3.967700
-18:07:23.046 moteur mode=rafale tentative=17 cycle_appui_ms=14.016200
-18:07:23.054 moteur mode=rafale tentative=18 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:23.058 moteur mode=rafale tentative=18 correction_dx=2 correction_dy=2 correction_ms=3.979700
-18:07:23.068 moteur mode=rafale tentative=18 cycle_appui_ms=13.997000
-18:07:23.075 moteur mode=rafale tentative=19 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:23.079 moteur mode=rafale tentative=19 correction_dx=-2 correction_dy=2 correction_ms=4.003500
-18:07:23.089 moteur mode=rafale tentative=19 cycle_appui_ms=14.125500
-18:07:23.096 moteur mode=rafale tentative=20 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:07:23.100 moteur mode=rafale tentative=20 correction_dx=-2 correction_dy=2 correction_ms=4.000000
-18:07:23.105 moteur relachement tentatives=20 bouton_ouvert=1
-18:07:23.110 moteur mode=rafale tentative=20 cycle_appui_ms=14.036000
-18:07:23.116 moteur fin_rafale tentatives=20 actif=1 maintien=0
-18:07:23.166 moteur arret_thread
-18:07:23.166 moteur activation=1
-18:07:23.166 moteur appui_accepte mode=simple
-18:07:23.166 moteur mode=simple tentative=1
-18:07:23.229 moteur relachement tentatives=1 bouton_ouvert=1
-18:07:23.229 moteur arret_thread
-18:07:23.229 moteur activation=1
-18:07:23.229 moteur appui_accepte mode=rafale cps=100.000000 echelle=100.000000 jitter=0
-18:07:23.229 moteur debut_rafale tentatives=0
-18:07:23.230 moteur mode=rafale tentative=1 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.234 moteur mode=rafale tentative=1 correction_dx=1 correction_dy=1 correction_ms=4.024900
-18:07:23.238 moteur mode=rafale tentative=1 cycle_appui_ms=8.009400
-18:07:23.241 moteur mode=rafale tentative=2 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.245 moteur mode=rafale tentative=2 correction_dx=1 correction_dy=1 correction_ms=4.011000
-18:07:23.249 moteur mode=rafale tentative=2 cycle_appui_ms=7.979200
-18:07:23.252 moteur mode=rafale tentative=3 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.256 moteur mode=rafale tentative=3 correction_dx=1 correction_dy=2 correction_ms=4.047000
-18:07:23.260 moteur mode=rafale tentative=3 cycle_appui_ms=7.998500
-18:07:23.263 moteur mode=rafale tentative=4 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.267 moteur mode=rafale tentative=4 correction_dx=1 correction_dy=1 correction_ms=4.010200
-18:07:23.271 moteur mode=rafale tentative=4 cycle_appui_ms=8.003700
-18:07:23.274 moteur mode=rafale tentative=5 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.278 moteur mode=rafale tentative=5 correction_dx=-1 correction_dy=1 correction_ms=4.035900
-18:07:23.282 moteur mode=rafale tentative=5 cycle_appui_ms=8.005900
-18:07:23.285 moteur mode=rafale tentative=6 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.289 moteur mode=rafale tentative=6 correction_dx=-1 correction_dy=1 correction_ms=4.003100
-18:07:23.293 moteur mode=rafale tentative=6 cycle_appui_ms=8.000000
-18:07:23.296 moteur mode=rafale tentative=7 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.300 moteur mode=rafale tentative=7 correction_dx=-1 correction_dy=1 correction_ms=4.000200
-18:07:23.304 moteur mode=rafale tentative=7 cycle_appui_ms=8.021000
-18:07:23.307 moteur mode=rafale tentative=8 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.311 moteur mode=rafale tentative=8 correction_dx=-1 correction_dy=2 correction_ms=4.020600
-18:07:23.315 moteur mode=rafale tentative=8 cycle_appui_ms=7.997700
-18:07:23.318 moteur mode=rafale tentative=9 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.322 moteur mode=rafale tentative=9 correction_dx=1 correction_dy=1 correction_ms=3.974000
-18:07:23.326 moteur mode=rafale tentative=9 cycle_appui_ms=7.979400
-18:07:23.329 moteur mode=rafale tentative=10 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.333 moteur mode=rafale tentative=10 correction_dx=1 correction_dy=1 correction_ms=4.008400
-18:07:23.337 moteur mode=rafale tentative=10 cycle_appui_ms=8.003900
-18:07:23.340 moteur mode=rafale tentative=11 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.344 moteur mode=rafale tentative=11 correction_dx=1 correction_dy=1 correction_ms=3.978400
-18:07:23.348 moteur mode=rafale tentative=11 cycle_appui_ms=8.014700
-18:07:23.351 moteur mode=rafale tentative=12 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.353 moteur activation=0
-18:07:23.355 moteur mode=rafale tentative=12 correction_dx=1 correction_dy=1 correction_ms=3.988500
-18:07:23.359 moteur mode=rafale tentative=12 cycle_appui_ms=8.018400
-18:07:23.362 moteur fin_rafale tentatives=12 actif=0 maintien=0
-18:07:23.474 moteur appui_ignore actif=0 maintien=0
-18:07:23.534 moteur arret_thread
-18:07:23.534 moteur activation=1
-18:07:23.534 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=30
-18:07:23.535 moteur debut_rafale tentatives=0
-18:07:23.536 moteur mode=rafale tentative=1 pression_cible_ms=7.378731 periode_cible_ms=9.838309
-18:07:23.544 moteur mode=rafale tentative=1 cycle_appui_ms=7.779600
-18:07:23.547 moteur mode=rafale tentative=2 pression_cible_ms=8.046526 periode_cible_ms=10.728702
-18:07:23.556 moteur mode=rafale tentative=2 cycle_appui_ms=9.008100
-18:07:23.559 moteur mode=rafale tentative=3 pression_cible_ms=6.539278 periode_cible_ms=8.719037
-18:07:23.566 moteur mode=rafale tentative=3 cycle_appui_ms=6.991600
-18:07:23.569 moteur mode=rafale tentative=4 pression_cible_ms=8.539212 periode_cible_ms=11.385616
-18:07:23.578 moteur mode=rafale tentative=4 cycle_appui_ms=8.897900
-18:07:23.581 moteur mode=rafale tentative=5 pression_cible_ms=8.337662 periode_cible_ms=11.116882
-18:07:23.590 moteur mode=rafale tentative=5 cycle_appui_ms=9.011800
-18:07:23.593 moteur mode=rafale tentative=6 pression_cible_ms=7.196896 periode_cible_ms=9.595862
-18:07:23.601 moteur mode=rafale tentative=6 cycle_appui_ms=7.862800
-18:07:23.604 moteur mode=rafale tentative=7 pression_cible_ms=8.144201 periode_cible_ms=10.858935
-18:07:23.613 moteur mode=rafale tentative=7 cycle_appui_ms=8.984100
-18:07:23.616 moteur mode=rafale tentative=8 pression_cible_ms=7.592755 periode_cible_ms=10.123674
-18:07:23.624 moteur mode=rafale tentative=8 cycle_appui_ms=7.994600
-18:07:23.627 moteur mode=rafale tentative=9 pression_cible_ms=8.523766 periode_cible_ms=11.365022
-18:07:23.636 moteur mode=rafale tentative=9 cycle_appui_ms=8.947100
-18:07:23.639 moteur mode=rafale tentative=10 pression_cible_ms=6.989787 periode_cible_ms=9.319716
-18:07:23.647 moteur mode=rafale tentative=10 cycle_appui_ms=8.465600
-18:07:23.649 moteur mode=rafale tentative=11 pression_cible_ms=6.869708 periode_cible_ms=9.159610
-18:07:23.656 moteur mode=rafale tentative=11 cycle_appui_ms=6.988200
-18:07:23.659 moteur mode=rafale tentative=12 pression_cible_ms=6.426053 periode_cible_ms=8.568070
-18:07:23.666 moteur mode=rafale tentative=12 cycle_appui_ms=7.023500
-18:07:23.669 moteur mode=rafale tentative=13 pression_cible_ms=6.765816 periode_cible_ms=9.021088
-18:07:23.676 moteur mode=rafale tentative=13 cycle_appui_ms=7.000400
-18:07:23.679 moteur mode=rafale tentative=14 pression_cible_ms=8.350369 periode_cible_ms=11.133825
-18:07:23.688 moteur mode=rafale tentative=14 cycle_appui_ms=8.986300
-18:07:23.691 moteur mode=rafale tentative=15 pression_cible_ms=6.848916 periode_cible_ms=9.131889
-18:07:23.694 moteur relachement tentatives=15 bouton_ouvert=1
-18:07:23.698 moteur mode=rafale tentative=15 cycle_appui_ms=6.991100
-18:07:23.701 moteur fin_rafale tentatives=15 actif=1 maintien=0
-18:07:23.735 moteur arret_thread
-18:07:23.735 moteur activation=1
-18:07:23.735 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=0
-18:07:23.735 moteur debut_rafale tentatives=0
-18:07:23.735 moteur mode=rafale tentative=1 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.743 moteur mode=rafale tentative=1 cycle_appui_ms=7.935500
-18:07:23.746 moteur mode=rafale tentative=2 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.754 moteur mode=rafale tentative=2 cycle_appui_ms=8.009300
-18:07:23.757 moteur mode=rafale tentative=3 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.765 moteur mode=rafale tentative=3 cycle_appui_ms=7.843100
-18:07:23.768 moteur mode=rafale tentative=4 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.776 moteur mode=rafale tentative=4 cycle_appui_ms=8.066900
-18:07:23.779 moteur mode=rafale tentative=5 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.787 moteur mode=rafale tentative=5 cycle_appui_ms=7.998700
-18:07:23.790 moteur mode=rafale tentative=6 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.798 moteur mode=rafale tentative=6 cycle_appui_ms=8.002000
-18:07:23.801 moteur mode=rafale tentative=7 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:23.809 moteur mode=rafale tentative=7 cycle_appui_ms=7.992900
-18:07:23.809 moteur fin_maintien raison=sonde_bouton_relache
-18:07:23.809 moteur fin_rafale tentatives=7 actif=1 maintien=0
-18:07:24.084 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=0
-18:07:24.084 moteur debut_rafale tentatives=7
-18:07:24.084 moteur mode=rafale tentative=8 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:24.092 moteur mode=rafale tentative=8 cycle_appui_ms=7.786200
-18:07:24.095 moteur mode=rafale tentative=9 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:24.103 moteur mode=rafale tentative=9 cycle_appui_ms=8.021800
-18:07:24.106 moteur mode=rafale tentative=10 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:24.114 moteur mode=rafale tentative=10 cycle_appui_ms=8.000600
-18:07:24.117 moteur mode=rafale tentative=11 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:24.125 moteur mode=rafale tentative=11 cycle_appui_ms=7.997800
-18:07:24.128 moteur mode=rafale tentative=12 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:24.136 moteur mode=rafale tentative=12 cycle_appui_ms=8.013100
-18:07:24.139 moteur mode=rafale tentative=13 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:24.147 moteur mode=rafale tentative=13 cycle_appui_ms=8.000000
-18:07:24.150 moteur mode=rafale tentative=14 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:24.158 moteur mode=rafale tentative=14 cycle_appui_ms=8.246900
-18:07:24.161 moteur mode=rafale tentative=15 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:24.169 moteur mode=rafale tentative=15 cycle_appui_ms=8.017000
-18:07:24.172 moteur mode=rafale tentative=16 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:24.180 moteur mode=rafale tentative=16 cycle_appui_ms=7.992100
-18:07:24.183 moteur mode=rafale tentative=17 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:24.191 moteur mode=rafale tentative=17 cycle_appui_ms=8.013100
-18:07:24.194 moteur mode=rafale tentative=18 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:07:24.202 moteur mode=rafale tentative=18 cycle_appui_ms=8.012900
-18:07:24.204 moteur relachement tentatives=18 bouton_ouvert=0
-18:07:24.205 moteur fin_rafale tentatives=18 actif=1 maintien=0
-18:07:24.265 moteur arret_thread
-18:17:00.817 moteur activation=1
-18:17:00.817 moteur appui_accepte mode=rafale cps=50.000000 echelle=100.000000 jitter=0
-18:17:00.818 moteur debut_rafale tentatives=0
-18:17:00.818 moteur mode=rafale tentative=1 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:00.822 moteur mode=rafale tentative=1 correction_dx=2 correction_dy=2 correction_ms=3.570100
-18:17:00.833 moteur mode=rafale tentative=1 cycle_appui_ms=14.582900
-18:17:00.839 moteur mode=rafale tentative=2 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:00.843 moteur mode=rafale tentative=2 correction_dx=2 correction_dy=2 correction_ms=3.998400
-18:17:00.853 moteur mode=rafale tentative=2 cycle_appui_ms=14.002300
-18:17:00.859 moteur mode=rafale tentative=3 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:00.863 moteur mode=rafale tentative=3 correction_dx=-2 correction_dy=2 correction_ms=4.002900
-18:17:00.873 moteur mode=rafale tentative=3 cycle_appui_ms=13.999100
-18:17:00.881 moteur mode=rafale tentative=4 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:00.885 moteur mode=rafale tentative=4 correction_dx=-2 correction_dy=2 correction_ms=4.008300
-18:17:00.895 moteur mode=rafale tentative=4 cycle_appui_ms=14.000500
-18:17:00.902 moteur mode=rafale tentative=5 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:00.906 moteur mode=rafale tentative=5 correction_dx=2 correction_dy=2 correction_ms=4.005200
-18:17:00.916 moteur mode=rafale tentative=5 cycle_appui_ms=13.994600
-18:17:00.924 moteur mode=rafale tentative=6 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:00.928 moteur mode=rafale tentative=6 correction_dx=2 correction_dy=2 correction_ms=3.986400
-18:17:00.938 moteur mode=rafale tentative=6 cycle_appui_ms=13.998400
-18:17:00.945 moteur mode=rafale tentative=7 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:00.949 moteur mode=rafale tentative=7 correction_dx=-2 correction_dy=2 correction_ms=3.966600
-18:17:00.959 moteur mode=rafale tentative=7 cycle_appui_ms=13.980900
-18:17:00.967 moteur mode=rafale tentative=8 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:00.971 moteur mode=rafale tentative=8 correction_dx=-2 correction_dy=2 correction_ms=3.990700
-18:17:00.981 moteur mode=rafale tentative=8 cycle_appui_ms=14.006500
-18:17:00.987 moteur mode=rafale tentative=9 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:00.991 moteur mode=rafale tentative=9 correction_dx=2 correction_dy=2 correction_ms=3.977200
-18:17:01.001 moteur mode=rafale tentative=9 cycle_appui_ms=13.996400
-18:17:01.008 moteur mode=rafale tentative=10 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:01.012 moteur mode=rafale tentative=10 correction_dx=2 correction_dy=2 correction_ms=4.013700
-18:17:01.022 moteur mode=rafale tentative=10 cycle_appui_ms=14.005200
-18:17:01.028 moteur mode=rafale tentative=11 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:01.032 moteur mode=rafale tentative=11 correction_dx=-2 correction_dy=2 correction_ms=3.981300
-18:17:01.042 moteur mode=rafale tentative=11 cycle_appui_ms=13.998700
-18:17:01.050 moteur mode=rafale tentative=12 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:01.054 moteur mode=rafale tentative=12 correction_dx=-2 correction_dy=2 correction_ms=3.998700
-18:17:01.064 moteur mode=rafale tentative=12 cycle_appui_ms=13.982100
-18:17:01.070 moteur mode=rafale tentative=13 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:01.074 moteur mode=rafale tentative=13 correction_dx=2 correction_dy=2 correction_ms=3.967800
-18:17:01.084 moteur mode=rafale tentative=13 cycle_appui_ms=13.986900
-18:17:01.090 moteur mode=rafale tentative=14 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:01.094 moteur mode=rafale tentative=14 correction_dx=2 correction_dy=2 correction_ms=3.930600
-18:17:01.104 moteur mode=rafale tentative=14 cycle_appui_ms=14.117000
-18:17:01.111 moteur mode=rafale tentative=15 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:01.115 moteur mode=rafale tentative=15 correction_dx=-2 correction_dy=2 correction_ms=3.971500
-18:17:01.125 moteur mode=rafale tentative=15 cycle_appui_ms=13.966800
-18:17:01.133 moteur mode=rafale tentative=16 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:01.137 moteur mode=rafale tentative=16 correction_dx=-2 correction_dy=2 correction_ms=3.985600
-18:17:01.147 moteur mode=rafale tentative=16 cycle_appui_ms=14.047100
-18:17:01.153 moteur mode=rafale tentative=17 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:01.157 moteur mode=rafale tentative=17 correction_dx=2 correction_dy=2 correction_ms=3.958000
-18:17:01.167 moteur mode=rafale tentative=17 cycle_appui_ms=13.977200
-18:17:01.174 moteur mode=rafale tentative=18 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:01.178 moteur mode=rafale tentative=18 correction_dx=2 correction_dy=2 correction_ms=4.015200
-18:17:01.188 moteur mode=rafale tentative=18 cycle_appui_ms=14.008200
-18:17:01.196 moteur mode=rafale tentative=19 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:01.200 moteur mode=rafale tentative=19 correction_dx=-2 correction_dy=2 correction_ms=3.987400
-18:17:01.210 moteur mode=rafale tentative=19 cycle_appui_ms=13.996400
-18:17:01.217 moteur mode=rafale tentative=20 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-18:17:01.221 moteur mode=rafale tentative=20 correction_dx=-2 correction_dy=2 correction_ms=3.977800
-18:17:01.231 moteur mode=rafale tentative=20 cycle_appui_ms=13.992100
-18:17:01.231 moteur relachement tentatives=20 bouton_ouvert=1
-18:17:01.239 moteur fin_rafale tentatives=20 actif=1 maintien=0
-18:17:01.292 moteur arret_thread
-18:17:01.293 moteur activation=1
-18:17:01.293 moteur appui_accepte mode=simple
-18:17:01.293 moteur mode=simple tentative=1
-18:17:01.355 moteur relachement tentatives=1 bouton_ouvert=1
-18:17:01.355 moteur arret_thread
-18:17:01.356 moteur activation=1
-18:17:01.356 moteur appui_accepte mode=rafale cps=100.000000 echelle=100.000000 jitter=0
-18:17:01.356 moteur debut_rafale tentatives=0
-18:17:01.356 moteur mode=rafale tentative=1 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.360 moteur mode=rafale tentative=1 correction_dx=1 correction_dy=1 correction_ms=3.987300
-18:17:01.364 moteur mode=rafale tentative=1 cycle_appui_ms=7.983700
-18:17:01.367 moteur mode=rafale tentative=2 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.371 moteur mode=rafale tentative=2 correction_dx=1 correction_dy=1 correction_ms=4.003500
-18:17:01.375 moteur mode=rafale tentative=2 cycle_appui_ms=8.006600
-18:17:01.378 moteur mode=rafale tentative=3 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.382 moteur mode=rafale tentative=3 correction_dx=1 correction_dy=2 correction_ms=4.016100
-18:17:01.386 moteur mode=rafale tentative=3 cycle_appui_ms=7.997900
-18:17:01.389 moteur mode=rafale tentative=4 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.393 moteur mode=rafale tentative=4 correction_dx=1 correction_dy=1 correction_ms=4.002100
-18:17:01.397 moteur mode=rafale tentative=4 cycle_appui_ms=8.007000
-18:17:01.400 moteur mode=rafale tentative=5 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.404 moteur mode=rafale tentative=5 correction_dx=-1 correction_dy=1 correction_ms=4.048500
-18:17:01.408 moteur mode=rafale tentative=5 cycle_appui_ms=7.982400
-18:17:01.411 moteur mode=rafale tentative=6 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.415 moteur mode=rafale tentative=6 correction_dx=-1 correction_dy=1 correction_ms=4.011100
-18:17:01.419 moteur mode=rafale tentative=6 cycle_appui_ms=7.997400
-18:17:01.422 moteur mode=rafale tentative=7 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.426 moteur mode=rafale tentative=7 correction_dx=-1 correction_dy=1 correction_ms=4.041700
-18:17:01.430 moteur mode=rafale tentative=7 cycle_appui_ms=7.994500
-18:17:01.433 moteur mode=rafale tentative=8 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.437 moteur mode=rafale tentative=8 correction_dx=-1 correction_dy=2 correction_ms=3.995600
-18:17:01.441 moteur mode=rafale tentative=8 cycle_appui_ms=7.977700
-18:17:01.444 moteur mode=rafale tentative=9 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.448 moteur mode=rafale tentative=9 correction_dx=1 correction_dy=1 correction_ms=3.943900
-18:17:01.452 moteur mode=rafale tentative=9 cycle_appui_ms=7.944800
-18:17:01.455 moteur mode=rafale tentative=10 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.459 moteur mode=rafale tentative=10 correction_dx=1 correction_dy=1 correction_ms=4.011600
-18:17:01.463 moteur mode=rafale tentative=10 cycle_appui_ms=8.002100
-18:17:01.466 moteur mode=rafale tentative=11 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.470 moteur mode=rafale tentative=11 correction_dx=1 correction_dy=1 correction_ms=3.986500
-18:17:01.474 moteur mode=rafale tentative=11 cycle_appui_ms=7.986300
-18:17:01.477 moteur mode=rafale tentative=12 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.479 moteur activation=0
-18:17:01.481 moteur mode=rafale tentative=12 correction_dx=1 correction_dy=1 correction_ms=3.996800
-18:17:01.485 moteur mode=rafale tentative=12 cycle_appui_ms=7.998300
-18:17:01.488 moteur fin_rafale tentatives=12 actif=0 maintien=0
-18:17:01.600 moteur appui_ignore actif=0 maintien=0
-18:17:01.661 moteur arret_thread
-18:17:01.662 moteur activation=1
-18:17:01.662 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=30
-18:17:01.662 moteur debut_rafale tentatives=0
-18:17:01.663 moteur mode=rafale tentative=1 pression_cible_ms=7.610634 periode_cible_ms=10.147512
-18:17:01.671 moteur mode=rafale tentative=1 cycle_appui_ms=7.664400
-18:17:01.674 moteur mode=rafale tentative=2 pression_cible_ms=8.103427 periode_cible_ms=10.804570
-18:17:01.683 moteur mode=rafale tentative=2 cycle_appui_ms=8.999300
-18:17:01.686 moteur mode=rafale tentative=3 pression_cible_ms=6.906917 periode_cible_ms=9.209222
-18:17:01.693 moteur mode=rafale tentative=3 cycle_appui_ms=6.997100
-18:17:01.696 moteur mode=rafale tentative=4 pression_cible_ms=7.679033 periode_cible_ms=10.238710
-18:17:01.704 moteur mode=rafale tentative=4 cycle_appui_ms=7.997700
-18:17:01.707 moteur mode=rafale tentative=5 pression_cible_ms=6.981964 periode_cible_ms=9.309285
-18:17:01.714 moteur mode=rafale tentative=5 cycle_appui_ms=7.030700
-18:17:01.717 moteur mode=rafale tentative=6 pression_cible_ms=7.434952 periode_cible_ms=9.913270
-18:17:01.725 moteur mode=rafale tentative=6 cycle_appui_ms=7.987400
-18:17:01.728 moteur mode=rafale tentative=7 pression_cible_ms=6.886736 periode_cible_ms=9.182315
-18:17:01.735 moteur mode=rafale tentative=7 cycle_appui_ms=6.988100
-18:17:01.738 moteur mode=rafale tentative=8 pression_cible_ms=7.671094 periode_cible_ms=10.228126
-18:17:01.746 moteur mode=rafale tentative=8 cycle_appui_ms=7.986400
-18:17:01.749 moteur mode=rafale tentative=9 pression_cible_ms=8.260619 periode_cible_ms=11.014158
-18:17:01.758 moteur mode=rafale tentative=9 cycle_appui_ms=9.001500
-18:17:01.761 moteur mode=rafale tentative=10 pression_cible_ms=6.447662 periode_cible_ms=8.596882
-18:17:01.768 moteur mode=rafale tentative=10 cycle_appui_ms=7.001700
-18:17:01.771 moteur mode=rafale tentative=11 pression_cible_ms=7.287440 periode_cible_ms=9.716586
-18:17:01.779 moteur mode=rafale tentative=11 cycle_appui_ms=8.006900
-18:17:01.782 moteur mode=rafale tentative=12 pression_cible_ms=8.439978 periode_cible_ms=11.253304
-18:17:01.791 moteur mode=rafale tentative=12 cycle_appui_ms=9.002700
-18:17:01.794 moteur mode=rafale tentative=13 pression_cible_ms=8.088690 periode_cible_ms=10.784921
-18:17:01.803 moteur mode=rafale tentative=13 cycle_appui_ms=9.025400
-18:17:01.806 moteur mode=rafale tentative=14 pression_cible_ms=7.948266 periode_cible_ms=10.597687
-18:17:01.814 moteur mode=rafale tentative=14 cycle_appui_ms=7.990600
-18:17:01.817 moteur mode=rafale tentative=15 pression_cible_ms=7.768802 periode_cible_ms=10.358402
-18:17:01.820 moteur relachement tentatives=15 bouton_ouvert=1
-18:17:01.825 moteur mode=rafale tentative=15 cycle_appui_ms=7.996200
-18:17:01.828 moteur fin_rafale tentatives=15 actif=1 maintien=0
-18:17:01.861 moteur arret_thread
-18:17:01.861 moteur activation=1
-18:17:01.861 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=0
-18:17:01.861 moteur debut_rafale tentatives=0
-18:17:01.861 moteur mode=rafale tentative=1 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.869 moteur mode=rafale tentative=1 cycle_appui_ms=7.765900
-18:17:01.872 moteur mode=rafale tentative=2 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.880 moteur mode=rafale tentative=2 cycle_appui_ms=8.055600
-18:17:01.883 moteur mode=rafale tentative=3 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.891 moteur mode=rafale tentative=3 cycle_appui_ms=7.999100
-18:17:01.894 moteur mode=rafale tentative=4 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.902 moteur mode=rafale tentative=4 cycle_appui_ms=8.056100
-18:17:01.905 moteur mode=rafale tentative=5 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.913 moteur mode=rafale tentative=5 cycle_appui_ms=7.977800
-18:17:01.916 moteur mode=rafale tentative=6 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.924 moteur mode=rafale tentative=6 cycle_appui_ms=7.521100
-18:17:01.927 moteur mode=rafale tentative=7 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:01.935 moteur mode=rafale tentative=7 cycle_appui_ms=7.968600
-18:17:01.935 moteur fin_maintien raison=sonde_bouton_relache
-18:17:01.935 moteur fin_rafale tentatives=7 actif=1 maintien=0
-18:17:02.210 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=0
-18:17:02.210 moteur debut_rafale tentatives=7
-18:17:02.210 moteur mode=rafale tentative=8 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:02.218 moteur mode=rafale tentative=8 cycle_appui_ms=7.900300
-18:17:02.221 moteur mode=rafale tentative=9 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:02.229 moteur mode=rafale tentative=9 cycle_appui_ms=7.990300
-18:17:02.231 moteur mode=rafale tentative=10 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:02.239 moteur mode=rafale tentative=10 cycle_appui_ms=7.964100
-18:17:02.242 moteur mode=rafale tentative=11 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:02.250 moteur mode=rafale tentative=11 cycle_appui_ms=7.993600
-18:17:02.253 moteur mode=rafale tentative=12 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:02.261 moteur mode=rafale tentative=12 cycle_appui_ms=7.997900
-18:17:02.264 moteur mode=rafale tentative=13 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:02.272 moteur mode=rafale tentative=13 cycle_appui_ms=8.035400
-18:17:02.275 moteur mode=rafale tentative=14 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:02.284 moteur mode=rafale tentative=14 cycle_appui_ms=9.002700
-18:17:02.286 moteur mode=rafale tentative=15 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:02.294 moteur mode=rafale tentative=15 cycle_appui_ms=7.990700
-18:17:02.297 moteur mode=rafale tentative=16 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:02.305 moteur mode=rafale tentative=16 cycle_appui_ms=7.938400
-18:17:02.308 moteur mode=rafale tentative=17 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:02.316 moteur mode=rafale tentative=17 cycle_appui_ms=7.998700
-18:17:02.319 moteur mode=rafale tentative=18 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:02.327 moteur mode=rafale tentative=18 cycle_appui_ms=8.103700
-18:17:02.330 moteur mode=rafale tentative=19 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-18:17:02.330 moteur relachement tentatives=19 bouton_ouvert=1
-18:17:02.338 moteur mode=rafale tentative=19 cycle_appui_ms=8.002200
-18:17:02.341 moteur fin_rafale tentatives=19 actif=1 maintien=0
-18:17:02.391 moteur arret_thread
-18:17:02.392 moteur activation=1
-18:17:02.392 moteur appui_accepte mode=simple
-18:17:02.392 moteur mode=simple tentative=1
-18:17:02.392 moteur relachement tentatives=1 bouton_ouvert=1
-18:17:02.392 moteur appui_accepte mode=simple
-18:17:02.392 moteur mode=simple tentative=2
-18:17:02.392 moteur relachement tentatives=2 bouton_ouvert=1
-18:17:02.392 moteur arret_thread
-09:28:41.751 moteur activation=1
-09:28:41.751 moteur appui_accepte mode=rafale cps=50.000000 echelle=100.000000 jitter=0
-09:28:41.751 moteur debut_rafale tentatives=0
-09:28:41.752 moteur mode=rafale tentative=1 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:41.757 moteur mode=rafale tentative=1 correction_dx=2 correction_dy=2 correction_ms=4.822000
-09:28:41.768 moteur mode=rafale tentative=1 cycle_appui_ms=15.834100
-09:28:41.774 moteur mode=rafale tentative=2 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:41.777 moteur mode=rafale tentative=2 correction_dx=2 correction_dy=2 correction_ms=3.850700
-09:28:41.789 moteur mode=rafale tentative=2 cycle_appui_ms=15.862500
-09:28:41.795 moteur mode=rafale tentative=3 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:41.799 moteur mode=rafale tentative=3 correction_dx=-2 correction_dy=2 correction_ms=4.086200
-09:28:41.811 moteur mode=rafale tentative=3 cycle_appui_ms=15.458600
-09:28:41.817 moteur mode=rafale tentative=4 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:41.821 moteur mode=rafale tentative=4 correction_dx=-2 correction_dy=2 correction_ms=4.197500
-09:28:41.832 moteur mode=rafale tentative=4 cycle_appui_ms=14.611200
-09:28:41.838 moteur mode=rafale tentative=5 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:41.842 moteur mode=rafale tentative=5 correction_dx=2 correction_dy=2 correction_ms=4.036800
-09:28:41.852 moteur mode=rafale tentative=5 cycle_appui_ms=14.543900
-09:28:41.858 moteur mode=rafale tentative=6 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:41.863 moteur mode=rafale tentative=6 correction_dx=2 correction_dy=2 correction_ms=4.206100
-09:28:41.873 moteur mode=rafale tentative=6 cycle_appui_ms=14.745300
-09:28:41.879 moteur mode=rafale tentative=7 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:41.883 moteur mode=rafale tentative=7 correction_dx=-2 correction_dy=2 correction_ms=4.107100
-09:28:41.894 moteur mode=rafale tentative=7 cycle_appui_ms=14.831200
-09:28:41.900 moteur mode=rafale tentative=8 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:41.905 moteur mode=rafale tentative=8 correction_dx=-2 correction_dy=2 correction_ms=4.923900
-09:28:41.915 moteur mode=rafale tentative=8 cycle_appui_ms=15.102800
-09:28:41.922 moteur mode=rafale tentative=9 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:41.927 moteur mode=rafale tentative=9 correction_dx=2 correction_dy=2 correction_ms=4.994800
-09:28:41.936 moteur mode=rafale tentative=9 cycle_appui_ms=14.197600
-09:28:41.943 moteur mode=rafale tentative=10 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:41.948 moteur mode=rafale tentative=10 correction_dx=2 correction_dy=2 correction_ms=5.367900
-09:28:41.958 moteur mode=rafale tentative=10 cycle_appui_ms=15.008100
-09:28:41.964 moteur mode=rafale tentative=11 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:41.969 moteur mode=rafale tentative=11 correction_dx=-2 correction_dy=2 correction_ms=5.093400
-09:28:41.978 moteur mode=rafale tentative=11 cycle_appui_ms=14.201000
-09:28:41.985 moteur mode=rafale tentative=12 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:41.989 moteur mode=rafale tentative=12 correction_dx=-2 correction_dy=2 correction_ms=4.210900
-09:28:42.000 moteur mode=rafale tentative=12 cycle_appui_ms=14.880000
-09:28:42.005 moteur mode=rafale tentative=13 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:42.010 moteur mode=rafale tentative=13 correction_dx=2 correction_dy=2 correction_ms=4.300100
-09:28:42.020 moteur mode=rafale tentative=13 cycle_appui_ms=14.144100
-09:28:42.027 moteur mode=rafale tentative=14 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:42.032 moteur mode=rafale tentative=14 correction_dx=2 correction_dy=2 correction_ms=5.007200
-09:28:42.041 moteur mode=rafale tentative=14 cycle_appui_ms=14.319000
-09:28:42.048 moteur mode=rafale tentative=15 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:42.053 moteur mode=rafale tentative=15 correction_dx=-2 correction_dy=2 correction_ms=5.184200
-09:28:42.063 moteur mode=rafale tentative=15 cycle_appui_ms=14.918800
-09:28:42.069 moteur mode=rafale tentative=16 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:42.074 moteur mode=rafale tentative=16 correction_dx=-2 correction_dy=2 correction_ms=4.996100
-09:28:42.083 moteur mode=rafale tentative=16 cycle_appui_ms=14.304200
-09:28:42.090 moteur mode=rafale tentative=17 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:42.095 moteur mode=rafale tentative=17 correction_dx=2 correction_dy=2 correction_ms=4.498000
-09:28:42.106 moteur mode=rafale tentative=17 cycle_appui_ms=15.610000
-09:28:42.112 moteur mode=rafale tentative=18 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:42.117 moteur mode=rafale tentative=18 correction_dx=2 correction_dy=2 correction_ms=5.214900
-09:28:42.127 moteur mode=rafale tentative=18 cycle_appui_ms=14.548700
-09:28:42.133 moteur mode=rafale tentative=19 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:42.137 moteur mode=rafale tentative=19 correction_dx=-2 correction_dy=2 correction_ms=4.313700
-09:28:42.148 moteur mode=rafale tentative=19 cycle_appui_ms=15.308200
-09:28:42.153 moteur mode=rafale tentative=20 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-09:28:42.154 moteur relachement tentatives=20 bouton_ouvert=1
-09:28:42.157 moteur mode=rafale tentative=20 correction_dx=-2 correction_dy=2 correction_ms=4.299900
-09:28:42.168 moteur mode=rafale tentative=20 cycle_appui_ms=14.402400
-09:28:42.174 moteur fin_rafale tentatives=20 actif=1 maintien=0
-09:28:42.215 moteur arret_thread
-09:28:42.216 moteur activation=1
-09:28:42.216 moteur appui_accepte mode=simple
-09:28:42.216 moteur mode=simple tentative=1
-09:28:42.278 moteur relachement tentatives=1 bouton_ouvert=1
-09:28:42.278 moteur arret_thread
-09:28:42.278 moteur activation=1
-09:28:42.278 moteur appui_accepte mode=rafale cps=100.000000 echelle=100.000000 jitter=0
-09:28:42.278 moteur debut_rafale tentatives=0
-09:28:42.278 moteur mode=rafale tentative=1 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.283 moteur mode=rafale tentative=1 correction_dx=1 correction_dy=3 correction_ms=4.301500
-09:28:42.288 moteur mode=rafale tentative=1 cycle_appui_ms=9.317000
-09:28:42.290 moteur mode=rafale tentative=2 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.295 moteur mode=rafale tentative=2 correction_dx=1 correction_dy=3 correction_ms=5.043000
-09:28:42.299 moteur mode=rafale tentative=2 cycle_appui_ms=8.886900
-09:28:42.301 moteur mode=rafale tentative=3 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.306 moteur mode=rafale tentative=3 correction_dx=1 correction_dy=3 correction_ms=5.139900
-09:28:42.309 moteur mode=rafale tentative=3 cycle_appui_ms=8.311700
-09:28:42.311 moteur mode=rafale tentative=4 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.316 moteur mode=rafale tentative=4 correction_dx=1 correction_dy=3 correction_ms=5.236100
-09:28:42.320 moteur mode=rafale tentative=4 cycle_appui_ms=9.358800
-09:28:42.322 moteur mode=rafale tentative=5 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.327 moteur mode=rafale tentative=5 correction_dx=-1 correction_dy=3 correction_ms=4.808100
-09:28:42.331 moteur mode=rafale tentative=5 cycle_appui_ms=8.817000
-09:28:42.333 moteur mode=rafale tentative=6 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.338 moteur mode=rafale tentative=6 correction_dx=-1 correction_dy=3 correction_ms=5.010800
-09:28:42.342 moteur mode=rafale tentative=6 cycle_appui_ms=9.002200
-09:28:42.344 moteur mode=rafale tentative=7 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.349 moteur mode=rafale tentative=7 correction_dx=-1 correction_dy=3 correction_ms=5.206800
-09:28:42.353 moteur mode=rafale tentative=7 cycle_appui_ms=9.239700
-09:28:42.355 moteur mode=rafale tentative=8 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.360 moteur mode=rafale tentative=8 correction_dx=-1 correction_dy=3 correction_ms=4.484600
-09:28:42.365 moteur mode=rafale tentative=8 cycle_appui_ms=9.469500
-09:28:42.367 moteur mode=rafale tentative=9 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.372 moteur mode=rafale tentative=9 correction_dx=1 correction_dy=3 correction_ms=5.053700
-09:28:42.375 moteur mode=rafale tentative=9 cycle_appui_ms=8.066200
-09:28:42.377 moteur mode=rafale tentative=10 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.381 moteur mode=rafale tentative=10 correction_dx=1 correction_dy=3 correction_ms=4.128100
-09:28:42.385 moteur mode=rafale tentative=10 cycle_appui_ms=8.332000
-09:28:42.388 moteur mode=rafale tentative=11 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.393 moteur mode=rafale tentative=11 correction_dx=1 correction_dy=3 correction_ms=4.995400
-09:28:42.397 moteur mode=rafale tentative=11 cycle_appui_ms=8.991100
-09:28:42.399 moteur mode=rafale tentative=12 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.402 moteur activation=0
-09:28:42.403 moteur mode=rafale tentative=12 correction_dx=1 correction_dy=3 correction_ms=4.243000
-09:28:42.407 moteur mode=rafale tentative=12 cycle_appui_ms=7.732700
-09:28:42.411 moteur fin_rafale tentatives=12 actif=0 maintien=0
-09:28:42.523 moteur appui_ignore actif=0 maintien=0
-09:28:42.584 moteur arret_thread
-09:28:42.584 moteur activation=1
-09:28:42.584 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=30
-09:28:42.584 moteur debut_rafale tentatives=0
-09:28:42.586 moteur mode=rafale tentative=1 pression_cible_ms=7.449018 periode_cible_ms=9.932023
-09:28:42.595 moteur mode=rafale tentative=1 cycle_appui_ms=8.615200
-09:28:42.597 moteur mode=rafale tentative=2 pression_cible_ms=6.546410 periode_cible_ms=8.728547
-09:28:42.604 moteur mode=rafale tentative=2 cycle_appui_ms=7.222200
-09:28:42.607 moteur mode=rafale tentative=3 pression_cible_ms=7.170333 periode_cible_ms=9.560444
-09:28:42.616 moteur mode=rafale tentative=3 cycle_appui_ms=8.601600
-09:28:42.617 moteur mode=rafale tentative=4 pression_cible_ms=8.384010 periode_cible_ms=11.178680
-09:28:42.627 moteur mode=rafale tentative=4 cycle_appui_ms=9.979100
-09:28:42.629 moteur mode=rafale tentative=5 pression_cible_ms=8.365324 periode_cible_ms=11.153766
-09:28:42.639 moteur mode=rafale tentative=5 cycle_appui_ms=9.692200
-09:28:42.642 moteur mode=rafale tentative=6 pression_cible_ms=6.424183 periode_cible_ms=8.565578
-09:28:42.650 moteur mode=rafale tentative=6 cycle_appui_ms=8.115500
-09:28:42.652 moteur mode=rafale tentative=7 pression_cible_ms=8.276858 periode_cible_ms=11.035811
-09:28:42.661 moteur mode=rafale tentative=7 cycle_appui_ms=8.571800
-09:28:42.664 moteur mode=rafale tentative=8 pression_cible_ms=8.165581 periode_cible_ms=10.887441
-09:28:42.673 moteur mode=rafale tentative=8 cycle_appui_ms=9.235800
-09:28:42.675 moteur mode=rafale tentative=9 pression_cible_ms=8.343647 periode_cible_ms=11.124862
-09:28:42.684 moteur mode=rafale tentative=9 cycle_appui_ms=9.129800
-09:28:42.688 moteur mode=rafale tentative=10 pression_cible_ms=7.014343 periode_cible_ms=9.352457
-09:28:42.696 moteur mode=rafale tentative=10 cycle_appui_ms=7.557500
-09:28:42.698 moteur mode=rafale tentative=11 pression_cible_ms=8.085809 periode_cible_ms=10.781079
-09:28:42.708 moteur mode=rafale tentative=11 cycle_appui_ms=9.814800
-09:28:42.709 moteur mode=rafale tentative=12 pression_cible_ms=6.384322 periode_cible_ms=8.512429
-09:28:42.716 moteur mode=rafale tentative=12 cycle_appui_ms=6.993000
-09:28:42.718 moteur mode=rafale tentative=13 pression_cible_ms=6.566223 periode_cible_ms=8.754964
-09:28:42.726 moteur mode=rafale tentative=13 cycle_appui_ms=8.447800
-09:28:42.728 moteur mode=rafale tentative=14 pression_cible_ms=6.977142 periode_cible_ms=9.302856
-09:28:42.736 moteur mode=rafale tentative=14 cycle_appui_ms=7.992000
-09:28:42.738 moteur mode=rafale tentative=15 pression_cible_ms=6.582512 periode_cible_ms=8.776683
-09:28:42.745 moteur relachement tentatives=15 bouton_ouvert=1
-09:28:42.747 moteur mode=rafale tentative=15 cycle_appui_ms=8.396600
-09:28:42.748 moteur fin_rafale tentatives=15 actif=1 maintien=0
-09:28:42.785 moteur arret_thread
-09:28:42.785 moteur activation=1
-09:28:42.785 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=0
-09:28:42.785 moteur debut_rafale tentatives=0
-09:28:42.785 moteur mode=rafale tentative=1 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.794 moteur mode=rafale tentative=1 cycle_appui_ms=8.342400
-09:28:42.796 moteur mode=rafale tentative=2 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.805 moteur mode=rafale tentative=2 cycle_appui_ms=8.983600
-09:28:42.808 moteur mode=rafale tentative=3 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.816 moteur mode=rafale tentative=3 cycle_appui_ms=8.457000
-09:28:42.818 moteur mode=rafale tentative=4 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.827 moteur mode=rafale tentative=4 cycle_appui_ms=9.145900
-09:28:42.828 moteur mode=rafale tentative=5 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.837 moteur mode=rafale tentative=5 cycle_appui_ms=8.829900
-09:28:42.839 moteur mode=rafale tentative=6 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.847 moteur mode=rafale tentative=6 cycle_appui_ms=8.032500
-09:28:42.849 moteur mode=rafale tentative=7 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:42.857 moteur mode=rafale tentative=7 cycle_appui_ms=8.453200
-09:28:42.857 moteur fin_maintien raison=sonde_bouton_relache
-09:28:42.857 moteur fin_rafale tentatives=7 actif=1 maintien=0
-09:28:43.132 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=0
-09:28:43.132 moteur debut_rafale tentatives=7
-09:28:43.132 moteur mode=rafale tentative=8 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:43.141 moteur mode=rafale tentative=8 cycle_appui_ms=7.892900
-09:28:43.144 moteur mode=rafale tentative=9 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:43.152 moteur mode=rafale tentative=9 cycle_appui_ms=8.792800
-09:28:43.155 moteur mode=rafale tentative=10 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:43.164 moteur mode=rafale tentative=10 cycle_appui_ms=8.935700
-09:28:43.165 moteur mode=rafale tentative=11 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:43.173 moteur mode=rafale tentative=11 cycle_appui_ms=8.622000
-09:28:43.175 moteur mode=rafale tentative=12 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:43.184 moteur mode=rafale tentative=12 cycle_appui_ms=9.067100
-09:28:43.186 moteur mode=rafale tentative=13 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:43.194 moteur mode=rafale tentative=13 cycle_appui_ms=7.541300
-09:28:43.197 moteur mode=rafale tentative=14 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:43.207 moteur mode=rafale tentative=14 cycle_appui_ms=9.029900
-09:28:43.209 moteur mode=rafale tentative=15 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:43.217 moteur mode=rafale tentative=15 cycle_appui_ms=8.182000
-09:28:43.219 moteur mode=rafale tentative=16 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:43.228 moteur mode=rafale tentative=16 cycle_appui_ms=8.867600
-09:28:43.230 moteur mode=rafale tentative=17 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:43.238 moteur mode=rafale tentative=17 cycle_appui_ms=8.088500
-09:28:43.240 moteur mode=rafale tentative=18 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:43.248 moteur mode=rafale tentative=18 cycle_appui_ms=8.296600
-09:28:43.250 moteur mode=rafale tentative=19 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-09:28:43.253 moteur relachement tentatives=19 bouton_ouvert=1
-09:28:43.258 moteur mode=rafale tentative=19 cycle_appui_ms=8.250900
-09:28:43.260 moteur fin_rafale tentatives=19 actif=1 maintien=0
-09:28:43.314 moteur arret_thread
-09:28:43.315 moteur activation=1
-09:28:43.315 moteur appui_accepte mode=simple
-09:28:43.315 moteur mode=simple tentative=1
-09:28:43.315 moteur relachement tentatives=1 bouton_ouvert=1
-09:28:43.315 moteur appui_accepte mode=simple
-09:28:43.315 moteur mode=simple tentative=2
-09:28:43.315 moteur relachement tentatives=2 bouton_ouvert=1
-09:28:43.315 moteur arret_thread
-10:02:21.519 moteur activation=1
-10:02:21.519 moteur appui_accepte mode=rafale cps=50.000000 echelle=100.000000 jitter=0
-10:02:21.520 moteur debut_rafale tentatives=0
-10:02:21.520 moteur mode=rafale tentative=1 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.525 moteur mode=rafale tentative=1 correction_dx=2 correction_dy=2 correction_ms=4.238500
-10:02:21.535 moteur mode=rafale tentative=1 cycle_appui_ms=14.528900
-10:02:21.542 moteur mode=rafale tentative=2 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.547 moteur mode=rafale tentative=2 correction_dx=2 correction_dy=2 correction_ms=4.242200
-10:02:21.557 moteur mode=rafale tentative=2 cycle_appui_ms=14.584200
-10:02:21.563 moteur mode=rafale tentative=3 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.567 moteur mode=rafale tentative=3 correction_dx=-2 correction_dy=2 correction_ms=4.108700
-10:02:21.578 moteur mode=rafale tentative=3 cycle_appui_ms=14.911000
-10:02:21.585 moteur mode=rafale tentative=4 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.590 moteur mode=rafale tentative=4 correction_dx=-2 correction_dy=2 correction_ms=4.997800
-10:02:21.599 moteur mode=rafale tentative=4 cycle_appui_ms=14.491300
-10:02:21.605 moteur mode=rafale tentative=5 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.609 moteur mode=rafale tentative=5 correction_dx=2 correction_dy=2 correction_ms=4.235200
-10:02:21.620 moteur mode=rafale tentative=5 cycle_appui_ms=15.147700
-10:02:21.627 moteur mode=rafale tentative=6 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.631 moteur mode=rafale tentative=6 correction_dx=2 correction_dy=2 correction_ms=4.098100
-10:02:21.641 moteur mode=rafale tentative=6 cycle_appui_ms=14.702400
-10:02:21.647 moteur mode=rafale tentative=7 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.651 moteur mode=rafale tentative=7 correction_dx=-2 correction_dy=2 correction_ms=3.683800
-10:02:21.663 moteur mode=rafale tentative=7 cycle_appui_ms=15.479700
-10:02:21.668 moteur mode=rafale tentative=8 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.672 moteur mode=rafale tentative=8 correction_dx=-2 correction_dy=2 correction_ms=4.391600
-10:02:21.683 moteur mode=rafale tentative=8 cycle_appui_ms=14.927400
-10:02:21.689 moteur mode=rafale tentative=9 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.694 moteur mode=rafale tentative=9 correction_dx=2 correction_dy=2 correction_ms=5.001900
-10:02:21.703 moteur mode=rafale tentative=9 cycle_appui_ms=14.515000
-10:02:21.709 moteur mode=rafale tentative=10 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.715 moteur mode=rafale tentative=10 correction_dx=2 correction_dy=2 correction_ms=5.204000
-10:02:21.725 moteur mode=rafale tentative=10 cycle_appui_ms=15.445800
-10:02:21.730 moteur mode=rafale tentative=11 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.734 moteur mode=rafale tentative=11 correction_dx=-2 correction_dy=2 correction_ms=3.967500
-10:02:21.745 moteur mode=rafale tentative=11 cycle_appui_ms=14.929700
-10:02:21.751 moteur mode=rafale tentative=12 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.756 moteur mode=rafale tentative=12 correction_dx=-2 correction_dy=2 correction_ms=4.990200
-10:02:21.766 moteur mode=rafale tentative=12 cycle_appui_ms=14.634600
-10:02:21.773 moteur mode=rafale tentative=13 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.777 moteur mode=rafale tentative=13 correction_dx=2 correction_dy=2 correction_ms=3.962500
-10:02:21.787 moteur mode=rafale tentative=13 cycle_appui_ms=14.062100
-10:02:21.793 moteur mode=rafale tentative=14 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.798 moteur mode=rafale tentative=14 correction_dx=2 correction_dy=2 correction_ms=5.123100
-10:02:21.807 moteur mode=rafale tentative=14 cycle_appui_ms=14.079200
-10:02:21.814 moteur mode=rafale tentative=15 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.819 moteur mode=rafale tentative=15 correction_dx=-2 correction_dy=2 correction_ms=5.128500
-10:02:21.830 moteur mode=rafale tentative=15 cycle_appui_ms=15.620900
-10:02:21.836 moteur mode=rafale tentative=16 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.841 moteur mode=rafale tentative=16 correction_dx=-2 correction_dy=2 correction_ms=4.960400
-10:02:21.851 moteur mode=rafale tentative=16 cycle_appui_ms=15.144400
-10:02:21.857 moteur mode=rafale tentative=17 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.862 moteur mode=rafale tentative=17 correction_dx=2 correction_dy=2 correction_ms=5.194200
-10:02:21.872 moteur mode=rafale tentative=17 cycle_appui_ms=15.036700
-10:02:21.878 moteur mode=rafale tentative=18 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.883 moteur mode=rafale tentative=18 correction_dx=2 correction_dy=2 correction_ms=5.213800
-10:02:21.893 moteur mode=rafale tentative=18 cycle_appui_ms=15.042100
-10:02:21.899 moteur mode=rafale tentative=19 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.904 moteur mode=rafale tentative=19 correction_dx=-2 correction_dy=2 correction_ms=5.287600
-10:02:21.914 moteur mode=rafale tentative=19 cycle_appui_ms=14.860700
-10:02:21.919 moteur mode=rafale tentative=20 pression_cible_ms=13.888674 periode_cible_ms=20.000000
-10:02:21.923 moteur mode=rafale tentative=20 correction_dx=-2 correction_dy=2 correction_ms=4.334900
-10:02:21.929 moteur relachement tentatives=20 bouton_ouvert=1
-10:02:21.934 moteur mode=rafale tentative=20 cycle_appui_ms=15.105300
-10:02:21.939 moteur fin_rafale tentatives=20 actif=1 maintien=0
-10:02:21.989 moteur arret_thread
-10:02:21.990 moteur activation=1
-10:02:21.990 moteur appui_accepte mode=simple
-10:02:21.990 moteur mode=simple tentative=1
-10:02:22.054 moteur relachement tentatives=1 bouton_ouvert=1
-10:02:22.054 moteur arret_thread
-10:02:22.054 moteur activation=1
-10:02:22.054 moteur appui_accepte mode=rafale cps=100.000000 echelle=100.000000 jitter=0
-10:02:22.055 moteur debut_rafale tentatives=0
-10:02:22.055 moteur mode=rafale tentative=1 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.060 moteur mode=rafale tentative=1 correction_dx=1 correction_dy=3 correction_ms=5.167900
-10:02:22.063 moteur mode=rafale tentative=1 cycle_appui_ms=8.249300
-10:02:22.065 moteur mode=rafale tentative=2 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.069 moteur mode=rafale tentative=2 correction_dx=1 correction_dy=3 correction_ms=4.244900
-10:02:22.074 moteur mode=rafale tentative=2 cycle_appui_ms=8.354500
-10:02:22.076 moteur mode=rafale tentative=3 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.080 moteur mode=rafale tentative=3 correction_dx=1 correction_dy=3 correction_ms=4.166500
-10:02:22.085 moteur mode=rafale tentative=3 cycle_appui_ms=9.185600
-10:02:22.087 moteur mode=rafale tentative=4 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.092 moteur mode=rafale tentative=4 correction_dx=1 correction_dy=3 correction_ms=5.045100
-10:02:22.095 moteur mode=rafale tentative=4 cycle_appui_ms=8.053300
-10:02:22.097 moteur mode=rafale tentative=5 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.102 moteur mode=rafale tentative=5 correction_dx=-1 correction_dy=3 correction_ms=5.250400
-10:02:22.106 moteur mode=rafale tentative=5 cycle_appui_ms=9.269500
-10:02:22.108 moteur mode=rafale tentative=6 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.113 moteur mode=rafale tentative=6 correction_dx=-1 correction_dy=3 correction_ms=5.012200
-10:02:22.116 moteur mode=rafale tentative=6 cycle_appui_ms=8.071300
-10:02:22.120 moteur mode=rafale tentative=7 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.125 moteur mode=rafale tentative=7 correction_dx=-1 correction_dy=3 correction_ms=5.103200
-10:02:22.129 moteur mode=rafale tentative=7 cycle_appui_ms=9.046400
-10:02:22.131 moteur mode=rafale tentative=8 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.136 moteur mode=rafale tentative=8 correction_dx=-1 correction_dy=3 correction_ms=4.949500
-10:02:22.140 moteur mode=rafale tentative=8 cycle_appui_ms=8.966000
-10:02:22.142 moteur mode=rafale tentative=9 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.147 moteur mode=rafale tentative=9 correction_dx=1 correction_dy=3 correction_ms=4.570800
-10:02:22.151 moteur mode=rafale tentative=9 cycle_appui_ms=8.576600
-10:02:22.153 moteur mode=rafale tentative=10 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.158 moteur mode=rafale tentative=10 correction_dx=1 correction_dy=3 correction_ms=5.008100
-10:02:22.161 moteur mode=rafale tentative=10 cycle_appui_ms=8.027500
-10:02:22.163 moteur mode=rafale tentative=11 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.168 moteur mode=rafale tentative=11 correction_dx=1 correction_dy=3 correction_ms=4.972800
-10:02:22.172 moteur mode=rafale tentative=11 cycle_appui_ms=8.977800
-10:02:22.174 moteur mode=rafale tentative=12 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.178 moteur mode=rafale tentative=12 correction_dx=1 correction_dy=3 correction_ms=4.213100
-10:02:22.178 moteur activation=0
-10:02:22.182 moteur mode=rafale tentative=12 cycle_appui_ms=8.262400
-10:02:22.184 moteur fin_rafale tentatives=12 actif=0 maintien=0
-10:02:22.299 moteur appui_ignore actif=0 maintien=0
-10:02:22.360 moteur arret_thread
-10:02:22.360 moteur activation=1
-10:02:22.360 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=30
-10:02:22.360 moteur debut_rafale tentatives=0
-10:02:22.362 moteur mode=rafale tentative=1 pression_cible_ms=8.013462 periode_cible_ms=10.684616
-10:02:22.372 moteur mode=rafale tentative=1 cycle_appui_ms=9.432200
-10:02:22.374 moteur mode=rafale tentative=2 pression_cible_ms=8.009230 periode_cible_ms=10.678973
-10:02:22.383 moteur mode=rafale tentative=2 cycle_appui_ms=9.531600
-10:02:22.385 moteur mode=rafale tentative=3 pression_cible_ms=8.051232 periode_cible_ms=10.734976
-10:02:22.394 moteur mode=rafale tentative=3 cycle_appui_ms=8.248600
-10:02:22.397 moteur mode=rafale tentative=4 pression_cible_ms=7.381637 periode_cible_ms=9.842183
-10:02:22.406 moteur mode=rafale tentative=4 cycle_appui_ms=9.223100
-10:02:22.408 moteur mode=rafale tentative=5 pression_cible_ms=8.358751 periode_cible_ms=11.145001
-10:02:22.418 moteur mode=rafale tentative=5 cycle_appui_ms=9.985300
-10:02:22.420 moteur mode=rafale tentative=6 pression_cible_ms=7.878880 periode_cible_ms=10.505174
-10:02:22.429 moteur mode=rafale tentative=6 cycle_appui_ms=9.050700
-10:02:22.431 moteur mode=rafale tentative=7 pression_cible_ms=8.318561 periode_cible_ms=11.091414
-10:02:22.441 moteur mode=rafale tentative=7 cycle_appui_ms=10.159400
-10:02:22.443 moteur mode=rafale tentative=8 pression_cible_ms=7.634682 periode_cible_ms=10.179575
-10:02:22.452 moteur mode=rafale tentative=8 cycle_appui_ms=9.017900
-10:02:22.454 moteur mode=rafale tentative=9 pression_cible_ms=7.563625 periode_cible_ms=10.084834
-10:02:22.462 moteur mode=rafale tentative=9 cycle_appui_ms=8.058900
-10:02:22.466 moteur mode=rafale tentative=10 pression_cible_ms=6.830401 periode_cible_ms=9.107201
-10:02:22.475 moteur mode=rafale tentative=10 cycle_appui_ms=8.503000
-10:02:22.476 moteur mode=rafale tentative=11 pression_cible_ms=8.248111 periode_cible_ms=10.997481
-10:02:22.486 moteur mode=rafale tentative=11 cycle_appui_ms=10.099100
-10:02:22.487 moteur mode=rafale tentative=12 pression_cible_ms=6.389333 periode_cible_ms=8.519110
-10:02:22.495 moteur mode=rafale tentative=12 cycle_appui_ms=7.512600
-10:02:22.497 moteur mode=rafale tentative=13 pression_cible_ms=8.529559 periode_cible_ms=11.372745
-10:02:22.507 moteur mode=rafale tentative=13 cycle_appui_ms=9.927700
-10:02:22.509 moteur mode=rafale tentative=14 pression_cible_ms=8.492043 periode_cible_ms=11.322724
-10:02:22.518 moteur mode=rafale tentative=14 cycle_appui_ms=9.101500
-10:02:22.521 moteur relachement tentatives=14 bouton_ouvert=0
-10:02:22.521 moteur mode=rafale tentative=15 pression_cible_ms=8.595826 periode_cible_ms=11.461101
-10:02:22.532 moteur mode=rafale tentative=15 cycle_appui_ms=10.288700
-10:02:22.533 moteur fin_rafale tentatives=15 actif=1 maintien=0
-10:02:22.562 moteur arret_thread
-10:02:22.562 moteur activation=1
-10:02:22.562 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=0
-10:02:22.562 moteur debut_rafale tentatives=0
-10:02:22.562 moteur mode=rafale tentative=1 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.571 moteur mode=rafale tentative=1 cycle_appui_ms=8.217700
-10:02:22.573 moteur mode=rafale tentative=2 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.581 moteur mode=rafale tentative=2 cycle_appui_ms=8.137900
-10:02:22.583 moteur mode=rafale tentative=3 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.591 moteur mode=rafale tentative=3 cycle_appui_ms=8.829700
-10:02:22.593 moteur mode=rafale tentative=4 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.603 moteur mode=rafale tentative=4 cycle_appui_ms=9.149000
-10:02:22.604 moteur mode=rafale tentative=5 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.611 moteur mode=rafale tentative=5 cycle_appui_ms=7.617900
-10:02:22.615 moteur mode=rafale tentative=6 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.624 moteur mode=rafale tentative=6 cycle_appui_ms=8.966300
-10:02:22.626 moteur mode=rafale tentative=7 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.635 moteur mode=rafale tentative=7 cycle_appui_ms=8.999600
-10:02:22.635 moteur fin_maintien raison=sonde_bouton_relache
-10:02:22.635 moteur fin_rafale tentatives=7 actif=1 maintien=0
-10:02:22.912 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=0
-10:02:22.912 moteur debut_rafale tentatives=7
-10:02:22.912 moteur mode=rafale tentative=8 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.920 moteur mode=rafale tentative=8 cycle_appui_ms=8.299400
-10:02:22.922 moteur mode=rafale tentative=9 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.931 moteur mode=rafale tentative=9 cycle_appui_ms=8.589200
-10:02:22.933 moteur mode=rafale tentative=10 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.942 moteur mode=rafale tentative=10 cycle_appui_ms=9.034000
-10:02:22.944 moteur mode=rafale tentative=11 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.953 moteur mode=rafale tentative=11 cycle_appui_ms=8.714100
-10:02:22.954 moteur mode=rafale tentative=12 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.963 moteur mode=rafale tentative=12 cycle_appui_ms=8.986500
-10:02:22.965 moteur mode=rafale tentative=13 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.974 moteur mode=rafale tentative=13 cycle_appui_ms=9.122300
-10:02:22.976 moteur mode=rafale tentative=14 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.985 moteur mode=rafale tentative=14 cycle_appui_ms=8.183100
-10:02:22.987 moteur mode=rafale tentative=15 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:22.995 moteur mode=rafale tentative=15 cycle_appui_ms=8.768300
-10:02:22.998 moteur mode=rafale tentative=16 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:23.006 moteur mode=rafale tentative=16 cycle_appui_ms=8.009300
-10:02:23.009 moteur mode=rafale tentative=17 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:23.018 moteur mode=rafale tentative=17 cycle_appui_ms=9.236100
-10:02:23.020 moteur mode=rafale tentative=18 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:23.028 moteur mode=rafale tentative=18 cycle_appui_ms=7.903800
-10:02:23.032 moteur mode=rafale tentative=19 pression_cible_ms=7.500000 periode_cible_ms=10.000000
-10:02:23.032 moteur relachement tentatives=19 bouton_ouvert=1
-10:02:23.040 moteur mode=rafale tentative=19 cycle_appui_ms=8.138800
-10:02:23.042 moteur fin_rafale tentatives=19 actif=1 maintien=0
-10:02:23.092 moteur arret_thread
-10:02:23.093 moteur activation=1
-10:02:23.093 moteur appui_accepte mode=simple
-10:02:23.093 moteur mode=simple tentative=1
-10:02:23.093 moteur relachement tentatives=1 bouton_ouvert=1
-10:02:23.093 moteur appui_accepte mode=simple
-10:02:23.093 moteur mode=simple tentative=2
-10:02:23.093 moteur relachement tentatives=2 bouton_ouvert=1
-10:02:23.093 moteur arret_thread
+20:56:28.484 moteur activation=1
+20:56:28.484 moteur appui_accepte mode=rafale cps=50.000000 echelle=100.000000 jitter=0
+20:56:28.485 moteur debut_rafale tentatives=0
+20:56:28.485 moteur mode=rafale tentative=1 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.490 moteur mode=rafale tentative=1 correction_dx=2 correction_dy=2 correction_ms=4.383100
+20:56:28.500 moteur mode=rafale tentative=1 cycle_appui_ms=14.522700
+20:56:28.507 moteur mode=rafale tentative=2 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.511 moteur mode=rafale tentative=2 correction_dx=2 correction_dy=2 correction_ms=4.000500
+20:56:28.522 moteur mode=rafale tentative=2 cycle_appui_ms=14.972200
+20:56:28.528 moteur mode=rafale tentative=3 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.533 moteur mode=rafale tentative=3 correction_dx=-2 correction_dy=2 correction_ms=5.049800
+20:56:28.542 moteur mode=rafale tentative=3 cycle_appui_ms=14.272200
+20:56:28.548 moteur mode=rafale tentative=4 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.553 moteur mode=rafale tentative=4 correction_dx=-2 correction_dy=2 correction_ms=5.000500
+20:56:28.562 moteur mode=rafale tentative=4 cycle_appui_ms=14.128000
+20:56:28.570 moteur mode=rafale tentative=5 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.574 moteur mode=rafale tentative=5 correction_dx=2 correction_dy=2 correction_ms=4.806100
+20:56:28.585 moteur mode=rafale tentative=5 cycle_appui_ms=15.603600
+20:56:28.591 moteur mode=rafale tentative=6 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.596 moteur mode=rafale tentative=6 correction_dx=2 correction_dy=2 correction_ms=5.019300
+20:56:28.606 moteur mode=rafale tentative=6 cycle_appui_ms=15.314400
+20:56:28.612 moteur mode=rafale tentative=7 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.616 moteur mode=rafale tentative=7 correction_dx=-2 correction_dy=2 correction_ms=4.132400
+20:56:28.627 moteur mode=rafale tentative=7 cycle_appui_ms=14.915200
+20:56:28.633 moteur mode=rafale tentative=8 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.637 moteur mode=rafale tentative=8 correction_dx=-2 correction_dy=2 correction_ms=4.073400
+20:56:28.648 moteur mode=rafale tentative=8 cycle_appui_ms=14.974500
+20:56:28.654 moteur mode=rafale tentative=9 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.659 moteur mode=rafale tentative=9 correction_dx=2 correction_dy=2 correction_ms=4.934600
+20:56:28.669 moteur mode=rafale tentative=9 cycle_appui_ms=15.263400
+20:56:28.675 moteur mode=rafale tentative=10 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.680 moteur mode=rafale tentative=10 correction_dx=2 correction_dy=2 correction_ms=4.986900
+20:56:28.691 moteur mode=rafale tentative=10 cycle_appui_ms=15.383500
+20:56:28.696 moteur mode=rafale tentative=11 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.701 moteur mode=rafale tentative=11 correction_dx=-2 correction_dy=2 correction_ms=5.184500
+20:56:28.711 moteur mode=rafale tentative=11 cycle_appui_ms=15.114400
+20:56:28.717 moteur mode=rafale tentative=12 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.722 moteur mode=rafale tentative=12 correction_dx=-2 correction_dy=2 correction_ms=4.904800
+20:56:28.732 moteur mode=rafale tentative=12 cycle_appui_ms=14.836800
+20:56:28.738 moteur mode=rafale tentative=13 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.743 moteur mode=rafale tentative=13 correction_dx=2 correction_dy=2 correction_ms=5.117400
+20:56:28.752 moteur mode=rafale tentative=13 cycle_appui_ms=14.255200
+20:56:28.758 moteur mode=rafale tentative=14 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.763 moteur mode=rafale tentative=14 correction_dx=2 correction_dy=2 correction_ms=5.204200
+20:56:28.773 moteur mode=rafale tentative=14 cycle_appui_ms=14.631200
+20:56:28.780 moteur mode=rafale tentative=15 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.785 moteur mode=rafale tentative=15 correction_dx=-2 correction_dy=2 correction_ms=5.214000
+20:56:28.794 moteur mode=rafale tentative=15 cycle_appui_ms=14.248000
+20:56:28.801 moteur mode=rafale tentative=16 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.806 moteur mode=rafale tentative=16 correction_dx=-2 correction_dy=2 correction_ms=5.193800
+20:56:28.816 moteur mode=rafale tentative=16 cycle_appui_ms=14.960700
+20:56:28.822 moteur mode=rafale tentative=17 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.827 moteur mode=rafale tentative=17 correction_dx=2 correction_dy=2 correction_ms=4.955000
+20:56:28.837 moteur mode=rafale tentative=17 cycle_appui_ms=14.971500
+20:56:28.843 moteur mode=rafale tentative=18 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.848 moteur mode=rafale tentative=18 correction_dx=2 correction_dy=2 correction_ms=5.018800
+20:56:28.858 moteur mode=rafale tentative=18 cycle_appui_ms=14.998600
+20:56:28.864 moteur mode=rafale tentative=19 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.869 moteur mode=rafale tentative=19 correction_dx=-2 correction_dy=2 correction_ms=4.994200
+20:56:28.879 moteur mode=rafale tentative=19 cycle_appui_ms=14.996100
+20:56:28.885 moteur mode=rafale tentative=20 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:56:28.888 moteur relachement tentatives=20 bouton_ouvert=1
+20:56:28.890 moteur mode=rafale tentative=20 correction_dx=-2 correction_dy=2 correction_ms=5.001000
+20:56:28.900 moteur mode=rafale tentative=20 cycle_appui_ms=14.996600
+20:56:28.906 moteur fin_rafale tentatives=20 actif=1 maintien=0
+20:56:28.949 moteur arret_thread
+20:56:28.949 moteur activation=1
+20:56:28.949 moteur appui_accepte mode=simple
+20:56:28.949 moteur mode=simple tentative=1
+20:56:29.013 moteur relachement tentatives=1 bouton_ouvert=1
+20:56:29.013 moteur arret_thread
+20:56:29.013 moteur activation=1
+20:56:29.013 moteur appui_accepte mode=rafale cps=100.000000 echelle=100.000000 jitter=0
+20:56:29.014 moteur debut_rafale tentatives=0
+20:56:29.014 moteur mode=rafale tentative=1 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.018 moteur mode=rafale tentative=1 correction_dx=1 correction_dy=3 correction_ms=4.211500
+20:56:29.022 moteur mode=rafale tentative=1 cycle_appui_ms=8.251500
+20:56:29.024 moteur mode=rafale tentative=2 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.028 moteur mode=rafale tentative=2 correction_dx=1 correction_dy=3 correction_ms=4.291100
+20:56:29.032 moteur mode=rafale tentative=2 cycle_appui_ms=7.781200
+20:56:29.036 moteur mode=rafale tentative=3 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.041 moteur mode=rafale tentative=3 correction_dx=1 correction_dy=3 correction_ms=4.808200
+20:56:29.044 moteur mode=rafale tentative=3 cycle_appui_ms=8.012400
+20:56:29.048 moteur mode=rafale tentative=4 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.051 moteur mode=rafale tentative=4 correction_dx=1 correction_dy=3 correction_ms=3.500100
+20:56:29.056 moteur mode=rafale tentative=4 cycle_appui_ms=8.691500
+20:56:29.058 moteur mode=rafale tentative=5 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.063 moteur mode=rafale tentative=5 correction_dx=-1 correction_dy=3 correction_ms=4.905800
+20:56:29.067 moteur mode=rafale tentative=5 cycle_appui_ms=8.801000
+20:56:29.069 moteur mode=rafale tentative=6 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.075 moteur mode=rafale tentative=6 correction_dx=-1 correction_dy=3 correction_ms=5.242900
+20:56:29.079 moteur mode=rafale tentative=6 cycle_appui_ms=9.287400
+20:56:29.081 moteur mode=rafale tentative=7 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.086 moteur mode=rafale tentative=7 correction_dx=-1 correction_dy=3 correction_ms=4.994500
+20:56:29.090 moteur mode=rafale tentative=7 cycle_appui_ms=9.044400
+20:56:29.092 moteur mode=rafale tentative=8 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.097 moteur mode=rafale tentative=8 correction_dx=-1 correction_dy=3 correction_ms=4.924500
+20:56:29.101 moteur mode=rafale tentative=8 cycle_appui_ms=8.917900
+20:56:29.103 moteur mode=rafale tentative=9 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.108 moteur mode=rafale tentative=9 correction_dx=1 correction_dy=3 correction_ms=5.100900
+20:56:29.112 moteur mode=rafale tentative=9 cycle_appui_ms=9.014100
+20:56:29.114 moteur mode=rafale tentative=10 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.119 moteur mode=rafale tentative=10 correction_dx=1 correction_dy=3 correction_ms=5.212800
+20:56:29.123 moteur mode=rafale tentative=10 cycle_appui_ms=9.223500
+20:56:29.125 moteur mode=rafale tentative=11 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.128 moteur mode=rafale tentative=11 correction_dx=1 correction_dy=3 correction_ms=3.495000
+20:56:29.133 moteur mode=rafale tentative=11 cycle_appui_ms=8.505600
+20:56:29.135 moteur mode=rafale tentative=12 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.138 moteur activation=0
+20:56:29.140 moteur mode=rafale tentative=12 correction_dx=1 correction_dy=3 correction_ms=4.815300
+20:56:29.144 moteur mode=rafale tentative=12 cycle_appui_ms=8.796200
+20:56:29.147 moteur fin_rafale tentatives=12 actif=0 maintien=0
+20:56:29.259 moteur appui_ignore actif=0 maintien=0
+20:56:29.320 moteur arret_thread
+20:56:29.320 moteur activation=1
+20:56:29.320 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=30
+20:56:29.320 moteur debut_rafale tentatives=0
+20:56:29.322 moteur mode=rafale tentative=1 pression_cible_ms=7.651367 periode_cible_ms=10.201823
+20:56:29.330 moteur mode=rafale tentative=1 cycle_appui_ms=8.190500
+20:56:29.335 moteur mode=rafale tentative=2 pression_cible_ms=6.816742 periode_cible_ms=9.088990
+20:56:29.342 moteur mode=rafale tentative=2 cycle_appui_ms=7.757400
+20:56:29.344 moteur mode=rafale tentative=3 pression_cible_ms=8.391223 periode_cible_ms=11.188297
+20:56:29.354 moteur mode=rafale tentative=3 cycle_appui_ms=10.119000
+20:56:29.356 moteur mode=rafale tentative=4 pression_cible_ms=6.784196 periode_cible_ms=9.045594
+20:56:29.363 moteur mode=rafale tentative=4 cycle_appui_ms=7.162500
+20:56:29.365 moteur mode=rafale tentative=5 pression_cible_ms=8.588714 periode_cible_ms=11.451618
+20:56:29.374 moteur mode=rafale tentative=5 cycle_appui_ms=9.237000
+20:56:29.378 moteur mode=rafale tentative=6 pression_cible_ms=6.735814 periode_cible_ms=8.981085
+20:56:29.385 moteur mode=rafale tentative=6 cycle_appui_ms=6.866600
+20:56:29.389 moteur mode=rafale tentative=7 pression_cible_ms=8.374964 periode_cible_ms=11.166618
+20:56:29.399 moteur mode=rafale tentative=7 cycle_appui_ms=10.006000
+20:56:29.402 moteur mode=rafale tentative=8 pression_cible_ms=6.843629 periode_cible_ms=9.124838
+20:56:29.410 moteur mode=rafale tentative=8 cycle_appui_ms=8.038600
+20:56:29.412 moteur mode=rafale tentative=9 pression_cible_ms=8.412472 periode_cible_ms=11.216630
+20:56:29.422 moteur mode=rafale tentative=9 cycle_appui_ms=10.058500
+20:56:29.424 moteur mode=rafale tentative=10 pression_cible_ms=6.465742 periode_cible_ms=8.620989
+20:56:29.432 moteur mode=rafale tentative=10 cycle_appui_ms=7.907800
+20:56:29.434 moteur mode=rafale tentative=11 pression_cible_ms=8.094838 periode_cible_ms=10.793117
+20:56:29.444 moteur mode=rafale tentative=11 cycle_appui_ms=9.837400
+20:56:29.446 moteur mode=rafale tentative=12 pression_cible_ms=8.217659 periode_cible_ms=10.956879
+20:56:29.456 moteur mode=rafale tentative=12 cycle_appui_ms=10.014000
+20:56:29.457 moteur mode=rafale tentative=13 pression_cible_ms=6.498975 periode_cible_ms=8.665299
+20:56:29.464 moteur mode=rafale tentative=13 cycle_appui_ms=7.074700
+20:56:29.466 moteur mode=rafale tentative=14 pression_cible_ms=6.831933 periode_cible_ms=9.109244
+20:56:29.475 moteur mode=rafale tentative=14 cycle_appui_ms=8.257700
+20:56:29.477 moteur mode=rafale tentative=15 pression_cible_ms=8.312735 periode_cible_ms=11.083647
+20:56:29.480 moteur relachement tentatives=15 bouton_ouvert=1
+20:56:29.486 moteur mode=rafale tentative=15 cycle_appui_ms=9.787000
+20:56:29.488 moteur fin_rafale tentatives=15 actif=1 maintien=0
+20:56:29.522 moteur arret_thread
+20:56:29.522 moteur activation=1
+20:56:29.522 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=0
+20:56:29.522 moteur debut_rafale tentatives=0
+20:56:29.522 moteur mode=rafale tentative=1 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.531 moteur mode=rafale tentative=1 cycle_appui_ms=8.937900
+20:56:29.533 moteur mode=rafale tentative=2 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.542 moteur mode=rafale tentative=2 cycle_appui_ms=8.981000
+20:56:29.544 moteur mode=rafale tentative=3 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.553 moteur mode=rafale tentative=3 cycle_appui_ms=8.995800
+20:56:29.555 moteur mode=rafale tentative=4 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.564 moteur mode=rafale tentative=4 cycle_appui_ms=8.995000
+20:56:29.566 moteur mode=rafale tentative=5 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.575 moteur mode=rafale tentative=5 cycle_appui_ms=9.009700
+20:56:29.577 moteur mode=rafale tentative=6 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.586 moteur mode=rafale tentative=6 cycle_appui_ms=9.000500
+20:56:29.588 moteur mode=rafale tentative=7 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.597 moteur mode=rafale tentative=7 cycle_appui_ms=9.005800
+20:56:29.597 moteur fin_maintien raison=sonde_bouton_relache
+20:56:29.597 moteur fin_rafale tentatives=7 actif=1 maintien=0
+20:56:29.872 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=0
+20:56:29.872 moteur debut_rafale tentatives=7
+20:56:29.872 moteur mode=rafale tentative=8 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.881 moteur mode=rafale tentative=8 cycle_appui_ms=8.343100
+20:56:29.883 moteur mode=rafale tentative=9 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.891 moteur mode=rafale tentative=9 cycle_appui_ms=8.167700
+20:56:29.893 moteur mode=rafale tentative=10 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.902 moteur mode=rafale tentative=10 cycle_appui_ms=9.464200
+20:56:29.904 moteur mode=rafale tentative=11 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.913 moteur mode=rafale tentative=11 cycle_appui_ms=8.336200
+20:56:29.915 moteur mode=rafale tentative=12 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.923 moteur mode=rafale tentative=12 cycle_appui_ms=8.195900
+20:56:29.926 moteur mode=rafale tentative=13 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.935 moteur mode=rafale tentative=13 cycle_appui_ms=8.691200
+20:56:29.936 moteur mode=rafale tentative=14 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.945 moteur mode=rafale tentative=14 cycle_appui_ms=8.958700
+20:56:29.947 moteur mode=rafale tentative=15 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.956 moteur mode=rafale tentative=15 cycle_appui_ms=8.997800
+20:56:29.958 moteur mode=rafale tentative=16 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.967 moteur mode=rafale tentative=16 cycle_appui_ms=8.998600
+20:56:29.969 moteur mode=rafale tentative=17 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.978 moteur mode=rafale tentative=17 cycle_appui_ms=9.007700
+20:56:29.980 moteur mode=rafale tentative=18 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.989 moteur mode=rafale tentative=18 cycle_appui_ms=9.069000
+20:56:29.991 moteur mode=rafale tentative=19 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:56:29.992 moteur relachement tentatives=19 bouton_ouvert=1
+20:56:30.000 moteur mode=rafale tentative=19 cycle_appui_ms=8.810200
+20:56:30.002 moteur fin_rafale tentatives=19 actif=1 maintien=0
+20:56:30.053 moteur arret_thread
+20:56:30.054 moteur activation=1
+20:56:30.054 moteur appui_accepte mode=simple
+20:56:30.054 moteur mode=simple tentative=1
+20:56:30.054 moteur relachement tentatives=1 bouton_ouvert=1
+20:56:30.054 moteur appui_accepte mode=simple
+20:56:30.054 moteur mode=simple tentative=2
+20:56:30.054 moteur relachement tentatives=2 bouton_ouvert=1
+20:56:30.054 moteur arret_thread
+20:56:30.060 memoire attache=0 processus introuvable
+20:59:07.863 moteur activation=1
+20:59:07.863 moteur appui_accepte mode=rafale cps=50.000000 echelle=100.000000 jitter=0
+20:59:07.869 moteur debut_rafale tentatives=0
+20:59:07.869 moteur mode=rafale tentative=1 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:07.874 moteur mode=rafale tentative=1 correction_dx=2 correction_dy=2 correction_ms=4.360900
+20:59:07.885 moteur mode=rafale tentative=1 cycle_appui_ms=15.381200
+20:59:07.891 moteur mode=rafale tentative=2 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:07.896 moteur mode=rafale tentative=2 correction_dx=2 correction_dy=2 correction_ms=5.004800
+20:59:07.905 moteur mode=rafale tentative=2 cycle_appui_ms=14.020400
+20:59:07.911 moteur mode=rafale tentative=3 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:07.916 moteur mode=rafale tentative=3 correction_dx=-2 correction_dy=2 correction_ms=4.999100
+20:59:07.925 moteur mode=rafale tentative=3 cycle_appui_ms=14.440900
+20:59:07.932 moteur mode=rafale tentative=4 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:07.938 moteur mode=rafale tentative=4 correction_dx=-2 correction_dy=2 correction_ms=5.392500
+20:59:07.947 moteur mode=rafale tentative=4 cycle_appui_ms=14.856000
+20:59:07.953 moteur mode=rafale tentative=5 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:07.958 moteur mode=rafale tentative=5 correction_dx=2 correction_dy=2 correction_ms=5.144600
+20:59:07.969 moteur mode=rafale tentative=5 cycle_appui_ms=15.706700
+20:59:07.975 moteur mode=rafale tentative=6 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:07.979 moteur mode=rafale tentative=6 correction_dx=2 correction_dy=2 correction_ms=4.143600
+20:59:07.989 moteur mode=rafale tentative=6 cycle_appui_ms=14.195300
+20:59:07.995 moteur mode=rafale tentative=7 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:08.001 moteur mode=rafale tentative=7 correction_dx=-2 correction_dy=2 correction_ms=5.444800
+20:59:08.010 moteur mode=rafale tentative=7 cycle_appui_ms=15.237200
+20:59:08.016 moteur mode=rafale tentative=8 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:08.021 moteur mode=rafale tentative=8 correction_dx=-2 correction_dy=2 correction_ms=5.105100
+20:59:08.031 moteur mode=rafale tentative=8 cycle_appui_ms=15.573800
+20:59:08.036 moteur mode=rafale tentative=9 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:08.040 moteur mode=rafale tentative=9 correction_dx=2 correction_dy=2 correction_ms=4.032600
+20:59:08.051 moteur mode=rafale tentative=9 cycle_appui_ms=14.509800
+20:59:08.057 moteur mode=rafale tentative=10 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:08.062 moteur mode=rafale tentative=10 correction_dx=2 correction_dy=2 correction_ms=5.198700
+20:59:08.072 moteur mode=rafale tentative=10 cycle_appui_ms=14.636600
+20:59:08.078 moteur mode=rafale tentative=11 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:08.082 moteur mode=rafale tentative=11 correction_dx=-2 correction_dy=2 correction_ms=4.208400
+20:59:08.093 moteur mode=rafale tentative=11 cycle_appui_ms=14.645900
+20:59:08.099 moteur mode=rafale tentative=12 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:08.103 moteur mode=rafale tentative=12 correction_dx=-2 correction_dy=2 correction_ms=4.023100
+20:59:08.114 moteur mode=rafale tentative=12 cycle_appui_ms=15.363700
+20:59:08.119 moteur mode=rafale tentative=13 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:08.124 moteur mode=rafale tentative=13 correction_dx=2 correction_dy=2 correction_ms=5.071800
+20:59:08.134 moteur mode=rafale tentative=13 cycle_appui_ms=14.852800
+20:59:08.139 moteur mode=rafale tentative=14 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:08.143 moteur mode=rafale tentative=14 correction_dx=2 correction_dy=2 correction_ms=3.594100
+20:59:08.155 moteur mode=rafale tentative=14 cycle_appui_ms=15.373800
+20:59:08.160 moteur mode=rafale tentative=15 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:08.164 moteur mode=rafale tentative=15 correction_dx=-2 correction_dy=2 correction_ms=3.680800
+20:59:08.176 moteur mode=rafale tentative=15 cycle_appui_ms=15.472300
+20:59:08.181 moteur mode=rafale tentative=16 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:08.185 moteur mode=rafale tentative=16 correction_dx=-2 correction_dy=2 correction_ms=4.355100
+20:59:08.196 moteur mode=rafale tentative=16 cycle_appui_ms=14.858000
+20:59:08.203 moteur mode=rafale tentative=17 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:08.207 moteur mode=rafale tentative=17 correction_dx=2 correction_dy=2 correction_ms=4.207900
+20:59:08.217 moteur mode=rafale tentative=17 cycle_appui_ms=14.641900
+20:59:08.224 moteur mode=rafale tentative=18 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:08.228 moteur mode=rafale tentative=18 correction_dx=2 correction_dy=2 correction_ms=4.081700
+20:59:08.238 moteur mode=rafale tentative=18 cycle_appui_ms=14.141500
+20:59:08.245 moteur mode=rafale tentative=19 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:08.250 moteur mode=rafale tentative=19 correction_dx=-2 correction_dy=2 correction_ms=5.037400
+20:59:08.260 moteur mode=rafale tentative=19 cycle_appui_ms=15.402500
+20:59:08.265 moteur mode=rafale tentative=20 pression_cible_ms=13.888674 periode_cible_ms=20.000000
+20:59:08.270 moteur mode=rafale tentative=20 correction_dx=-2 correction_dy=2 correction_ms=5.001900
+20:59:08.279 moteur mode=rafale tentative=20 cycle_appui_ms=14.200900
+20:59:08.282 moteur relachement tentatives=20 bouton_ouvert=0
+20:59:08.286 moteur fin_rafale tentatives=20 actif=1 maintien=0
+20:59:08.343 moteur arret_thread
+20:59:08.343 moteur activation=1
+20:59:08.343 moteur appui_accepte mode=simple
+20:59:08.343 moteur mode=simple tentative=1
+20:59:08.406 moteur relachement tentatives=1 bouton_ouvert=1
+20:59:08.406 moteur arret_thread
+20:59:08.406 moteur activation=1
+20:59:08.406 moteur appui_accepte mode=rafale cps=100.000000 echelle=100.000000 jitter=0
+20:59:08.406 moteur debut_rafale tentatives=0
+20:59:08.406 moteur mode=rafale tentative=1 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.412 moteur mode=rafale tentative=1 correction_dx=1 correction_dy=3 correction_ms=5.314700
+20:59:08.416 moteur mode=rafale tentative=1 cycle_appui_ms=9.410900
+20:59:08.418 moteur mode=rafale tentative=2 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.423 moteur mode=rafale tentative=2 correction_dx=1 correction_dy=3 correction_ms=5.552400
+20:59:08.425 moteur mode=rafale tentative=2 cycle_appui_ms=7.525300
+20:59:08.429 moteur mode=rafale tentative=3 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.434 moteur mode=rafale tentative=3 correction_dx=1 correction_dy=3 correction_ms=5.014600
+20:59:08.438 moteur mode=rafale tentative=3 cycle_appui_ms=9.006300
+20:59:08.440 moteur mode=rafale tentative=4 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.445 moteur mode=rafale tentative=4 correction_dx=1 correction_dy=3 correction_ms=5.179000
+20:59:08.450 moteur mode=rafale tentative=4 cycle_appui_ms=9.291700
+20:59:08.452 moteur mode=rafale tentative=5 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.457 moteur mode=rafale tentative=5 correction_dx=-1 correction_dy=3 correction_ms=5.247100
+20:59:08.461 moteur mode=rafale tentative=5 cycle_appui_ms=9.242400
+20:59:08.463 moteur mode=rafale tentative=6 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.466 moteur mode=rafale tentative=6 correction_dx=-1 correction_dy=3 correction_ms=3.500100
+20:59:08.472 moteur mode=rafale tentative=6 cycle_appui_ms=9.428600
+20:59:08.474 moteur mode=rafale tentative=7 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.479 moteur mode=rafale tentative=7 correction_dx=-1 correction_dy=3 correction_ms=5.141300
+20:59:08.482 moteur mode=rafale tentative=7 cycle_appui_ms=8.214600
+20:59:08.484 moteur mode=rafale tentative=8 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.489 moteur mode=rafale tentative=8 correction_dx=-1 correction_dy=3 correction_ms=4.596500
+20:59:08.492 moteur mode=rafale tentative=8 cycle_appui_ms=7.804700
+20:59:08.496 moteur mode=rafale tentative=9 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.500 moteur mode=rafale tentative=9 correction_dx=1 correction_dy=3 correction_ms=4.193100
+20:59:08.504 moteur mode=rafale tentative=9 cycle_appui_ms=8.161800
+20:59:08.506 moteur mode=rafale tentative=10 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.510 moteur mode=rafale tentative=10 correction_dx=1 correction_dy=3 correction_ms=4.283100
+20:59:08.515 moteur mode=rafale tentative=10 cycle_appui_ms=8.522700
+20:59:08.516 moteur mode=rafale tentative=11 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.521 moteur mode=rafale tentative=11 correction_dx=1 correction_dy=3 correction_ms=5.002600
+20:59:08.525 moteur mode=rafale tentative=11 cycle_appui_ms=8.996200
+20:59:08.527 moteur mode=rafale tentative=12 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.530 moteur activation=0
+20:59:08.532 moteur mode=rafale tentative=12 correction_dx=1 correction_dy=3 correction_ms=5.070100
+20:59:08.536 moteur mode=rafale tentative=12 cycle_appui_ms=9.066100
+20:59:08.538 moteur fin_rafale tentatives=12 actif=0 maintien=0
+20:59:08.651 moteur appui_ignore actif=0 maintien=0
+20:59:08.711 moteur arret_thread
+20:59:08.711 moteur activation=1
+20:59:08.711 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=30
+20:59:08.712 moteur debut_rafale tentatives=0
+20:59:08.713 moteur mode=rafale tentative=1 pression_cible_ms=6.707453 periode_cible_ms=8.943270
+20:59:08.721 moteur mode=rafale tentative=1 cycle_appui_ms=7.217900
+20:59:08.723 moteur mode=rafale tentative=2 pression_cible_ms=6.645632 periode_cible_ms=8.860842
+20:59:08.731 moteur mode=rafale tentative=2 cycle_appui_ms=8.284100
+20:59:08.732 moteur mode=rafale tentative=3 pression_cible_ms=8.324166 periode_cible_ms=11.098888
+20:59:08.742 moteur mode=rafale tentative=3 cycle_appui_ms=9.601600
+20:59:08.744 moteur mode=rafale tentative=4 pression_cible_ms=6.499587 periode_cible_ms=8.666116
+20:59:08.752 moteur mode=rafale tentative=4 cycle_appui_ms=7.769300
+20:59:08.754 moteur mode=rafale tentative=5 pression_cible_ms=6.963102 periode_cible_ms=9.284136
+20:59:08.761 moteur mode=rafale tentative=5 cycle_appui_ms=7.342800
+20:59:08.764 moteur mode=rafale tentative=6 pression_cible_ms=7.642751 periode_cible_ms=10.190334
+20:59:08.773 moteur mode=rafale tentative=6 cycle_appui_ms=8.794400
+20:59:08.775 moteur mode=rafale tentative=7 pression_cible_ms=7.800067 periode_cible_ms=10.400090
+20:59:08.784 moteur mode=rafale tentative=7 cycle_appui_ms=8.391000
+20:59:08.788 moteur mode=rafale tentative=8 pression_cible_ms=7.779542 periode_cible_ms=10.372723
+20:59:08.797 moteur mode=rafale tentative=8 cycle_appui_ms=9.081400
+20:59:08.799 moteur mode=rafale tentative=9 pression_cible_ms=7.316493 periode_cible_ms=9.755324
+20:59:08.806 moteur mode=rafale tentative=9 cycle_appui_ms=7.343600
+20:59:08.810 moteur mode=rafale tentative=10 pression_cible_ms=6.606292 periode_cible_ms=8.808389
+20:59:08.818 moteur mode=rafale tentative=10 cycle_appui_ms=7.991000
+20:59:08.820 moteur mode=rafale tentative=11 pression_cible_ms=8.380798 periode_cible_ms=11.174398
+20:59:08.829 moteur mode=rafale tentative=11 cycle_appui_ms=9.186700
+20:59:08.832 moteur mode=rafale tentative=12 pression_cible_ms=7.435092 periode_cible_ms=9.913456
+20:59:08.841 moteur mode=rafale tentative=12 cycle_appui_ms=9.290100
+20:59:08.843 moteur mode=rafale tentative=13 pression_cible_ms=8.471462 periode_cible_ms=11.295283
+20:59:08.853 moteur mode=rafale tentative=13 cycle_appui_ms=9.924700
+20:59:08.855 moteur mode=rafale tentative=14 pression_cible_ms=7.280617 periode_cible_ms=9.707489
+20:59:08.863 moteur mode=rafale tentative=14 cycle_appui_ms=7.906400
+20:59:08.866 moteur mode=rafale tentative=15 pression_cible_ms=6.647234 periode_cible_ms=8.862978
+20:59:08.874 moteur mode=rafale tentative=15 cycle_appui_ms=7.209400
+20:59:08.876 moteur relachement tentatives=15 bouton_ouvert=0
+20:59:08.876 moteur mode=rafale tentative=16 pression_cible_ms=8.140359 periode_cible_ms=10.853812
+20:59:08.885 moteur mode=rafale tentative=16 cycle_appui_ms=9.582300
+20:59:08.887 moteur fin_rafale tentatives=16 actif=1 maintien=0
+20:59:08.916 moteur arret_thread
+20:59:08.916 moteur activation=1
+20:59:08.916 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=0
+20:59:08.917 moteur debut_rafale tentatives=0
+20:59:08.917 moteur mode=rafale tentative=1 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.926 moteur mode=rafale tentative=1 cycle_appui_ms=9.401000
+20:59:08.928 moteur mode=rafale tentative=2 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.937 moteur mode=rafale tentative=2 cycle_appui_ms=8.515000
+20:59:08.939 moteur mode=rafale tentative=3 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.947 moteur mode=rafale tentative=3 cycle_appui_ms=8.073700
+20:59:08.949 moteur mode=rafale tentative=4 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.958 moteur mode=rafale tentative=4 cycle_appui_ms=8.493800
+20:59:08.960 moteur mode=rafale tentative=5 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.969 moteur mode=rafale tentative=5 cycle_appui_ms=8.780300
+20:59:08.971 moteur mode=rafale tentative=6 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.980 moteur mode=rafale tentative=6 cycle_appui_ms=9.484600
+20:59:08.982 moteur mode=rafale tentative=7 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:08.991 moteur mode=rafale tentative=7 cycle_appui_ms=9.004300
+20:59:08.991 moteur fin_maintien raison=sonde_bouton_relache
+20:59:08.991 moteur fin_rafale tentatives=7 actif=1 maintien=0
+20:59:09.264 moteur appui_accepte mode=rafale cps=100.000000 echelle=0.000000 jitter=0
+20:59:09.264 moteur debut_rafale tentatives=7
+20:59:09.264 moteur mode=rafale tentative=8 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:09.274 moteur mode=rafale tentative=8 cycle_appui_ms=9.431300
+20:59:09.276 moteur mode=rafale tentative=9 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:09.285 moteur mode=rafale tentative=9 cycle_appui_ms=8.647100
+20:59:09.286 moteur mode=rafale tentative=10 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:09.295 moteur mode=rafale tentative=10 cycle_appui_ms=8.204000
+20:59:09.297 moteur mode=rafale tentative=11 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:09.306 moteur mode=rafale tentative=11 cycle_appui_ms=9.494300
+20:59:09.308 moteur mode=rafale tentative=12 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:09.316 moteur mode=rafale tentative=12 cycle_appui_ms=8.010100
+20:59:09.318 moteur mode=rafale tentative=13 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:09.327 moteur mode=rafale tentative=13 cycle_appui_ms=9.203900
+20:59:09.329 moteur mode=rafale tentative=14 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:09.338 moteur mode=rafale tentative=14 cycle_appui_ms=9.278500
+20:59:09.340 moteur mode=rafale tentative=15 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:09.348 moteur mode=rafale tentative=15 cycle_appui_ms=8.491400
+20:59:09.350 moteur mode=rafale tentative=16 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:09.359 moteur mode=rafale tentative=16 cycle_appui_ms=8.923700
+20:59:09.361 moteur mode=rafale tentative=17 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:09.370 moteur mode=rafale tentative=17 cycle_appui_ms=8.996400
+20:59:09.371 moteur mode=rafale tentative=18 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:09.380 moteur mode=rafale tentative=18 cycle_appui_ms=8.922600
+20:59:09.383 moteur mode=rafale tentative=19 pression_cible_ms=7.500000 periode_cible_ms=10.000000
+20:59:09.385 moteur relachement tentatives=19 bouton_ouvert=1
+20:59:09.392 moteur mode=rafale tentative=19 cycle_appui_ms=9.258200
+20:59:09.395 moteur fin_rafale tentatives=19 actif=1 maintien=0
+20:59:09.445 moteur arret_thread
+20:59:09.445 moteur activation=1
+20:59:09.445 moteur appui_accepte mode=simple
+20:59:09.445 moteur mode=simple tentative=1
+20:59:09.445 moteur relachement tentatives=1 bouton_ouvert=1
+20:59:09.445 moteur appui_accepte mode=simple
+20:59:09.445 moteur mode=simple tentative=2
+20:59:09.445 moteur relachement tentatives=2 bouton_ouvert=1
+20:59:09.447 moteur arret_thread
+20:59:09.463 memoire attache=0 processus introuvable

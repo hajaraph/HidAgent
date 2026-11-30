@@ -104,9 +104,21 @@ void Shell::bindPanel() {
             return;
         const double value = sender.Value();
         if (std::isfinite(value) && value >= 0 && value <= 100) {
-            settings_.recoil.down = value;
+            if (shownWeaponId_ > 0)
+                settings_.weaponDown[shownWeaponId_] = value;
+            else
+                settings_.recoil.down = value;
             engine_->setVerticalCorrection(value);
+            saveToIni();
         }
+        refreshPanel();
+    });
+    control<Button>(L"ResetWeapon").Click([this](auto const&, auto const&) {
+        if (shownWeaponId_ <= 0)
+            return;
+        settings_.weaponDown.erase(shownWeaponId_);
+        engine_->setVerticalCorrection(settings_.recoil.down);
+        saveToIni();
         refreshPanel();
     });
     control<ComboBox>(L"Trigger").SelectionChanged([this](auto const& sender, auto const&) {
@@ -180,7 +192,12 @@ void Shell::refreshPanel() {
     control<Slider>(L"Speed").Value(settings_.aimSpeed);
     control<Slider>(L"Deadzone").Value(settings_.aimDeadzone);
     control<Slider>(L"Fps").Value(settings_.aimFps);
-    control<NumberBox>(L"Vertical").Value(settings_.recoil.down);
+    const bool customWeapon = shownWeaponId_ > 0 && settings_.weaponDown.count(shownWeaponId_) != 0;
+    control<TextBlock>(L"WeaponStatus").Text(shownWeaponId_ > 0
+        ? L"Arme " + to_hstring(shownWeaponId_) + (customWeapon ? L" · réglage dédié" : L" · réglage général")
+        : L"Aucune arme détectée · réglage général");
+    control<NumberBox>(L"Vertical").Value(settings_.recoilDown(shownWeaponId_));
+    control<Button>(L"ResetWeapon").Visibility(customWeapon ? Visibility::Visible : Visibility::Collapsed);
     control<ComboBox>(L"FireTrigger").SelectedIndex(std::clamp(settings_.fireTrigger - 1, 0, 2));
     control<ComboBox>(L"Trigger").SelectedIndex(std::clamp(settings_.aimTrigger - 1, 0, 3));
     control<TextBlock>(L"CpsValue").Text(to_hstring(settings_.cps) + L" tirs/s");

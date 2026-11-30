@@ -244,6 +244,45 @@ int main() {
               "antirecul : le reglage vertical prend effet sans redemarrage");
     }
 
+    {
+        nr::Memory memory;
+        check(memory.attach("engine_test.exe") && memory.attached(),
+              "memoire : un processus vivant reste attache");
+    }
+
+    {
+        nr::Offsets offsets;
+        offsets.process = "HidAgent_NoSuchProcess_0000000000000000000000";
+        nr::MemoryTarget target(offsets);
+        check(!target.ready() && target.lastError() == "processus introuvable",
+              "memoire : ready tente une attache initiale");
+        int weaponId = 23001;
+        check(target.recoilTrace(&weaponId) == "etape=attache erreur=processus introuvable" && weaponId == 0,
+              "memoire : trace signale l'echec d'attache");
+    }
+
+    {
+        char directory[MAX_PATH]{};
+        char path[MAX_PATH]{};
+        const bool temporary = GetTempPathA(MAX_PATH, directory) && GetTempFileNameA(directory, "nrt", 0, path);
+        if (temporary) {
+            nr::Settings saved;
+            nr::Offsets offsets;
+            saved.weaponDown[23001] = 4.5;
+            offsets.module = "client.dll";
+            nr::saveProfile(saved, offsets, path);
+            nr::Settings loaded;
+            nr::Offsets loadedOffsets;
+            nr::loadProfile(loaded, loadedOffsets, path);
+            check(loaded.recoilDown(23001) == 4.5 && loaded.recoilDown(21001) == loaded.recoil.down &&
+                  loaded.recoilDown(0) == loaded.recoil.down && loadedOffsets.module == "client.dll",
+                  "antirecul : correction par arme et module sauvegardes avec repli general");
+            DeleteFileA(path);
+        } else {
+            check(false, "antirecul : fichier temporaire pour le profil par arme");
+        }
+    }
+
     nr::logShutdown();
     std::printf(failures == 0 ? "\nTOUT OK\n" : "\n%d ECHECS\n", failures);
     return failures == 0 ? 0 : 1;

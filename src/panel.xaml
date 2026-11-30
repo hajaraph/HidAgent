@@ -72,6 +72,10 @@
                 <NumberBox x:Name="Vertical" Header="Correction verticale · pas par clic à 100 %"
                            Minimum="0" Maximum="100" SmallChange="0.1" LargeChange="1"
                            SpinButtonPlacementMode="Inline" />
+                <TextBlock x:Name="WeaponStatus" Text="Aucune arme détectée · réglage général"
+                           Style="{ThemeResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Button x:Name="ResetWeapon" Content="Utiliser le réglage général" Visibility="Collapsed" />
               </StackPanel>
               </ContentControl>
               <StackPanel Spacing="4">

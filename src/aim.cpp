@@ -25,6 +25,7 @@ AimAssist::AimAssist(Settings& settings, InputBackend& input, const Offsets& off
     : settings_(settings), input_(input), target_(offsets) {
     captureSize_ = zoneSize(settings.aimZone);
     capture_ = std::make_unique<ScreenCapture>(captureSize_, captureSize_);
+    logLine("memoire " + target_.probe());
     worker_ = std::thread([this] { loop(); });
     SetThreadPriority(worker_.native_handle(), THREAD_PRIORITY_ABOVE_NORMAL);
 }
@@ -44,6 +45,19 @@ void AimAssist::loop() {
     highResTimer(true);
     while (!stop_) {
         measure();
+        const bool memoryReady = target_.ready();
+        const int64_t now = nowTicks();
+        if (now - recoilTraceAt_ >= ticksOf(250)) {
+            recoilTraceAt_ = now;
+            int weaponId = 0;
+            const std::string trace = target_.recoilTrace(&weaponId);
+            activeWeaponId_.store(weaponId, std::memory_order_relaxed);
+            if (trace != lastRecoilTrace_ || now - recoilLogAt_ >= ticksOf(15000)) {
+                logLine("memoire_recul " + trace);
+                lastRecoilTrace_ = trace;
+                recoilLogAt_ = now;
+            }
+        }
 
         if (!settings_.useAim || disposed_ || suspend || !aiming()) {
             framesWithTarget_ = 0;
@@ -60,7 +74,7 @@ void AimAssist::loop() {
         const int64_t start = nowTicks();
 
         // Memoire indisponible (jeu ferme ou processus protege) : on garde l'outil utile.
-        if (target_.ready())
+        if (memoryReady)
             tickMemory();
         else
             tickScreen();

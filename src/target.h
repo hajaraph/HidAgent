@@ -28,7 +28,7 @@ class MemoryTarget {
 public:
     explicit MemoryTarget(const Offsets& offsets);
 
-    bool ready() const { return mem_.attached(); }
+    bool ready() { if (!mem_.attached()) world(); return mem_.attached(); }
     const std::string& lastError() const { return mem_.lastError(); }
 
     // 0 = pas de jeu/service, 1 = protege ou injoignable, 2 = chaine utilisable.
@@ -66,6 +66,9 @@ public:
     // Attache immediate (demarrage) : une ligne de statut, sans scan de signature.
     std::string probe();
 
+    // Trace de la chaine arme/recul du joueur local, sans ecriture dans le jeu.
+    std::string recoilTrace(int* activeWeaponId = nullptr);
+
     // Rapport hop par hop : dit precisement quel maillon casse apres un patch.
     std::string diagnose();
 
@@ -96,6 +99,8 @@ private:
     Memory mem_;
     uint64_t gWorldSlot_ = 0;
     int64_t lastAttachTry_ = 0;
+    int64_t lastWorldScanTry_ = 0;
+    std::string lastAttachError_;
 };
 
 }  // namespace nr

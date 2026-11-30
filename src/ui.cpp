@@ -37,8 +37,6 @@ bool Shell::init(HWND hwnd, ID3D11Device* device, ID3D11DeviceContext* context) 
     log("input=" + std::string(input_->name()));
 
     aim_ = std::make_unique<AimAssist>(settings_, *input_, offsets_);
-    // Attache des le demarrage : le diagnostic et l'aim ne dependent pas du premier tick.
-    log("memoire " + aim_->probe());
 
     hook_ = std::make_unique<MouseHook>();
     hook_->panel = hwnd;
@@ -157,7 +155,7 @@ void Shell::renderOverlay() {
 
 void Shell::syncToUi() {
     hook_->fireTrigger.store(settings_.fireTrigger);
-    engine_->setVerticalCorrection(settings_.recoil.down);
+    engine_->setVerticalCorrection(settings_.recoilDown(shownWeaponId_));
     engine_->resetOffsets();
     refreshOverlays();
     refreshPanel();
@@ -225,6 +223,14 @@ void Shell::saveToIni() {
 }
 
 void Shell::tick() {
+    const int weaponId = aim_->activeWeaponId();
+    if (weaponId != shownWeaponId_) {
+        shownWeaponId_ = weaponId;
+        const double down = settings_.recoilDown(weaponId);
+        engine_->setVerticalCorrection(down);
+        log("antirecul arme=" + std::to_string(weaponId) + " verticale=" + std::to_string(down));
+        refreshPanel();
+    }
     if (++ticks_ % 30 == 0)
         refreshOverlays();
     if (ticks_ % 180 == 0)

@@ -62,6 +62,7 @@ private:
 
     HWND hwnd_ = nullptr;
     int ticks_ = 0;
+    int shownWeaponId_ = 0;
     int64_t lastDrag_ = 0;
     bool zoneVisible_ = false;
 };
