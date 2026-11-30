@@ -58,5 +58,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $version = $env:RELEASE_TAG.Substring(1)
-          gh release create $env:RELEASE_TAG "dist\HidAgent-$env:RELEASE_TAG.exe" "dist\HidAgent-$version.msi" --title $env:RELEASE_TAG --generate-notes --verify-tag
+          $notesFile = ".github/release-notes/$version.md"
+          $releaseArgs = @($env:RELEASE_TAG, "dist\HidAgent-$env:RELEASE_TAG.exe", "dist\HidAgent-$version.msi", '--title', $env:RELEASE_TAG, '--verify-tag')
+          if (Test-Path $notesFile) { $releaseArgs += @('--notes-file', $notesFile) }
+          else { $releaseArgs += '--generate-notes' }
+          gh release create @releaseArgs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

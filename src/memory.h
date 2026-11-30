@@ -33,7 +33,7 @@ public:
     bool read(uint64_t address, void* buffer, size_t size) const;
     uint64_t readPtr(uint64_t address) const;
     int readInt(uint64_t address) const;
-    double readDouble(uint64_t address) const;
+    float readFloat(uint64_t address) const;
 
     // Signature "48 8B 05 ?? ?? ?? ?? .." : les octets fixes sont obligatoires.
     uint64_t scan(const std::vector<uint8_t>& pattern, const std::vector<uint8_t>& mask, size_t maxHits = 64,

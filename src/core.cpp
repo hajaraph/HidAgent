@@ -327,10 +327,33 @@ void loadProfile(Settings& s, Offsets& o) {
     o.relativeLocation = ini.hex("Memory", "relativelocation", o.relativeLocation);
     o.controller = ini.hex("Memory", "controller", o.controller);
     o.playerState = ini.hex("Memory", "playerstate", o.playerState);
+    o.statComponent = ini.hex("Memory", "statcomponent", o.statComponent);
     o.teamId = ini.hex("Memory", "teamid", o.teamId);
     o.localPawn = ini.hex("Memory", "localpawn", o.localPawn);
     o.maxDistance = ini.num("Memory", "maxdistance", o.maxDistance);
     o.useTeamFilter = ini.num("Memory", "useteamfilter", 1) != 0;
+
+    const Offsets current;
+    if (o.process == "SolarlandClient-Win64-Shipping" && o.module.empty() &&
+        o.gworldSig == "48 8B 05 ? ? ? ? 48 8B 88 ? ? ? ? 48 85 C9" &&
+        o.owningGameInstance == 0x1B8 && o.playerCameraManager == 0x478 && o.cameraCache == 0x440 &&
+        o.rootComponent == 0x130 && o.relativeLocation == 0x11C && o.controller == 0x298 &&
+        ini.hex("Memory", "playerstate", 0x240) == 0x240 && o.teamId == 0x2A0 && o.localPawn == 0x2D8) {
+        o.gworldSig = current.gworldSig;
+        o.owningGameInstance = current.owningGameInstance;
+        o.playerCameraManager = current.playerCameraManager;
+        o.cameraCache = current.cameraCache;
+        o.rootComponent = current.rootComponent;
+        o.relativeLocation = current.relativeLocation;
+        o.controller = current.controller;
+        o.playerState = current.playerState;
+        o.statComponent = current.statComponent;
+        o.teamId = current.teamId;
+        o.localPawn = current.localPawn;
+    } else if (o.process == current.process && o.gworldSig == current.gworldSig &&
+               !ini.has("Memory", "statcomponent") && o.teamId == 0xDE8) {
+        o.teamId = current.teamId;
+    }
 }
 
 static std::string hexOf(uint64_t v) {
@@ -383,7 +406,7 @@ void saveProfile(const Settings& s, const Offsets& o) {
     out << "left=" << numOf(s.recoil.left) << "\n";
     out << "sway=" << s.recoil.sway << "\n";
     out << "\n";
-    out << "; --- Lecture memoire (aim assist) : offsets UE4, a confirmer par le diagnostic ---\n";
+    out << "; --- Lecture memoire (aim assist) : offsets dependants de la version du jeu ---\n";
     out << "; Tout est en lecture seule, rien n'est ecrit dans le jeu.\n";
     out << "[Memory]\n";
     out << "process=" << o.process << "\n";
@@ -403,6 +426,7 @@ void saveProfile(const Settings& s, const Offsets& o) {
     out << "relativelocation=" << hexOf(o.relativeLocation) << "\n";
     out << "controller=" << hexOf(o.controller) << "\n";
     out << "playerstate=" << hexOf(o.playerState) << "\n";
+    out << "statcomponent=" << hexOf(o.statComponent) << "\n";
     out << "teamid=" << hexOf(o.teamId) << "\n";
     out << "localpawn=" << hexOf(o.localPawn) << "\n";
     out << "maxdistance=" << numOf(o.maxDistance) << "\n";

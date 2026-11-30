@@ -229,8 +229,8 @@ int Memory::readInt(uint64_t address) const {
     return read(address, &value, sizeof(value)) ? value : 0;
 }
 
-double Memory::readDouble(uint64_t address) const {
-    double value = 0;
+float Memory::readFloat(uint64_t address) const {
+    float value = 0;
     return read(address, &value, sizeof(value)) ? value : 0;
 }
 

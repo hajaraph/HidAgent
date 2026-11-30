@@ -83,13 +83,13 @@ struct Offsets {
     std::string process = "SolarlandClient-Win64-Shipping";
     // Module qui porte la signature : vide = l'exe du jeu, ou une DLL ("client.dll").
     std::string module;
-    std::string gworldSig = "48 8B 05 ? ? ? ? 48 8B 88 ? ? ? ? 48 85 C9";
+    std::string gworldSig = "48 8B 05 ? ? ? ? 48 8B 88 F8 01 00 00 48 85 C9";
 
-    uint64_t owningGameInstance = 0x1B8;
+    uint64_t owningGameInstance = 0x1F8;
     uint64_t localPlayers = 0x38;
     uint64_t playerController = 0x30;
-    uint64_t playerCameraManager = 0x478;
-    uint64_t cameraCache = 0x440;
+    uint64_t playerCameraManager = 0x390;
+    uint64_t cameraCache = 0x360; // CameraCache + 0x350, puis POV + 0x10.
     uint64_t povRotation = 0xC;
     uint64_t povFov = 0x18;
     // Matrice vue-projection (4x4 flottants) relative au PlayerCameraManager. 0 = pas de
@@ -97,15 +97,17 @@ struct Offsets {
     uint64_t viewMatrix = 0;
 
     uint64_t persistentLevel = 0x30;
+    // shortcut: Actors reste une hypothese statique, a verifier quand le processus sera lisible.
     uint64_t actors = 0xA0;
     uint64_t actorStride = 8;
 
-    uint64_t rootComponent = 0x130;
-    uint64_t relativeLocation = 0x11C;
-    uint64_t controller = 0x298;
-    uint64_t playerState = 0x240;
-    uint64_t teamId = 0x2A0;
-    uint64_t localPawn = 0x2D8;
+    uint64_t rootComponent = 0x1B0;
+    uint64_t relativeLocation = 0x14C;
+    uint64_t controller = 0x318;
+    uint64_t playerState = 0x300;
+    uint64_t statComponent = 0xFE0;
+    uint64_t teamId = 0x2F8;
+    uint64_t localPawn = 0x378;
 
     double maxDistance = 20000;
     bool useTeamFilter = true;

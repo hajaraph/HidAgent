@@ -90,7 +90,7 @@ private:
     uint64_t world();
     uint64_t chain(uint64_t offset);
     uint64_t localPawn();
-    int localTeam();
+    int teamOf(uint64_t pawn);
 
     const Offsets& offsets_;
     Memory mem_;

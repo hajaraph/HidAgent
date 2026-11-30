@@ -1,18 +1,18 @@
 # HidAgent
 
-HidAgent est une application Windows en C++20 et WinUI 3 qui regroupe la répétition des clics, la correction du recul et une visée assistée. Les pages **Tir** et **Visée** s'activent séparément.
+HidAgent est une application Windows en C++20 et WinUI 3 pour Farlight 84. Elle regroupe la répétition des clics, la correction du recul et une visée assistée. Les pages **Tir** et **Visée** s'activent séparément.
 
 ## Fonctionnement
 
 - **Tir** : répétition du clic gauche à une cadence réglable, correction verticale du recul, échelle et humanisation. Les réglages de cette page sont disponibles quand le multitap est activé.
-- **Visée** : recherche de marqueurs rouges dans l'image ou de cibles via la lecture mémoire du jeu, puis déplacement progressif du curseur. La vitesse, la zone morte, la cadence et le déclencheur sont réglables. Ce module n'utilise pas de modèle d'IA.
+- **Visée** : recherche de marqueurs rouges dans l'image ou de cibles via la lecture mémoire de Farlight 84, puis déplacement progressif du curseur. La vitesse, la zone morte, la cadence et le déclencheur sont réglables. Ce module n'utilise pas de modèle d'IA.
 - **Profil** : les réglages sont lus au démarrage et enregistrés à la fermeture dans `hidagent.ini`, à côté de l'application effectivement lancée. Le journal `hidagent.log` se trouve au même endroit.
 
-La lecture mémoire dépend des offsets du jeu définis dans la section `[Memory]` du profil. Si le processus est attaché mais que ces offsets ne sont plus valides, la visée peut ne détecter aucune cible.
+La lecture mémoire dépend des offsets du jeu définis dans la section `[Memory]` du profil et des droits d'accès au processus. Si Windows ou le jeu refuse cet accès, le mode mémoire ne peut pas fonctionner. Même lorsque l'accès est permis, des offsets devenus obsolètes peuvent empêcher la détection des cibles.
 
 ## Installer et lancer
 
-La version compilée est publiée dans l’onglet **Releases** de ce dépôt GitHub. Téléchargez l’EXE ou le MSI correspondant à la version souhaitée :
+La version compilée est publiée dans l’onglet **Releases** de ce dépôt GitHub. La release `v2.4.1.0` fournit `HidAgent-v2.4.1.0.exe` et `HidAgent-2.4.1.0.msi` :
 
 - L'EXE déploie ses fichiers dans `%LOCALAPPDATA%\HidAgent`, puis lance l'application depuis ce dossier.
 - Le MSI installe l'application pour l'utilisateur courant dans `%LOCALAPPDATA%\Programs\HidAgent` et crée des raccourcis sur le Bureau et dans le menu Démarrer.
@@ -52,7 +52,7 @@ Pour construire le MSI, installez WiX Toolset 3.14, puis exécutez après la con
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\build_msi.ps1 -Version 2.4.1
 ```
 
-Le résultat est `dist\HidAgent-2.4.1.msi`. GitHub Actions publie l'EXE et le MSI avec un tag `vMAJEUR.MINEUR.CORRECTIF` ou `vMAJEUR.MINEUR.CORRECTIF.0`.
+Le résultat local est `dist\HidAgent-2.4.1.msi`. GitHub Actions publie l'EXE et le MSI avec un tag `vMAJEUR.MINEUR.CORRECTIF` ou `vMAJEUR.MINEUR.CORRECTIF.0`. Quand une note existe dans `.github/release-notes/`, le workflow l'ajoute à la description GitHub de la release ; sinon, il génère les notes automatiquement. La note de `v2.4.1.0` est dans [`.github/release-notes/2.4.1.0.md`](.github/release-notes/2.4.1.0.md).
 
 ## Vérifier
 

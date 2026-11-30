@@ -94,12 +94,12 @@ bool MemoryTarget::readView(View& view) {
         return false;
 
     const uint64_t pov = cam + offsets_.cameraCache;
-    view.x = mem_.readDouble(pov);
-    view.y = mem_.readDouble(pov + 8);
-    view.z = mem_.readDouble(pov + 16);
-    view.yaw = mem_.readDouble(pov + offsets_.povRotation);
-    view.pitch = mem_.readDouble(pov + offsets_.povRotation + 8);
-    view.fov = mem_.readDouble(pov + offsets_.povFov);
+    view.x = mem_.readFloat(pov);
+    view.y = mem_.readFloat(pov + 4);
+    view.z = mem_.readFloat(pov + 8);
+    view.pitch = mem_.readFloat(pov + offsets_.povRotation);
+    view.yaw = mem_.readFloat(pov + offsets_.povRotation + 4);
+    view.fov = mem_.readFloat(pov + offsets_.povFov);
 
     if (view.fov < 20 || view.fov > 140)
         view.fov = 90;
@@ -131,15 +131,13 @@ uint64_t MemoryTarget::localPawn() {
     return pc == 0 ? 0 : mem_.readPtr(pc + offsets_.localPawn);
 }
 
-int MemoryTarget::localTeam() {
-    const uint64_t players = chain(offsets_.localPlayers);
-    if (players == 0)
+int MemoryTarget::teamOf(uint64_t pawn) {
+    if (pawn == 0)
         return INT32_MIN;
-    const uint64_t pc = mem_.readPtr(mem_.readPtr(players) + offsets_.playerController);
-    if (pc == 0)
-        return INT32_MIN;
-    const uint64_t ps = mem_.readPtr(pc + offsets_.playerState);
-    return ps == 0 ? INT32_MIN : mem_.readInt(ps + offsets_.teamId);
+    const uint64_t playerState = mem_.readPtr(pawn + offsets_.playerState);
+    const uint64_t stat = playerState == 0 ? 0 : mem_.readPtr(playerState + offsets_.statComponent);
+    uint8_t team = 0;
+    return stat != 0 && mem_.read(stat + offsets_.teamId, &team, sizeof(team)) ? team : INT32_MIN;
 }
 
 bool MemoryTarget::findEnemy(Target& target) {
@@ -166,12 +164,12 @@ bool MemoryTarget::findEnemy(Target& target) {
     const double centreY = GetSystemMetrics(SM_CYSCREEN) / 2.0;
 
     const uint64_t self = localPawn();
-    const int myTeam = offsets_.useTeamFilter ? localTeam() : INT32_MIN;
+    const int myTeam = offsets_.useTeamFilter ? teamOf(self) : INT32_MIN;
+    if (offsets_.useTeamFilter && myTeam == INT32_MIN)
+        return false;
 
     double best = 1e30;
     bool found = false;
-    uint8_t buffer[24];
-
     for (int i = 0; i < count; ++i) {
         const uint64_t actor = mem_.readPtr(actors + static_cast<uint64_t>(i) * offsets_.actorStride);
         if (actor == 0 || actor == self)
@@ -180,20 +178,18 @@ bool MemoryTarget::findEnemy(Target& target) {
         if (mem_.readPtr(actor + offsets_.controller) == 0)
             continue;  // decor : pas de controleur
 
-        if (myTeam != INT32_MIN) {
-            const uint64_t ps = mem_.readPtr(actor + offsets_.playerState);
-            if (ps == 0 || mem_.readInt(ps + offsets_.teamId) == myTeam)
+        if (offsets_.useTeamFilter) {
+            const int team = teamOf(actor);
+            if (team == INT32_MIN || team == myTeam)
                 continue;
         }
 
         const uint64_t root = mem_.readPtr(actor + offsets_.rootComponent);
-        if (root == 0 || !mem_.read(root + offsets_.relativeLocation, buffer, sizeof(buffer)))
+        float position[3]{};
+        if (root == 0 || !mem_.read(root + offsets_.relativeLocation, position, sizeof(position)))
             continue;
 
-        double ax = 0, ay = 0, az = 0;
-        std::memcpy(&ax, buffer, 8);
-        std::memcpy(&ay, buffer + 8, 8);
-        std::memcpy(&az, buffer + 16, 8);
+        const double ax = position[0], ay = position[1], az = position[2];
         ++target.scanned;
 
         const double vx = ax - view.x, vy = ay - view.y, vz = az - view.z;
@@ -357,12 +353,12 @@ uint64_t nextPtr(const Memory& mem, uint64_t base, uint64_t offset) {
 
 bool plausiblePov(const Memory& mem, uint64_t cam, const Offsets& offsets) {
     const uint64_t pov = cam + offsets.cameraCache;
-    const double x = mem.readDouble(pov);
-    const double y = mem.readDouble(pov + 8);
-    const double z = mem.readDouble(pov + 16);
-    const double yaw = mem.readDouble(pov + offsets.povRotation);
-    const double pitch = mem.readDouble(pov + offsets.povRotation + 8);
-    const double fov = mem.readDouble(pov + offsets.povFov);
+    const double x = mem.readFloat(pov);
+    const double y = mem.readFloat(pov + 4);
+    const double z = mem.readFloat(pov + 8);
+    const double pitch = mem.readFloat(pov + offsets.povRotation);
+    const double yaw = mem.readFloat(pov + offsets.povRotation + 4);
+    const double fov = mem.readFloat(pov + offsets.povFov);
 
     // Une camera se reconnait a sa POV : position bornee, angles bornes, champ de vision credibles.
     if (std::abs(x) > 1e7 || std::abs(y) > 1e7 || std::abs(z) > 1e7)
@@ -414,9 +410,9 @@ std::vector<MemoryTarget::ChainHit> MemoryTarget::findCameraChain(size_t maxHits
                     hit.cameraManager = camOff;
 
                     const uint64_t pov = cam + offsets_.cameraCache;
-                    hit.yaw = mem_.readDouble(pov + offsets_.povRotation);
-                    hit.pitch = mem_.readDouble(pov + offsets_.povRotation + 8);
-                    hit.fov = mem_.readDouble(pov + offsets_.povFov);
+                    hit.pitch = mem_.readFloat(pov + offsets_.povRotation);
+                    hit.yaw = mem_.readFloat(pov + offsets_.povRotation + 4);
+                    hit.fov = mem_.readFloat(pov + offsets_.povFov);
 
                     // Deux candidats identiques sur les quatre offsets : on ne garde qu'un.
                     const bool seen = std::any_of(hits.begin(), hits.end(), [&](const ChainHit& h) {
