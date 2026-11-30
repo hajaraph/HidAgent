@@ -4,6 +4,8 @@
     <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" />
     <MajorUpgrade DowngradeErrorMessage="Une version plus recente de HidAgent est deja installee." />
     <MediaTemplate EmbedCab="yes" />
+    <Icon Id="HidAgentIcon.ico" SourceFile="$(var.BundleDir)\HidAgent.ico" />
+    <Property Id="ARPPRODUCTICON" Value="HidAgentIcon.ico" />
 
     <Directory Id="TARGETDIR" Name="SourceDir">
       <Directory Id="LocalAppDataFolder">
@@ -14,11 +16,12 @@
       <Directory Id="ProgramMenuFolder">
         <Directory Id="HidAgentStartMenuFolder" Name="HidAgent" />
       </Directory>
+      <Directory Id="DesktopFolder" Name="Desktop" />
     </Directory>
 
     <DirectoryRef Id="HidAgentStartMenuFolder">
       <Component Id="StartMenuShortcut" Guid="{42DE4784-4012-482D-8D1C-8791AF460B35}">
-        <Shortcut Id="HidAgentShortcut" Name="HidAgent" Target="[INSTALLFOLDER]HidAgent.exe" WorkingDirectory="INSTALLFOLDER" />
+        <Shortcut Id="HidAgentShortcut" Name="HidAgent" Target="[INSTALLFOLDER]HidAgent.exe" WorkingDirectory="INSTALLFOLDER" Icon="HidAgentIcon.ico" IconIndex="0" />
         <RemoveFolder Id="RemoveStartMenuFolder" On="uninstall" />
         <RemoveFolder Id="RemoveInstallFolder" Directory="INSTALLFOLDER" On="uninstall" />
         <RemoveFolder Id="RemoveLocalProgramsFolder" Directory="LocalProgramsFolder" On="uninstall" />
@@ -26,9 +29,17 @@
       </Component>
     </DirectoryRef>
 
+    <DirectoryRef Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="{E2A39D62-5575-4DF7-AE57-336D74A125C0}">
+        <Shortcut Id="HidAgentDesktopShortcut" Name="HidAgent" Target="[INSTALLFOLDER]HidAgent.exe" WorkingDirectory="INSTALLFOLDER" Icon="HidAgentIcon.ico" IconIndex="0" />
+        <RegistryValue Root="HKCU" Key="Software\HidAgent" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
     <Feature Id="MainFeature" Title="HidAgent" Level="1">
       <ComponentGroupRef Id="PayloadFiles" />
       <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
     </Feature>
   </Product>
 </Wix>

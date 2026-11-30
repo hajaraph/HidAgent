@@ -13,6 +13,7 @@ if ($parts[0] -gt 255 -or $parts[1] -gt 255 -or $parts[2] -gt 65535) {
 
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $payload = Join-Path $root 'obj\winui\bundle\payload'
+$bundle = Join-Path $root 'obj\winui\bundle'
 $build = Join-Path $root 'obj\winui\msi'
 $dist = Join-Path $root 'dist'
 foreach ($name in @('HidAgent.exe', 'interception.dll', 'LICENSE-Interception-LGPL-3.0.txt')) {
@@ -22,6 +23,9 @@ foreach ($name in @('HidAgent.exe', 'interception.dll', 'LICENSE-Interception-LG
 }
 if (-not (Test-Path -LiteralPath (Join-Path $dist 'HidAgent.exe') -PathType Leaf)) {
     throw 'Construire l EXE autonome avant le MSI.'
+}
+if (-not (Test-Path -LiteralPath (Join-Path $bundle 'HidAgent.ico') -PathType Leaf)) {
+    throw 'Icone de l application absente pour le MSI.'
 }
 
 $wixRoot = if ($env:WIX) { $env:WIX } else { Join-Path ${env:ProgramFiles(x86)} 'WiX Toolset v3.14' }
@@ -83,7 +87,7 @@ $doc.Save($harvest)
 
 $productObject = Join-Path $build 'HidAgent.wixobj'
 $payloadObject = Join-Path $build 'Payload.wixobj'
-& $candle -nologo -arch x64 "-dProductVersion=$Version" -out $productObject (Join-Path $root 'installer\HidAgent.wxs')
+& $candle -nologo -arch x64 "-dProductVersion=$Version" "-dBundleDir=$bundle" -out $productObject (Join-Path $root 'installer\HidAgent.wxs')
 if ($LASTEXITCODE -ne 0) { throw "Candle (produit) a echoue : $LASTEXITCODE" }
 & $candle -nologo -arch x64 "-dPayloadDir=$payload" -out $payloadObject $harvest
 if ($LASTEXITCODE -ne 0) { throw "Candle (fichiers) a echoue : $LASTEXITCODE" }

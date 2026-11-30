@@ -50,6 +50,7 @@ jobs:
           if ($version -ne $msiVersion) {
             Rename-Item -LiteralPath "dist\HidAgent-$msiVersion.msi" -NewName "HidAgent-$version.msi"
           }
+          Rename-Item -LiteralPath dist\HidAgent.exe -NewName "HidAgent-$env:RELEASE_TAG.exe"
 
       - name: Publier la release
         shell: powershell
@@ -57,5 +58,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $version = $env:RELEASE_TAG.Substring(1)
-          gh release create $env:RELEASE_TAG dist\HidAgent.exe "dist\HidAgent-$version.msi" --title $env:RELEASE_TAG --generate-notes --verify-tag
+          gh release create $env:RELEASE_TAG "dist\HidAgent-$env:RELEASE_TAG.exe" "dist\HidAgent-$version.msi" --title $env:RELEASE_TAG --generate-notes --verify-tag
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
