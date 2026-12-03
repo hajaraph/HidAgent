@@ -54,7 +54,7 @@ void AimAssist::loop() {
             int weaponId = 0;
             uint64_t spread = 0;
             int32_t clip = -1;
-            const std::string trace = target_.recoilTrace(&weaponId, &spread, &clip);
+            const std::string trace = target_.recoilTrace(&weaponId, &spread, &clip, &recoilWeapon_);
             activeWeaponId_.store(weaponId, std::memory_order_relaxed);
  float camPitch = 0, camYaw = 0;
  // Meme sans motif resolu, la camera peut etre lisible : c'est tout ce qu'il faut pour
@@ -92,17 +92,26 @@ void AimAssist::loop() {
         // Ecriture a chaque tour, sans condition de tir ni de munitions : le jeu remet le motif
         // de recul a neuf a la fin du chargeur et au changement d'arme, donc la valeur doit y
         // etre reinjectee a ce moment precis. Le garde sur clip==0 supprimait l'ecriture la.
-        if (recoilSpread_ != 0 && (wantMemoryRecoil || recoilApplied_)) {
-            const float scale = wantMemoryRecoil ? 1.0f - (settings_.memoryRecoilScale / 100.0f) : 1.0f;
-            if (nr::setRecoilScales(target_.memory(), recoilSpread_, scale, scale, scale, scale)) {
-                recoilApplied_ = wantMemoryRecoil;
-            } else {
-                recoilSpread_ = 0;
-                recoilApplied_ = wantMemoryRecoil;
-                if (now - recoilFailLogAt_ >= ticksOf(1000)) {
-                    recoilFailLogAt_ = now;
-                    logLine("recul memoire: ecriture ratee, motif reconstruit -> resolution immediate");
-                }
+        // Le jeu reapplique son recul a chaque image : on coupe le motif a la source (il est relu
+        // a chaque tir) et on arme la garde qui reinjecte la visee pendant toute la rafale.
+        if (wantMemoryRecoil && recoilWeapon_ != 0 && settings_.memoryRecoilScale > 0) {
+            const float keep = 1.0f - (settings_.memoryRecoilScale / 100.0f);
+            const bool patched = target_.applyGunPlayRecoil(recoilWeapon_, keep);
+            sourcePatched_.store(patched, std::memory_order_relaxed);
+            recoilApplied_ = true;
+            // La garde ne double jamais la souris : elle ne sert qu'a la compensation partielle,
+            // et jamais a 100 % ou elle figerait le viseur au lieu de laisser viser.
+            setKickGuard(!patched && settings_.memoryRecoilScale < 100);
+            if (!patched && now - recoilFailLogAt_ >= ticksOf(1000)) {
+                recoilFailLogAt_ = now;
+                logLine("recul memoire: motif indisponible, repli sur la rotation");
+            }
+        } else {
+            setKickGuard(false);
+            if (recoilApplied_) {
+                target_.restoreGunPlayRecoil();
+                recoilApplied_ = false;
+                sourcePatched_.store(false, std::memory_order_relaxed);
             }
         }
         if (!settings_.useAim || disposed_ || suspend || !aiming()) {

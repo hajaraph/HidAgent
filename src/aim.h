@@ -96,8 +96,10 @@ private:
     int64_t lastLogAt_ = 0;
     std::string lastRecoilTrace_;
     uint64_t recoilSpread_ = 0;
+    uint64_t recoilWeapon_ = 0;
     std::atomic<int32_t> recoilClipAmmo_{-1};
     std::atomic<bool> recoilApplied_{false};
+    std::atomic<bool> gunPatched_{false};
  std::atomic<bool> cameraReady_{false};
     int64_t recoilFailLogAt_ = 0;
     double periodMs_ = 1000.0 / 60.0;

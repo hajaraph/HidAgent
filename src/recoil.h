@@ -47,6 +47,11 @@ public:
 	std::function<bool(float&, float&)> aimRead;
 	std::function<bool(float, float)> aimWrite;
 
+// Acces a la rotation POV de la camera. Le moteur ecrit ici en continu quand la source de
+// recul n'a pas pu etre neutralisee : c'est cette valeur que le rendu applique.
+std::function<bool(float&, float&)> povRead;
+std::function<bool(float, float)> povWrite;
+
     // Les cycles sont prioritaires : on reveille le thread au lieu d'attendre la fin de pause.
     std::atomic<bool> wake{false};
 
@@ -75,6 +80,7 @@ private:
 	double expectedYaw_ = 0;
 	int64_t kickLogAt_ = 0;
  std::atomic<bool> memoryRecoil_{false};
+ std::atomic<bool> sourcePatched_{false};
 
  // Vrai quand une compensation souris a un sens : memoire inactive et chargeur non vide.
  bool mouseCorrectionAllowed() const;
@@ -86,6 +92,15 @@ private:
  bool suppressionLogged_ = false;
 
     std::thread worker_;
+
+    // Garde continue : le jeu reapplique son recul chaque image, donc une correction au rythme
+    // des tirs perdait la course. Ce thread reinjecte la visee tant que la detente est tenue.
+    void guardLoop();
+    void setKickGuard(bool on);
+    std::thread guard_;
+    std::atomic<bool> guardOn_{false};
+    std::atomic<bool> guardStop_{false};
+    std::atomic<int64_t> guardUntil_{0};
     std::mutex gate_;
     std::condition_variable go_;
     bool goFlag_ = false;
@@ -104,7 +119,6 @@ private:
     double driftYF_ = 0;
 };
 
-// Modifie les paramètres d'échelle de recul dans la structure du weapon.
 // Les offsets correspondent à FRecoilScaleParams dans UWeaponSpreadAndRecoil :
 //   Offset 0x00 : VertBaseRecoilScale (float)
 //   Offset 0x04 : VertIncrementRecoilScale (float)

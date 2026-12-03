@@ -71,16 +71,15 @@ public:
     std::string recoilTrace(int* activeWeaponId = nullptr, uint64_t* spreadOut = nullptr, int32_t* clipAmmoOut = nullptr,
  uint64_t* weaponOut = nullptr);
 
- // Annule le recul a sa source : desactive le motif de montee (USolarPattern::bEnabled) et
- // met a zero les echelles de secousse du UWeaponGunPlayNewAdsConfig partage. keep = 1
- // restaure les valeurs d'origine capturees, pour ne rien laisser dans le jeu.
- bool applyGunPlayRecoil(uint64_t weapon, float keep);
- void restoreGunPlayRecoil();
-
     // Rotation de controle du joueur local : c'est elle que le jeu pousse vers le haut a
     // chaque tir. Pitch hors plage = mauvaise adresse, donc on refuse la lecture.
     bool controlRotation(float* pitch, float* yaw);
     bool setControlRotation(float pitch, float yaw);
+
+    // Rotation POV de la camera : c'est cette valeur que le rendu applique a chaque image.
+    // Les patchs publics la reecrivent en continu ; ControlRotation seul ne suffit pas.
+    bool cameraPovRotation(float* pitch, float* yaw);
+    bool setCameraPovRotation(float pitch, float yaw);
 
     // Rapport hop par hop : dit precisement quel maillon casse apres un patch.
     std::string diagnose();
@@ -103,6 +102,10 @@ public:
     bool findActorList(uint64_t& levelOffset, uint64_t& actorsOffset);
 
 private:
+// Neutralise le motif de montee a la source (il est relu a chaque tir) et le restaure.
+// keep = fraction de recul conservee : 0 = aucun recul, 1 = recul d'origine.
+bool applyGunPlayRecoil(uint64_t weapon, float keep);
+void restoreGunPlayRecoil();
     uint64_t world();
     uint64_t chain(uint64_t offset);
     uint64_t controller();

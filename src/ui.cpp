@@ -41,6 +41,9 @@ bool Shell::init(HWND hwnd, ID3D11Device* device, ID3D11DeviceContext* context) 
     // motif lu dans un objet opaque dont on ne sait pas si le jeu le consomme.
     engine_->aimRead = [this](float& p, float& y) { return aim_->readAim(p, y); };
     engine_->aimWrite = [this](float p, float y) { return aim_->writeAim(p, y); };
+    // Le rendu lit la POV de la camera, pas ControlRotation : la garde reecrit les deux.
+    engine_->povRead = [this](float& p, float& y) { return target_.cameraPovRotation(&p, &y); };
+    engine_->povWrite = [this](float p, float y) { return target_.setCameraPovRotation(p, y); };
 
     hook_ = std::make_unique<MouseHook>();
     hook_->panel = hwnd;

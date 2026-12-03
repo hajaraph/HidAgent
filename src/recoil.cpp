@@ -34,12 +34,17 @@ RecoilEngine::RecoilEngine(Settings& settings, InputBackend& input)
     : settings_(settings), input_(input), verticalCorrection_(settings.recoil.down) {
     worker_ = std::thread([this] { loop(); });
     SetThreadPriority(worker_.native_handle(), THREAD_PRIORITY_HIGHEST);
+    guard_ = std::thread([this] { guardLoop(); });
+    SetThreadPriority(guard_.native_handle(), THREAD_PRIORITY_TIME_CRITICAL);
 }
 
 RecoilEngine::~RecoilEngine() {
     dispose();
+    guardStop_ = true;
     if (worker_.joinable())
         worker_.join();
+    if (guard_.joinable())
+        guard_.join();
 }
 
 void RecoilEngine::toggle() {
@@ -105,6 +110,9 @@ void RecoilEngine::single() {
     const std::string shot = "moteur mode=simple tentative=" + std::to_string(shots_.load());
     logLine(shot);
     input_.moveAndDown(0, 0);
+    // Un tir simple n'ouvre pas la rafale : on laisse la garde couvrir la duree du coup plus
+    // le temps que la camera applique son recul.
+    guardUntil_ = nowTicks() + ticksOf(std::clamp(frameMs(), 1.0, 45.0) + 150.0);
 
     // Meme en tir simple le recul du jeu arrive apres le clic : on laisse une image puis on
     // remet la camera a sa position d'avant le coup.
@@ -148,6 +156,7 @@ void RecoilEngine::dispose() {
     single_ = false;
     burstOpen_ = false;
     disposed_ = true;
+    guardStop_ = true;
 
     {
         std::lock_guard<std::mutex> lock(gate_);
@@ -314,21 +323,22 @@ bool RecoilEngine::mouseCorrectionAllowed() const {
 }
 
 double RecoilEngine::mouseScale() const {
-    // Le recul memoire annule le recul reel quand la camera est lisible : la souris doit se
-    // taire, sinon les deux corrections s'additionnent et le viseur plonge en fin de rafale.
+    // La souris ne se tait que si le motif de recul a vraiment ete coupe en memoire : une
+    // ecriture perdue par la course avec le jeu ne corrige rien, donc on garde le travail.
     if (!memoryRecoil_.load(std::memory_order_relaxed))
         return 1.0;
     const int reduction = std::clamp(settings_.memoryRecoilScale, 0, 100);
     if (reduction == 0)
-        return 1.0; // rien n'est annule en memoire : la souris garde tout le travail
-    if (aimRead && aimWrite)
+        return 1.0;
+    // Le motif est coupe : le jeu n'a plus de recul a injecter, la souris n'a rien a corriger.
+    if (sourcePatched_.load(std::memory_order_relaxed))
         return 0.0;
-    // Sans camera lisible on retombe sur la part de motif restante, jamais 100 % des deux.
-    return 1.0 - reduction / 100.0;
+    // Motif inaccessible a 100 % : si la souris se taisait aussi, plus rien ne compenserait.
+    return reduction >= 100 ? 1.0 : 1.0 - reduction / 100.0;
 }
 
 void RecoilEngine::cancelKick(bool resync) {
-    if (!aimRead || !aimWrite)
+    if (!aimRead)
         return;
     if (!memoryRecoil_.load(std::memory_order_relaxed) || settings_.memoryRecoilScale <= 0 ||
         clipAmmo_.load(std::memory_order_relaxed) == 0)
@@ -360,12 +370,29 @@ void RecoilEngine::cancelKick(bool resync) {
         return;
     }
 
+    // A 100 % le motif doit etre coupe a la source : reecrire la visee en continu la figerait
+    // sur sa position d'avant le tir, donc on ne se bat pas contre la camera dans ce mode.
+    if (keep <= 0.001)
+        return;
+
     expectedPitch_ += dp * keep;
     expectedYaw_ += dy * keep;
     if (std::fabs(dp) < 0.003 && std::fabs(dy) < 0.003)
         return;
 
-    aimWrite(static_cast<float>(expectedPitch_), static_cast<float>(expectedYaw_));
+    // Motif neutralise a la source : la camera n'a plus de recul a reecrire, et insister
+    // bloquerait le viseur sur place au lieu de laisser la souris viser.
+    if (sourcePatched_.load(std::memory_order_relaxed))
+        return;
+
+    const float fp = static_cast<float>(expectedPitch_);
+    const float fy = static_cast<float>(expectedYaw_);
+    if (aimWrite)
+        aimWrite(fp, fy);
+    // Repli quand le motif n'a pas pu etre coupe : la POV de camera est ce que le rendu
+    // applique vraiment, ControlRotation seul ne suffisait pas a annuler la montee.
+    if (povWrite)
+        povWrite(fp, fy);
     if (nowTicks() - kickLogAt_ >= ticksOf(500)) {
         kickLogAt_ = nowTicks();
         char buf[192];
@@ -374,6 +401,38 @@ void RecoilEngine::cancelKick(bool resync) {
         logLine(buf);
     }
 }
+
+// La camera est reecrite a chaque image par le jeu : on lui repond a la meme cadence, sinon
+// chaque rafale remonte d'un cran avant la correction suivante.
+void RecoilEngine::guardLoop() {
+    highResTimer(true);
+    while (!guardStop_.load(std::memory_order_relaxed)) {
+        if (!guardOn_.load(std::memory_order_relaxed) || !kickSynced_ ||
+            !aimWrite && !povWrite || !held_.load(std::memory_order_relaxed) &&
+            nowTicks() >= guardUntil_.load(std::memory_order_relaxed) ||
+            clipAmmo_.load(std::memory_order_relaxed) == 0) {
+            Sleep(2);
+            continue;
+        }
+
+        // Motif coupe a la source : la garde n'a rien a corriger et ne doit pas figer la visee.
+        if (sourcePatched_.load(std::memory_order_relaxed)) {
+            Sleep(2);
+            continue;
+        }
+
+        const float fp = static_cast<float>(expectedPitch_);
+        const float fy = static_cast<float>(expectedYaw_);
+        if (aimWrite)
+            aimWrite(fp, fy);
+        if (povWrite)
+            povWrite(fp, fy);
+        Sleep(1);
+    }
+    highResTimer(false);
+}
+
+void RecoilEngine::setKickGuard(bool on) { guardOn_ = on; }
 
 double RecoilEngine::noise() {
     const int j = std::clamp(effectiveJitter(), 0, 30);

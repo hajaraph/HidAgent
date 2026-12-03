@@ -44,6 +44,8 @@ std::string MemoryTarget::recoilTrace(int* activeWeaponId, uint64_t* spreadOut, 
         *spreadOut = 0;
     if (clipAmmoOut)
         *clipAmmoOut = -1;
+    if (weaponOut)
+        *weaponOut = 0;
     if (!mem_.attached())
         return "etape=attache erreur=" + (mem_.lastError().empty() ? "processus_termine" : mem_.lastError());
     if (offsets_.process.find("SolarlandClient-Win64-Shipping") == std::string::npos)
@@ -125,6 +127,8 @@ std::string MemoryTarget::recoilTrace(int* activeWeaponId, uint64_t* spreadOut, 
         return missing("object_entry_read", entry);
     if (weapon == 0 || serial != weak[1] || (flags & 0x30000000) != 0)
         return missing("object_entry_stale", entry);
+    if (weaponOut)
+        *weaponOut = weapon;
 
     int32_t weaponId = 0;
     if (!mem_.read(weapon + 0x500, &weaponId, sizeof(weaponId)))
@@ -302,6 +306,51 @@ bool MemoryTarget::setControlRotation(float pitch, float yaw) {
  mem_.writeFloat(controller + offsets_.controlRotation + 4, yaw);
  const float back = mem_.readFloat(controller + offsets_.controlRotation);
  return wrote && std::fabs(back - pitch) < 0.01f;
+}
+
+bool MemoryTarget::cameraPovRotation(float* pitch, float* yaw) {
+ const uint64_t players = chain(offsets_.localPlayers);
+ if (players == 0)
+ return false;
+ const uint64_t pc = mem_.readPtr(mem_.readPtr(players) + offsets_.playerController);
+ if (pc == 0)
+ return false;
+ const uint64_t cam = mem_.readPtr(pc + offsets_.playerCameraManager);
+ if (cam == 0)
+ return false;
+
+ const uint64_t pov = cam + offsets_.cameraCache;
+ const float p = mem_.readFloat(pov + offsets_.povRotation);
+ const float y = mem_.readFloat(pov + offsets_.povRotation + 4);
+ // Meme garde que ControlRotation : une POV aberrante signale un offset faux, pas un tir.
+ if (!std::isfinite(p) || !std::isfinite(y) || std::fabs(p) > 400.0f || std::fabs(y) > 720.0f)
+ return false;
+ if (pitch != nullptr)
+ *pitch = p;
+ if (yaw != nullptr)
+ *yaw = y;
+ return true;
+}
+
+bool MemoryTarget::setCameraPovRotation(float pitch, float yaw) {
+ const uint64_t players = chain(offsets_.localPlayers);
+ if (players == 0)
+ return false;
+ const uint64_t pc = mem_.readPtr(mem_.readPtr(players) + offsets_.playerController);
+ if (pc == 0)
+ return false;
+ const uint64_t cam = mem_.readPtr(pc + offsets_.playerCameraManager);
+ if (cam == 0)
+ return false;
+
+ const uint64_t pov = cam + offsets_.cameraCache + offsets_.povRotation;
+ if (!mem_.writeFloat(pov, pitch) || !mem_.writeFloat(pov + 4, yaw))
+ return false;
+ // Le jeu reecrit la POV chaque image : on relit tout de suite pour ne pas afficher un
+ // succes alors que la valeur a deja ete ecrasee.
+ const float backP = mem_.readFloat(pov);
+ const float backY = mem_.readFloat(pov + 4);
+ return std::fabs(backP - pitch) < 0.01f && std::fabs(backY - yaw) < 0.01f;
 }
 
 int MemoryTarget::teamOf(uint64_t pawn) {
@@ -631,6 +680,99 @@ bool MemoryTarget::findActorList(uint64_t& levelOffset, uint64_t& actorsOffset) 
         }
     }
     return false;
+}
+
+
+bool MemoryTarget::applyGunPlayRecoil(uint64_t weapon, float keep) {
+    if (weapon == 0)
+        return false;
+    keep = std::clamp(keep, 0.0f, 1.0f);
+
+    const uint64_t cfg = mem_.readPtr(weapon + offsets_.gunPlayConfig);
+    if (!plausible(cfg))
+        return false;
+
+    static constexpr int kFields = 6;
+    const uint64_t fields[kFields] = {offsets_.rollKickScale, offsets_.kickPitchRange, offsets_.kickPitchRange + 4,
+                                     offsets_.kickYawRange, offsets_.kickYawRange + 4, offsets_.kickMobileRotScale};
+
+    auto it = gunPatches_.find(cfg);
+    if (it == gunPatches_.end()) {
+        GunPatch fresh;
+        fresh.pattern = mem_.readPtr(cfg + offsets_.gunKickPattern);
+        if (!plausible(fresh.pattern))
+            return false; // arme sans motif de montee configure : rien a neutraliser
+        uint8_t enabled = 1;
+        if (!mem_.read(fresh.pattern + offsets_.patternEnabled, &enabled, sizeof(enabled)))
+            return false;
+        fresh.enabled = enabled;
+        fresh.shake = mem_.readPtr(cfg + offsets_.shootShakeTemplate);
+        for (int i = 0; i < kFields; ++i) {
+            const float v = mem_.readFloat(cfg + fields[i]);
+            // Une valeur aberrante trahit un offset faux : on refuse le patch entier plutot
+            // que d'ecrire au hasard dans un DataAsset partage par toutes les armes.
+            if (!std::isfinite(v) || std::fabs(v) > 1000.0f)
+                return false;
+            fresh.orig[i] = v;
+        }
+        it = gunPatches_.emplace(cfg, fresh).first;
+    }
+
+    GunPatch& p = it->second;
+    if (keep >= 0.999f) {
+        if (!p.patched)
+            return true;
+        const uint8_t on = p.enabled;
+        mem_.write(p.pattern + offsets_.patternEnabled, &on, sizeof(on));
+        mem_.write(cfg + offsets_.shootShakeTemplate, &p.shake, sizeof(p.shake));
+        for (int i = 0; i < kFields; ++i)
+            mem_.writeFloat(cfg + fields[i], p.orig[i]);
+        p.patched = false;
+        return true;
+    }
+
+    // Deja neutralise et toujours en place : ne pas reecrire huit champs a 1 kHz pour rien.
+    if (p.patched) {
+        uint8_t on = 1;
+        float probe = mem_.readFloat(cfg + fields[0]);
+        if (mem_.read(p.pattern + offsets_.patternEnabled, &on, sizeof(on)) && on == 0 &&
+            std::fabs(probe - p.orig[0] * keep) < 1e-4f)
+            return true;
+    }
+
+    // Le jeu relit ce motif a chaque tir : couper bEnabled a la source gagne la course que la
+    // reecriture de ControlRotation perdait contre la mise a jour de la camera chaque image.
+    const uint8_t off = 0;
+    mem_.write(p.pattern + offsets_.patternEnabled, &off, sizeof(off));
+    const uint64_t noShake = 0;
+    mem_.write(cfg + offsets_.shootShakeTemplate, &noShake, sizeof(noShake));
+    for (int i = 0; i < kFields; ++i)
+        if (!mem_.writeFloat(cfg + fields[i], p.orig[i] * keep))
+            return false;
+    p.patched = true;
+
+    // Verification a chaque tour : le jeu peut reinitialiser le motif au changement d'arme.
+    uint8_t back = 1;
+    const float probe = mem_.readFloat(cfg + fields[0]);
+    return mem_.read(p.pattern + offsets_.patternEnabled, &back, sizeof(back)) && back == 0 &&
+        std::fabs(probe - p.orig[0] * keep) < 0.01f;
+}
+
+void MemoryTarget::restoreGunPlayRecoil() {
+    static constexpr int kFields = 6;
+    const uint64_t fields[kFields] = {offsets_.rollKickScale, offsets_.kickPitchRange, offsets_.kickPitchRange + 4,
+                                     offsets_.kickYawRange, offsets_.kickYawRange + 4, offsets_.kickMobileRotScale};
+    for (auto& entry : gunPatches_) {
+        GunPatch& p = entry.second;
+        if (!p.patched)
+            continue;
+        const uint8_t on = p.enabled;
+        mem_.write(p.pattern + offsets_.patternEnabled, &on, sizeof(on));
+        mem_.write(entry.first + offsets_.shootShakeTemplate, &p.shake, sizeof(p.shake));
+        for (int i = 0; i < kFields; ++i)
+            mem_.writeFloat(entry.first + fields[i], p.orig[i]);
+        p.patched = false;
+    }
 }
 
 }  // namespace nr
