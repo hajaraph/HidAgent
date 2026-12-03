@@ -71,6 +71,7 @@ void Shell::bindPanel() {
     struct ToggleBinding { const wchar_t* name; bool Settings::*member; };
     const ToggleBinding toggles[] = {
         {L"Repeat", &Settings::useCps}, {L"Recoil", &Settings::useScale},
+        {L"MemoryRecoil", &Settings::useMemoryRecoil},
         {L"Aim", &Settings::useAim}, {L"Zone", &Settings::showZone},
     };
     for (const auto& binding : toggles) {
@@ -86,7 +87,7 @@ void Shell::bindPanel() {
     struct SliderBinding { const wchar_t* name; int Settings::*member; };
     const SliderBinding sliders[] = {
         {L"Cps", &Settings::cps}, {L"Scale", &Settings::scale}, {L"Jitter", &Settings::jitter},
-        {L"Speed", &Settings::aimSpeed}, {L"Deadzone", &Settings::aimDeadzone}, {L"Fps", &Settings::aimFps},
+        {L"MemoryRecoilScale", &Settings::memoryRecoilScale}, {L"Speed", &Settings::aimSpeed}, {L"Deadzone", &Settings::aimDeadzone}, {L"Fps", &Settings::aimFps},
     };
     for (const auto& binding : sliders) {
         control<Slider>(binding.name).ValueChanged([this, member = binding.member](auto const& sender, auto const&) {
@@ -175,19 +176,24 @@ void Shell::refreshPanel() {
     control<ToggleSwitch>(L"Multitap").IsOn(armed);
     control<ToggleSwitch>(L"Repeat").IsOn(settings_.useCps);
     control<ToggleSwitch>(L"Recoil").IsOn(settings_.useScale);
+    control<ToggleSwitch>(L"MemoryRecoil").IsOn(settings_.useMemoryRecoil);
     control<ToggleSwitch>(L"Aim").IsOn(settings_.useAim);
     control<ToggleSwitch>(L"Zone").IsOn(settings_.showZone);
     control<ContentControl>(L"FireSettings").IsEnabled(armed);
     control<ContentControl>(L"CadenceSettings").IsEnabled(settings_.useCps);
     control<ContentControl>(L"RecoilSettings").IsEnabled(settings_.useScale);
+    control<ContentControl>(L"MemoryRecoilSettings").IsEnabled(settings_.useMemoryRecoil);
     control<ContentControl>(L"AimSettings").IsEnabled(settings_.useAim);
     control<ContentControl>(L"FireSettings").Opacity(armed ? 1.0 : 0.6);
     control<ContentControl>(L"CadenceSettings").Opacity(settings_.useCps ? 1.0 : 0.6);
     control<ContentControl>(L"RecoilSettings").Opacity(settings_.useScale ? 1.0 : 0.6);
+    control<ContentControl>(L"MemoryRecoilSettings").Opacity(settings_.useMemoryRecoil ? 1.0 : 0.6);
     control<ContentControl>(L"AimSettings").Opacity(settings_.useAim ? 1.0 : 0.6);
 
     control<Slider>(L"Cps").Value(settings_.cps);
     control<Slider>(L"Scale").Value(settings_.scale);
+    control<Slider>(L"MemoryRecoilScale").Value(settings_.memoryRecoilScale);
+    control<TextBlock>(L"MemoryRecoilScaleValue").Text(to_hstring(settings_.memoryRecoilScale) + L" %");
     control<Slider>(L"Jitter").Value(settings_.jitter);
     control<Slider>(L"Speed").Value(settings_.aimSpeed);
     control<Slider>(L"Deadzone").Value(settings_.aimDeadzone);

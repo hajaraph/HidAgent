@@ -1,9 +1,11 @@
 #include "aim.h"
+#include "recoil.h"
 
 #include <dwmapi.h>
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <random>
 #include <stack>
 #include <vector>
@@ -47,18 +49,62 @@ void AimAssist::loop() {
         measure();
         const bool memoryReady = target_.ready();
         const int64_t now = nowTicks();
-        if (now - recoilTraceAt_ >= ticksOf(250)) {
-            recoilTraceAt_ = now;
+        const bool wantMemoryRecoil = settings_.useMemoryRecoil;
+        auto doTrace = [&]() {
             int weaponId = 0;
-            const std::string trace = target_.recoilTrace(&weaponId);
+            uint64_t spread = 0;
+            int32_t clip = -1;
+            const std::string trace = target_.recoilTrace(&weaponId, &spread, &clip);
             activeWeaponId_.store(weaponId, std::memory_order_relaxed);
-            if (trace != lastRecoilTrace_ || now - recoilLogAt_ >= ticksOf(15000)) {
-                logLine("memoire_recul " + trace);
+ float camPitch = 0, camYaw = 0;
+ // Meme sans motif resolu, la camera peut etre lisible : c'est tout ce qu'il faut pour
+ // annuler la montee reelle du tir.
+ cameraReady_ = wantMemoryRecoil && target_.controlRotation(&camPitch, &camYaw);
+            if (spread != 0) {
+                recoilSpread_ = spread;
+                recoilClipAmmo_ = clip;
+            } else if (weaponId == 0) {
+                // Transient weapon-unavailable (reload/transition): keep last known spread
+                // to avoid a late recoil-cancellation re-apply after magazine refill.
+                recoilClipAmmo_ = -1;
+            } else {
+                // Weapon resolved but has no spread component — definitive.
+                recoilSpread_ = 0;
+                recoilClipAmmo_ = clip;
+            }
+            if (trace != lastRecoilTrace_) {
                 lastRecoilTrace_ = trace;
-                recoilLogAt_ = now;
+                const double ageMs = msOf(now - lastLogAt_);
+                char buf[512];
+                std::snprintf(buf, sizeof(buf), "[recoil] %.1f ms | %s", ageMs, trace.c_str());
+                logLine(buf);
+                lastLogAt_ = now;
+            }
+        };
+        // Une ecriture ratee veut dire que les objets de motif ont ete reconstruits : le
+        // pointeur en cache est mort et il faut le re-resoudre tout de suite.
+        const bool spreadMissing = wantMemoryRecoil && recoilSpread_ == 0;
+        if (now - recoilLogAt_ >= ticksOf(16) ||
+            (spreadMissing && now - recoilLogAt_ >= ticksOf(8))) {
+            recoilLogAt_ = now;
+            doTrace();
+        }
+        // Ecriture a chaque tour, sans condition de tir ni de munitions : le jeu remet le motif
+        // de recul a neuf a la fin du chargeur et au changement d'arme, donc la valeur doit y
+        // etre reinjectee a ce moment precis. Le garde sur clip==0 supprimait l'ecriture la.
+        if (recoilSpread_ != 0 && (wantMemoryRecoil || recoilApplied_)) {
+            const float scale = wantMemoryRecoil ? 1.0f - (settings_.memoryRecoilScale / 100.0f) : 1.0f;
+            if (nr::setRecoilScales(target_.memory(), recoilSpread_, scale, scale, scale, scale)) {
+                recoilApplied_ = wantMemoryRecoil;
+            } else {
+                recoilSpread_ = 0;
+                recoilApplied_ = wantMemoryRecoil;
+                if (now - recoilFailLogAt_ >= ticksOf(1000)) {
+                    recoilFailLogAt_ = now;
+                    logLine("recul memoire: ecriture ratee, motif reconstruit -> resolution immediate");
+                }
             }
         }
-
         if (!settings_.useAim || disposed_ || suspend || !aiming()) {
             framesWithTarget_ = 0;
             Sleep(8);
@@ -103,6 +149,14 @@ bool AimAssist::aiming() const {
         case 3: return pressed(0x02) && pressed(0x01);  // clic droit + clic gauche
         case 4: return pressed(settings_.aimKey);    // touche libre
         default: return pressed(0x02);               // clic droit seul
+    }
+}
+
+bool AimAssist::firing() const {
+    switch (settings_.fireTrigger) {
+        case 2: return pressed(0x02);                // clic droit seul
+        case 3: return pressed(0x01) && pressed(0x02);  // clic gauche + clic droit
+        default: return pressed(0x01);               // clic gauche seul
     }
 }
 

@@ -36,9 +36,14 @@ double normaliseDeg(double deg) {
 
 MemoryTarget::MemoryTarget(const Offsets& offsets) : offsets_(offsets) {}
 
-std::string MemoryTarget::recoilTrace(int* activeWeaponId) {
+std::string MemoryTarget::recoilTrace(int* activeWeaponId, uint64_t* spreadOut, int32_t* clipAmmoOut,
+                                       uint64_t* weaponOut) {
     if (activeWeaponId)
         *activeWeaponId = 0;
+    if (spreadOut)
+        *spreadOut = 0;
+    if (clipAmmoOut)
+        *clipAmmoOut = -1;
     if (!mem_.attached())
         return "etape=attache erreur=" + (mem_.lastError().empty() ? "processus_termine" : mem_.lastError());
     if (offsets_.process.find("SolarlandClient-Win64-Shipping") == std::string::npos)
@@ -71,7 +76,7 @@ std::string MemoryTarget::recoilTrace(int* activeWeaponId) {
         return missing("pawn", pc);
 
     const uint64_t config = mem_.readPtr(gi + 0x758);
-    const uint64_t recoilTable = config == 0 ? 0 : mem_.readPtr(config + 0x80);
+    (void)config;
     const uint64_t weaponSystem = mem_.readPtr(pawn + 0x3E68);
     if (weaponSystem == 0)
         return missing("weapon_system", pawn);
@@ -80,9 +85,9 @@ std::string MemoryTarget::recoilTrace(int* activeWeaponId) {
     if (!mem_.read(weaponSystem + 0x272, state, sizeof(state)))
         return missing("weapon_state_read", weaponSystem);
     uint64_t handle = 0;
-    if (state[0] == 1 || state[0] == 2)
+    if (state[0] != 0)
         handle = weaponSystem + 0x258;
-    else if (state[1] == 1 || state[1] == 2)
+    else if (state[1] != 0)
         handle = weaponSystem + 0x264;
     if (handle == 0) {
         char line[160];
@@ -126,27 +131,36 @@ std::string MemoryTarget::recoilTrace(int* activeWeaponId) {
         return missing("weapon_id_read", weapon);
     if (activeWeaponId && weaponId > 0)
         *activeWeaponId = weaponId;
+    int32_t clipAmmo = -1;
+    mem_.read(weapon + 0x570, &clipAmmo, sizeof(clipAmmo));
+    if (clipAmmoOut)
+        *clipAmmoOut = clipAmmo;
     const uint64_t spread = mem_.readPtr(weapon + 0x3AB0);
+    if (spreadOut)
+        *spreadOut = spread;
     if (spread == 0)
         return missing("spread_and_recoil", weapon);
     const uint64_t hip = mem_.readPtr(spread + 0x38);
     const uint64_t ads = mem_.readPtr(spread + 0x40);
     const uint64_t recovery = mem_.readPtr(spread + 0x48);
-    char line[256];
+    const uint64_t recoilTable = mem_.readPtr(spread + 0xD8);
+    float hipTiming = 0.0f, hipTime = 0.0f, hipMag = 0.0f, hipRise = 0.0f, hipDt = 0.0f;
+    if (hip != 0) {
+        mem_.read(hip + 0x50, &hipTiming, sizeof(hipTiming));
+        mem_.read(hip + 0x54, &hipTime, sizeof(hipTime));
+        mem_.read(hip + 0x58, &hipMag, sizeof(hipMag));
+        mem_.read(hip + 0x5C, &hipRise, sizeof(hipRise));
+        mem_.read(hip + 0xC4, &hipDt, sizeof(hipDt));
+    }
+    char line[640];
     std::snprintf(line, sizeof(line),
-                  "etape=ok arme=%d weapon=0x%llX spread=0x%llX hip=0x%llX ads=0x%llX recovery=0x%llX recoil_dt=0x%llX",
-                  weaponId, static_cast<unsigned long long>(weapon), static_cast<unsigned long long>(spread),
+                  "ok weaponId=%d weapon=0x%llX clip=%d spread=0x%llX hip=0x%llX ads=0x%llX recovery=0x%llX recoilTable=0x%llX "
+                  "hipTiming=%.3f hipTime=%.3f hipMag=%.3f hipRise=%.3f hip_dt=%.3f",
+                  weaponId, static_cast<unsigned long long>(weapon), clipAmmo, static_cast<unsigned long long>(spread),
                   static_cast<unsigned long long>(hip), static_cast<unsigned long long>(ads),
-                  static_cast<unsigned long long>(recovery), static_cast<unsigned long long>(recoilTable));
+                  static_cast<unsigned long long>(recovery), static_cast<unsigned long long>(recoilTable),
+                  hipTiming, hipTime, hipMag, hipRise, hipDt);
     return line;
-}
-
-uint64_t MemoryTarget::chain(uint64_t offset) {
-    const uint64_t w = world();
-    if (w == 0)
-        return 0;
-    const uint64_t gi = mem_.readPtr(w + offsets_.owningGameInstance);
-    return gi == 0 ? 0 : gi + offset;
 }
 
 uint64_t MemoryTarget::world() {
@@ -188,6 +202,14 @@ uint64_t MemoryTarget::world() {
     // Le motif pointe une instruction mov reg,[rip+disp] : on lit l'operande.
     const uint64_t slot = mem_.resolveRip(gWorldSlot_, 7, 3);
     return slot == 0 ? 0 : mem_.readPtr(slot);
+}
+
+uint64_t MemoryTarget::chain(uint64_t offset) {
+    const uint64_t w = world();
+    if (w == 0)
+        return 0;
+    const uint64_t gi = mem_.readPtr(w + offsets_.owningGameInstance);
+    return gi == 0 ? 0 : mem_.readPtr(gi + offset);
 }
 
 bool MemoryTarget::readView(View& view) {
@@ -247,6 +269,39 @@ uint64_t MemoryTarget::localPawn() {
         return 0;
     const uint64_t pc = mem_.readPtr(mem_.readPtr(players) + offsets_.playerController);
     return pc == 0 ? 0 : mem_.readPtr(pc + offsets_.localPawn);
+}
+
+bool MemoryTarget::controlRotation(float* pitch, float* yaw) {
+ const uint64_t pawn = localPawn();
+ if (pawn == 0)
+ return false;
+ const uint64_t controller = mem_.readPtr(pawn + offsets_.controller);
+ if (controller == 0)
+ return false;
+ const float p = mem_.readFloat(controller + offsets_.controlRotation);
+ const float y = mem_.readFloat(controller + offsets_.controlRotation + 4);
+ // Pitch hors plage : mauvais maillon, on prefere ne rien ecrire plutot que de secouer la camera.
+ if (!std::isfinite(p) || !std::isfinite(y) || std::fabs(p) > 400.0f || std::fabs(y) > 720.0f)
+ return false;
+ if (pitch != nullptr)
+ *pitch = p;
+ if (yaw != nullptr)
+ *yaw = y;
+ return true;
+}
+
+bool MemoryTarget::setControlRotation(float pitch, float yaw) {
+ const uint64_t pawn = localPawn();
+ if (pawn == 0)
+ return false;
+ const uint64_t controller = mem_.readPtr(pawn + offsets_.controller);
+ if (controller == 0)
+ return false;
+ // Relecture : si le jeu a deja reecrit la valeur, l'ecriture est sans effet et on le signale.
+ const bool wrote = mem_.writeFloat(controller + offsets_.controlRotation, pitch) &&
+ mem_.writeFloat(controller + offsets_.controlRotation + 4, yaw);
+ const float back = mem_.readFloat(controller + offsets_.controlRotation);
+ return wrote && std::fabs(back - pitch) < 0.01f;
 }
 
 int MemoryTarget::teamOf(uint64_t pawn) {
@@ -579,3 +634,4 @@ bool MemoryTarget::findActorList(uint64_t& levelOffset, uint64_t& actorsOffset) 
 }
 
 }  // namespace nr
+

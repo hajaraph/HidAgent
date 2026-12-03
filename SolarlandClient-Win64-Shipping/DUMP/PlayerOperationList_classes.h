@@ -1,0 +1,105 @@
+// WidgetBlueprintGeneratedClass PlayerOperationList.PlayerOperationList_C
+// Size: 0xf70 (Inherited: 0xaa8)
+struct UPlayerOperationList_C : UPlayerOperationList {
+	struct FPointerToUberGraphFrame UberGraphFrame; // 0xaa8(0x08)
+	struct UWidgetAnimation* Anim_PokeBall_Refresh; // 0xab0(0x08)
+	struct UWidgetAnimation* Vehicle_Enter_Anim; // 0xab8(0x08)
+	struct USolarInputButton* BT_CannonballRat; // 0xac0(0x08)
+	struct USolarInputButton* BT_Vehicle_Cloud; // 0xac8(0x08)
+	struct USolarInputButton* BT_Vehicle_Drive; // 0xad0(0x08)
+	struct USolarInputButton* BT_Vehicle_Passenger; // 0xad8(0x08)
+	struct USolarInputButton* BT_Vehicle_Passenger_2; // 0xae0(0x08)
+	struct USolarInputButton* BT_Vehicle_Repair; // 0xae8(0x08)
+	struct UWorldMarkButton_C* BT_WorldMark; // 0xaf0(0x08)
+	struct UUI_HUD_CancelBtn_C* Btn_Cancel; // 0xaf8(0x08)
+	struct UImage* BuddyCollect_Bg_Wheel; // 0xb00(0x08)
+	struct UImage* BuddyCollect_Bg_Wheel_Dec; // 0xb08(0x08)
+	struct UImage* FreeLookIconBg; // 0xb10(0x08)
+	struct UImage* icon_Skill_Joystick; // 0xb18(0x08)
+	struct UImage* Image_3; // 0xb20(0x08)
+	struct UImage* Image_271; // 0xb28(0x08)
+	struct UImage* Img_BuddyIcon_Cancel; // 0xb30(0x08)
+	struct UImage* Img_CannonballRat; // 0xb38(0x08)
+	struct UImage* Img_Cloud; // 0xb40(0x08)
+	struct UImage* Img_Drive; // 0xb48(0x08)
+	struct UImage* Img_Drive_2; // 0xb50(0x08)
+	struct UImage* Img_Jump; // 0xb58(0x08)
+	struct UImage* Img_VehiclePassenger_Slc_PC; // 0xb60(0x08)
+	struct UImage* Img_VictoryBg; // 0xb68(0x08)
+	struct UUI_InteractionList_C* InteractionList; // 0xb70(0x08)
+	struct UCanvasPanel* Panel_AngleView_Wheel; // 0xb78(0x08)
+	struct UCanvasPanel* Panel_Btn_AngleView; // 0xb80(0x08)
+	struct UCanvasPanel* Panel_BuddyCollect_Guide; // 0xb88(0x08)
+	struct UCanvasPanel* Panel_BuddyCollect_Wheel; // 0xb90(0x08)
+	struct UCanvasPanel* Panel_CollectForbid; // 0xb98(0x08)
+	struct UCanvasPanel* Panel_Communicate; // 0xba0(0x08)
+	struct UCanvasPanel* Panel_Interaction_Right; // 0xba8(0x08)
+	struct UCanvasPanel* Panel_Mark; // 0xbb0(0x08)
+	struct UCanvasPanel* Panel_Progress_CountDown; // 0xbb8(0x08)
+	struct UCanvasPanel* Panel_Repair; // 0xbc0(0x08)
+	struct UCanvasPanel* Panel_ReviveCoin; // 0xbc8(0x08)
+	struct UCanvasPanel* Panel_ViewBtn; // 0xbd0(0x08)
+	struct UCanvasPanel* Panel_ZipGuide; // 0xbd8(0x08)
+	struct UCanvasPanel* PlayerOperationList; // 0xbe0(0x08)
+	struct USubUI_InteractBtn_Communicate_C* SubUI_InteractBtn_Communicate; // 0xbe8(0x08)
+	struct USubUI_InteractBtn_Communicate_C* SubUI_InteractBtn_ReviveCoin; // 0xbf0(0x08)
+	struct USolarTextBlock* TextBlock_CannonballRat; // 0xbf8(0x08)
+	struct USolarTextBlock* TextBlock_Cloud; // 0xc00(0x08)
+	struct USolarTextBlock* TextBlock_Drive; // 0xc08(0x08)
+	struct USolarTextBlock* TextBlock_Drive_2; // 0xc10(0x08)
+	struct USolarTextBlock* TextBlock_Passenger; // 0xc18(0x08)
+	struct USolarTextBlock* TextBlock_Passenger_2; // 0xc20(0x08)
+	struct USolarAdapterWidget* Top3Victory; // 0xc28(0x08)
+	struct USolarTextBlock* Txt_FollowDance; // 0xc30(0x08)
+	struct USolarTextBlock* Txt_Jump; // 0xc38(0x08)
+	struct UUI_HUD_Component_BuffProgress_C* UI_HUD_Component_BuffProgress; // 0xc40(0x08)
+	struct UUI_Interact_GeneralTrigger_Right_C* UI_Interact_Right_1; // 0xc48(0x08)
+	struct UUI_Interact_GeneralTrigger_Right_C* UI_Interact_Right_2; // 0xc50(0x08)
+	struct UUI_Interact_GeneralTrigger_Right_C* UI_Interact_Right_3; // 0xc58(0x08)
+	struct UUI_Interact_GeneralTrigger_Right_C* UI_Interact_Right_4; // 0xc60(0x08)
+	struct UUI_Interact_GeneralTrigger_Right_C* UI_Interact_Right_5; // 0xc68(0x08)
+	struct UUI_InteractionList_Right_C* UI_InteractionList_Right; // 0xc70(0x08)
+	struct UUI_KeyPrompt_C* UI_KeyPrompt_AngleView_M; // 0xc78(0x08)
+	struct UUI_KeyPrompt_C* UI_KeyPrompt_BuddyCollect_M; // 0xc80(0x08)
+	struct UUI_KeyPrompt_C* UI_KeyPrompt_CannonballRat_M; // 0xc88(0x08)
+	struct UUI_KeyPrompt_C* UI_KeyPrompt_Cloud; // 0xc90(0x08)
+	struct UUI_KeyPrompt_C* UI_KeyPrompt_Crouch_M; // 0xc98(0x08)
+	struct UUI_KeyPrompt_C* UI_KeyPrompt_Drive_M; // 0xca0(0x08)
+	struct UUI_KeyPrompt_C* UI_KeyPrompt_Jump_M; // 0xca8(0x08)
+	struct UUI_KeyPrompt_C* UI_KeyPrompt_JumpSkill_M; // 0xcb0(0x08)
+	struct UUI_KeyPrompt_C* UI_KeyPrompt_Passenger_M; // 0xcb8(0x08)
+	struct UUI_KeyPrompt_C* UI_KeyPrompt_Repair_M; // 0xcc0(0x08)
+	struct UUI_KeyPrompt_C* UI_KeyPrompt_Sprint_M; // 0xcc8(0x08)
+	struct UUI_KeyPrompt_C* UI_KeyPrompt_ViewBtn_M; // 0xcd0(0x08)
+	struct UUI_KeyPrompt_C* UI_KeyPrompt_WorldMark_M; // 0xcd8(0x08)
+	struct UUI_Tornado_C* UI_Tornado; // 0xce0(0x08)
+	struct UHorizontalBox* Vehicle_CannonballRat; // 0xce8(0x08)
+	struct UHorizontalBox* Vehicle_Cloud; // 0xcf0(0x08)
+	struct UImage* ViewIcon; // 0xcf8(0x08)
+	struct USolarAdapterWidget* WIFIAndTOP3_Desktop; // 0xd00(0x08)
+	struct UCanvasPanel* WrapPanel_BuddyCollect; // 0xd08(0x08)
+	struct UCanvasPanel* WrapPanel_Top3Victory; // 0xd10(0x08)
+	struct UCanvasPanel* WrapPanel_Top3Victory_Notice; // 0xd18(0x08)
+	bool IsAll; // 0xd20(0x01)
+	bool StayCrouched; // 0xd21(0x01)
+	char pad_D22[0xe]; // 0xd22(0x0e)
+	struct FSlateBrush CrouchBrush; // 0xd30(0x120)
+	struct FSlateBrush NoCrouchBrush; // 0xe50(0x120)
+
+	void Destruct(); // Function PlayerOperationList.PlayerOperationList_C.Destruct // (BlueprintCosmetic|Event|Public|BlueprintEvent) // @ game+0xe0f340
+	void ApplyPlayerJoyStickLayout(); // Function PlayerOperationList.PlayerOperationList_C.ApplyPlayerJoyStickLayout // (Event|Protected|BlueprintEvent) // @ game+0xe0f340
+	void Construct(); // Function PlayerOperationList.PlayerOperationList_C.Construct // (BlueprintCosmetic|Event|Public|BlueprintEvent) // @ game+0xe0f340
+	void OnInitialized(); // Function PlayerOperationList.PlayerOperationList_C.OnInitialized // (BlueprintCosmetic|Event|Public|BlueprintEvent) // @ game+0xe0f340
+	struct FString GetModuleName(); // Function PlayerOperationList.PlayerOperationList_C.GetModuleName // (Event|Public|HasOutParms|BlueprintCallable|BlueprintEvent|Const) // @ game+0x5764a50
+	void SetCrouchState(bool StayCrouched); // Function PlayerOperationList.PlayerOperationList_C.SetCrouchState // (Public|HasDefaults|BlueprintCallable|BlueprintEvent) // @ game+0x5764a50
+	void SetState(bool IsAll); // Function PlayerOperationList.PlayerOperationList_C.SetState // (Public|BlueprintCallable|BlueprintEvent) // @ game+0x5764a50
+	void BindEventToSetWidgetVisibility(); // Function PlayerOperationList.PlayerOperationList_C.BindEventToSetWidgetVisibility // (BlueprintCallable|BlueprintEvent) // @ game+0x5764a50
+	void OnWidgetVisibilitySet(struct UObject* Publisher, struct UObject* Payload, struct TArray<struct FString>& MetaData); // Function PlayerOperationList.PlayerOperationList_C.OnWidgetVisibilitySet // (HasOutParms|BlueprintCallable|BlueprintEvent) // @ game+0x5764a50
+	void PreConstruct(bool IsDesignTime); // Function PlayerOperationList.PlayerOperationList_C.PreConstruct // (BlueprintCosmetic|Event|Public|BlueprintEvent) // @ game+0x5764a50
+	void OnGameUserItemHUDStyleChanged(enum class ESolarITemHUDStyle InStyle); // Function PlayerOperationList.PlayerOperationList_C.OnGameUserItemHUDStyleChanged // (Event|Public|BlueprintEvent) // @ game+0x5764a50
+	void SetCrouchButtonEffect(bool bCrouch); // Function PlayerOperationList.PlayerOperationList_C.SetCrouchButtonEffect // (Event|Public|BlueprintCallable|BlueprintEvent) // @ game+0x5764a50
+	void OnBuddyCollectUIStateChange(enum class EBuddyCollectUIState InState); // Function PlayerOperationList.PlayerOperationList_C.OnBuddyCollectUIStateChange // (Event|Protected|BlueprintEvent) // @ game+0x5764a50
+	void ReceivePlatformLayout(enum class USolarWidgetLayoutType InLayoutType); // Function PlayerOperationList.PlayerOperationList_C.ReceivePlatformLayout // (BlueprintCosmetic|Event|Public|BlueprintEvent) // @ game+0x5764a50
+	void ExecuteUbergraph_PlayerOperationList(int32_t EntryPoint); // Function PlayerOperationList.PlayerOperationList_C.ExecuteUbergraph_PlayerOperationList // (Final|UbergraphFunction|HasDefaults) // @ game+0x5764a50
+};
+

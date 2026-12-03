@@ -1,0 +1,11 @@
+// UserDefinedStruct S_HintData.S_HintData
+// Size: 0x0d (Inherited: 0x00)
+struct FS_HintData {
+	int64_t Key_14_D775E56C482FB0DD62C084A4047E30ED; // 0x00(0x08)
+	enum class ERedHintPath Path_7_6229F76641F2B5DD8915A592798C0451; // 0x08(0x01)
+	bool bAutoRefresh_9_E2E903644E809943087FCDAB89AF4410; // 0x09(0x01)
+	enum class E_Type_RedHint Style_13_2AE8F5AD43CAA7BCF6308795DC0100A4; // 0x0a(0x01)
+	bool UseNewHintPath_16_A4D6B349462D89C92AAB53BE7861BD98; // 0x0b(0x01)
+	enum class E_RedHintPath_New HintPathNew_19_C2D90A2D48E1A602D0F679A3C784D6A8; // 0x0c(0x01)
+};
+

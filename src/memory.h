@@ -8,8 +8,9 @@
 
 namespace nr {
 
-// Lecture seule dans le processus du jeu : pas d'injection, pas d'ecriture memoire, donc rien
-// qui ressemble a un cheat interne pour l'anti-triche.
+// Lecture et écriture dans le processus du jeu.
+// L'écriture peut être bloquée par l'anti-triche du jeu.
+// Si l'écriture échoue, les contrôles logiciels de compensation de recul sont toujours disponibles.
 class Memory {
 public:
     ~Memory() { detach(); }
@@ -35,9 +36,12 @@ public:
     const std::string& lastError() const { return lastError_; }
 
     bool read(uint64_t address, void* buffer, size_t size) const;
+    bool write(uint64_t address, const void* buffer, size_t size);
     uint64_t readPtr(uint64_t address) const;
     int readInt(uint64_t address) const;
     float readFloat(uint64_t address) const;
+    bool writeFloat(uint64_t address, float value);
+    bool writeInt(uint64_t address, int value);
 
     // Signature "48 8B 05 ?? ?? ?? ?? .." : les octets fixes sont obligatoires.
     uint64_t scan(const std::vector<uint8_t>& pattern, const std::vector<uint8_t>& mask, size_t maxHits = 64,
@@ -49,9 +53,16 @@ public:
     uint64_t resolveRip(uint64_t instruction, int length, int dispOffset) const;
 
 private:
+    struct ReaderState;
+
     uint64_t findBase(const std::string& moduleName) const;
     uint32_t moduleSizeOf(uint64_t moduleBase) const;
     bool isProtected();
+
+    bool startReader(int pid);
+    bool regionBounds(uint64_t address, uint64_t& regionBase, uint64_t& regionEnd) const;
+    bool fetchWindow(uint64_t address, size_t wanted) const;
+    bool readerRead(uint64_t address, void* buffer, size_t size) const;
 
     void* handle_ = nullptr;
     uint64_t base_ = 0;
@@ -60,6 +71,9 @@ private:
     unsigned protection_ = 0;
     std::string moduleName_;
     std::string lastError_;
+    // Lecteur injecte dans le jeu : indispensable quand l'anti-triche filtre les lectures.
+    mutable ReaderState* reader_ = nullptr;
+    HHOOK hook_ = nullptr;
 };
 
 }  // namespace nr

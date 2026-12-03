@@ -37,6 +37,10 @@ bool Shell::init(HWND hwnd, ID3D11Device* device, ID3D11DeviceContext* context) 
     log("input=" + std::string(input_->name()));
 
     aim_ = std::make_unique<AimAssist>(settings_, *input_, offsets_);
+    // Le recul memoire se mesure sur la camera : le moteur annule la montee reelle, pas un
+    // motif lu dans un objet opaque dont on ne sait pas si le jeu le consomme.
+    engine_->aimRead = [this](float& p, float& y) { return aim_->readAim(p, y); };
+    engine_->aimWrite = [this](float p, float y) { return aim_->writeAim(p, y); };
 
     hook_ = std::make_unique<MouseHook>();
     hook_->panel = hwnd;
@@ -223,6 +227,10 @@ void Shell::saveToIni() {
 }
 
 void Shell::tick() {
+    // Le moteur de recul doit connaitre l'etat du chargeur et de la compensation memoire,
+    // sinon il continue a tirer la souris vers le bas alors que plus rien ne monte.
+    engine_->setClipAmmo(aim_->recoilClipAmmo());
+    engine_->setMemoryRecoil(aim_->memoryRecoilActive());
     const int weaponId = aim_->activeWeaponId();
     if (weaponId != shownWeaponId_) {
         shownWeaponId_ = weaponId;

@@ -307,7 +307,8 @@ void loadProfile(Settings& s, Offsets& o, const std::string& path) {
     s.recoil.right = ini.num("Multitap", "right", s.recoil.right);
     s.recoil.left = ini.num("Multitap", "left", s.recoil.left);
     s.recoil.sway = std::max(1, static_cast<int>(ini.num("Multitap", "sway", s.recoil.sway)));
-
+    s.useMemoryRecoil = ini.num("Multitap", "usememoryrecoil", s.useMemoryRecoil) != 0;
+    s.memoryRecoilScale = std::clamp(static_cast<int>(ini.num("Multitap", "memoryrecoilreduction", s.memoryRecoilScale)), 0, 100);
     s.weaponDown.clear();
     const auto weaponSection = ini.sections.find("weaponrecoil");
     if (weaponSection != ini.sections.end()) {
@@ -324,60 +325,8 @@ void loadProfile(Settings& s, Offsets& o, const std::string& path) {
         }
     }
 
-    o.process = ini.str("Memory", "process", o.process);
-    o.module = ini.str("Memory", "module", o.module);
-    o.gworldSig = ini.str("Memory", "gworldsig", o.gworldSig);
-    o.owningGameInstance = ini.hex("Memory", "owninggameinstance", o.owningGameInstance);
-    o.localPlayers = ini.hex("Memory", "localplayers", o.localPlayers);
-    o.playerController = ini.hex("Memory", "playercontroller", o.playerController);
-    o.playerCameraManager = ini.hex("Memory", "playercameramanager", o.playerCameraManager);
-    o.cameraCache = ini.hex("Memory", "cameracache", o.cameraCache);
-    o.povRotation = ini.hex("Memory", "povrotation", o.povRotation);
-    o.povFov = ini.hex("Memory", "povfov", o.povFov);
-    o.viewMatrix = ini.hex("Memory", "viewmatrix", o.viewMatrix);
-    o.persistentLevel = ini.hex("Memory", "persistentlevel", o.persistentLevel);
-    o.actors = ini.hex("Memory", "actors", o.actors);
-    // Un stride a 0 (INI edite a la main) ferait lire cent fois le meme acteur.
-    o.actorStride = ini.hex("Memory", "actorstride", o.actorStride);
-    if (o.actorStride == 0)
-        o.actorStride = 8;
-    o.rootComponent = ini.hex("Memory", "rootcomponent", o.rootComponent);
-    o.relativeLocation = ini.hex("Memory", "relativelocation", o.relativeLocation);
-    o.controller = ini.hex("Memory", "controller", o.controller);
-    o.playerState = ini.hex("Memory", "playerstate", o.playerState);
-    o.statComponent = ini.hex("Memory", "statcomponent", o.statComponent);
-    o.teamId = ini.hex("Memory", "teamid", o.teamId);
-    o.localPawn = ini.hex("Memory", "localpawn", o.localPawn);
-    o.maxDistance = ini.num("Memory", "maxdistance", o.maxDistance);
-    o.useTeamFilter = ini.num("Memory", "useteamfilter", 1) != 0;
-
-    const Offsets current;
-    if (o.process == "SolarlandClient-Win64-Shipping" && o.module.empty() &&
-        o.gworldSig == "48 8B 05 ? ? ? ? 48 8B 88 ? ? ? ? 48 85 C9" &&
-        o.owningGameInstance == 0x1B8 && o.playerCameraManager == 0x478 && o.cameraCache == 0x440 &&
-        o.rootComponent == 0x130 && o.relativeLocation == 0x11C && o.controller == 0x298 &&
-        ini.hex("Memory", "playerstate", 0x240) == 0x240 && o.teamId == 0x2A0 && o.localPawn == 0x2D8) {
-        o.gworldSig = current.gworldSig;
-        o.owningGameInstance = current.owningGameInstance;
-        o.playerCameraManager = current.playerCameraManager;
-        o.cameraCache = current.cameraCache;
-        o.rootComponent = current.rootComponent;
-        o.relativeLocation = current.relativeLocation;
-        o.controller = current.controller;
-        o.playerState = current.playerState;
-        o.statComponent = current.statComponent;
-        o.teamId = current.teamId;
-        o.localPawn = current.localPawn;
-    } else if (o.process == current.process && o.gworldSig == current.gworldSig &&
-               !ini.has("Memory", "statcomponent") && o.teamId == 0xDE8) {
-        o.teamId = current.teamId;
-    }
-    if (o.process == current.process && o.module.empty() && o.gworldSig == current.gworldSig) {
-        if (o.cameraCache == 0x360)
-            o.cameraCache = current.cameraCache;
-        if (o.povFov == 0x18)
-            o.povFov = current.povFov;
-    }
+    const Offsets defaults;
+    o = defaults;
 }
 
 static std::string hexOf(uint64_t v) {
@@ -407,6 +356,8 @@ void saveProfile(const Settings& s, const Offsets& o, const std::string& path) {
     out << "enabled=" << (s.enabled ? 1 : 0) << "\n";
     out << "usecps=" << (s.useCps ? 1 : 0) << "\n";
     out << "usescale=" << (s.useScale ? 1 : 0) << "\n";
+    out << "usememoryrecoil=" << (s.useMemoryRecoil ? 1 : 0) << "\n";
+    out << "memoryrecoilreduction=" << std::clamp(s.memoryRecoilScale, 0, 100) << "\n";
     out << "useaim=" << (s.useAim ? 1 : 0) << "\n";
     out << "aimzone=" << s.aimZone << "\n";
     out << "aimspeed=" << s.aimSpeed << "\n";
@@ -452,6 +403,7 @@ void saveProfile(const Settings& s, const Offsets& o, const std::string& path) {
     out << "povrotation=" << hexOf(o.povRotation) << "\n";
     out << "povfov=" << hexOf(o.povFov) << "\n";
     out << "viewmatrix=" << hexOf(o.viewMatrix) << "\n";
+ out << "controlrotation=" << hexOf(o.controlRotation) << "\n";
     out << "persistentlevel=" << hexOf(o.persistentLevel) << "\n";
     out << "actors=" << hexOf(o.actors) << "\n";
     out << "actorstride=" << hexOf(o.actorStride) << "\n";
@@ -462,6 +414,14 @@ void saveProfile(const Settings& s, const Offsets& o, const std::string& path) {
     out << "statcomponent=" << hexOf(o.statComponent) << "\n";
     out << "teamid=" << hexOf(o.teamId) << "\n";
     out << "localpawn=" << hexOf(o.localPawn) << "\n";
+ out << "gunplayconfig=" << hexOf(o.gunPlayConfig) << "\n";
+ out << "gunkickpattern=" << hexOf(o.gunKickPattern) << "\n";
+ out << "patternenabled=" << hexOf(o.patternEnabled) << "\n";
+ out << "shootshaketemplate=" << hexOf(o.shootShakeTemplate) << "\n";
+ out << "rollkickscale=" << hexOf(o.rollKickScale) << "\n";
+ out << "kickpitchrange=" << hexOf(o.kickPitchRange) << "\n";
+ out << "kickyawrange=" << hexOf(o.kickYawRange) << "\n";
+ out << "kickmobilerotscale=" << hexOf(o.kickMobileRotScale) << "\n";
     out << "maxdistance=" << numOf(o.maxDistance) << "\n";
     out << "useteamfilter=" << (o.useTeamFilter ? 1 : 0) << "\n";
 

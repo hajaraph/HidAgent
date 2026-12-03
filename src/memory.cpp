@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cstdlib>
 #include <cstring>
+#include <mutex>
 
 #pragma comment(lib, "psapi.lib")
 
@@ -42,6 +43,7 @@ struct ProcessBasicInfo {
 };
 
 using NtQueryInformationProcessFn = LONG(WINAPI*)(void*, int, void*, ULONG, ULONG*);
+using NtQueryVirtualMemoryFn = LONG(WINAPI*)(void*, const void*, int, void*, SIZE_T, SIZE_T*);
 
 NtQueryInformationProcessFn ntQuery() {
     static NtQueryInformationProcessFn fn = [] {
@@ -53,13 +55,68 @@ NtQueryInformationProcessFn ntQuery() {
     return fn;
 }
 
+NtQueryVirtualMemoryFn ntQueryVm() {
+    static NtQueryVirtualMemoryFn fn = [] {
+        HMODULE nt = GetModuleHandleA("ntdll.dll");
+        return nt ? reinterpret_cast<NtQueryVirtualMemoryFn>(
+                        reinterpret_cast<void*>(GetProcAddress(nt, "NtQueryVirtualMemory")))
+                  : nullptr;
+    }();
+    return fn;
+}
+
 bool startsWithNoCase(const std::string& value, const std::string& prefix) {
     if (value.size() < prefix.size())
         return false;
     return _strnicmp(value.c_str(), prefix.c_str(), prefix.size()) == 0;
 }
 
+// Fenetre de cache : le hook du lecteur ne tourne qu'aux messages pompes par le jeu, donc un
+// aller-retour doit couvrir beaucoup de lectures. Garder ce nom et cette disposition en phase
+// avec UEDumper-1.11.1/UEDumper/Reader/reader.cpp.
+constexpr size_t WindowMax = 0x100000;
+
+struct ReaderBlock {
+    volatile LONG requestId;
+    volatile LONG responseId;
+    volatile LONG ready;
+    volatile LONG cancel;
+    unsigned long long address;
+    unsigned long long size;
+    unsigned long long bytesRead;
+    unsigned long long readerPid;
+    unsigned long long targetPid;
+    unsigned char buffer[WindowMax];
+};
+
+struct RegionBasic {
+    void* base;
+    void* allocBase;
+    DWORD allocProtect;
+    SIZE_T regionSize;
+    DWORD state;
+    DWORD protect;
+    DWORD type;
+};
+
+struct MappedName {
+    USHORT length;
+    USHORT maximumLength;
+    wchar_t* buffer;
+};
+
 }  // namespace
+
+struct Memory::ReaderState {
+    HANDLE mapping = nullptr;
+    HANDLE request = nullptr;
+    HANDLE response = nullptr;
+    ReaderBlock* block = nullptr;
+    uint64_t windowAddress = 0;
+    size_t windowSize = 0;
+    const uint8_t* windowBytes = nullptr;
+    std::mutex mutex;
+};
 
 // Toolhelp d'abord : certains anti-triches masquent le processus a l'API Process.
 static DWORD findPid(const std::string& name) {
@@ -93,7 +150,10 @@ bool Memory::attach(const std::string& processName, const std::string& moduleNam
         return false;
     }
 
-    handle_ = OpenProcess(PROCESS_VM_READ | PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    handle_ = OpenProcess(PROCESS_VM_READ | PROCESS_VM_WRITE | PROCESS_VM_OPERATION | PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    if (!handle_) {
+        handle_ = OpenProcess(PROCESS_VM_READ | PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    }
     if (!handle_) {
         lastError_ = "OpenProcess refuse (err " + std::to_string(GetLastError()) + ")";
         return false;
@@ -114,10 +174,29 @@ bool Memory::attach(const std::string& processName, const std::string& moduleNam
     }
 
     size_ = moduleSizeOf(base_);
+    // Le filtre de l'anti-triche refuse les lectures de l'exterieur : sans le lecteur injecte,
+    // base_ et size_ sont bons mais tout read() rendra zero.
+    startReader(pid);
     return size_ > 0;
 }
 
 void Memory::detach() {
+    if (hook_) {
+        UnhookWindowsHookEx(hook_);
+        hook_ = nullptr;
+    }
+    if (reader_) {
+        if (reader_->block)
+            InterlockedExchange(&reader_->block->cancel, 1);
+        if (reader_->mapping)
+            CloseHandle(reader_->mapping);
+        if (reader_->request)
+            CloseHandle(reader_->request);
+        if (reader_->response)
+            CloseHandle(reader_->response);
+        delete reader_;
+        reader_ = nullptr;
+    }
     if (handle_) {
         CloseHandle(handle_);
         handle_ = nullptr;
@@ -139,9 +218,181 @@ bool Memory::isProtected() {
     return status == 0 && level != 0;
 }
 
-// Base du module : psapi si permis, sinon PEB (le premier module est toujours l'exe).
-// Le module nomme est cherche partout dans la liste ; son absence ne retombe pas sur l'exe,
-// sinon une signature de client.dll scannait le mauvais module sans rien dire.
+/**
+ * \brief injecte le lecteur et attend qu'il reponde.
+ * \details SetWindowsHookExW mappe la DLL par le noyau : VirtualAllocEx et NtWriteVirtualMemory
+ *          sont filtres sur ce jeu, l'injection classique ne passe pas. L'echec n'est pas fatal,
+ *          ReadProcessMemory reste le repli pour un jeu non protege.
+ */
+bool Memory::startReader(int pid) {
+    if (!reader_) {
+        reader_ = new ReaderState();
+        // Le nom porte le PID : un lecteur laisse dans une instance precedente garde une vue
+        // de son bloc, et une section perimee serait mappee avec l'ancienne taille.
+        wchar_t blockName[64]{};
+        wchar_t requestName[64]{};
+        wchar_t responseName[64]{};
+        swprintf_s(blockName, L"Local\\UEDumperReader%u", static_cast<unsigned>(pid));
+        swprintf_s(requestName, L"Local\\UEDumperReaderReq%u", static_cast<unsigned>(pid));
+        swprintf_s(responseName, L"Local\\UEDumperReaderRes%u", static_cast<unsigned>(pid));
+
+        reader_->mapping = CreateFileMappingW(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE, 0,
+                                              sizeof(ReaderBlock), blockName);
+        if (reader_->mapping)
+            reader_->block = static_cast<ReaderBlock*>(
+                MapViewOfFile(reader_->mapping, FILE_MAP_READ | FILE_MAP_WRITE, 0, 0, sizeof(ReaderBlock)));
+        if (reader_->block) {
+            std::memset(reader_->block, 0, sizeof(ReaderBlock));
+            reader_->block->targetPid = pid;
+        }
+        reader_->request = CreateEventW(nullptr, FALSE, FALSE, requestName);
+        reader_->response = CreateEventW(nullptr, FALSE, FALSE, responseName);
+    }
+
+    if (!reader_->block || !reader_->request || !reader_->response) {
+        lastError_ = "bloc partage refus\u00e9";
+        return false;
+    }
+    if (reader_->block->ready)
+        return true;
+
+    wchar_t dllPath[MAX_PATH]{};
+    if (GetModuleFileNameW(nullptr, dllPath, MAX_PATH) == 0)
+        return false;
+    wchar_t* separator = wcsrchr(dllPath, L'\\');
+    if (separator == nullptr)
+        return false;
+    wcscpy_s(separator + 1, MAX_PATH - static_cast<size_t>(separator + 1 - dllPath), L"uedumperreader.dll");
+
+    const HMODULE reader = LoadLibraryW(dllPath);
+    if (reader == nullptr) {
+        lastError_ = "uedumperreader.dll introuvable";
+        return false;
+    }
+    const auto proc = reinterpret_cast<HOOKPROC>(GetProcAddress(reader, "DumperHookProc"));
+    if (proc == nullptr) {
+        lastError_ = "export DumperHookProc absent";
+        return false;
+    }
+
+    const HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
+    if (snap == INVALID_HANDLE_VALUE) {
+        lastError_ = "threads illisibles";
+        return false;
+    }
+
+    THREADENTRY32 te{};
+    te.dwSize = sizeof(te);
+    if (Thread32First(snap, &te)) {
+        do {
+            if (te.th32OwnerProcessID != static_cast<DWORD>(pid))
+                continue;
+            hook_ = SetWindowsHookExW(WH_GETMESSAGE, proc, reader, te.th32ThreadID);
+            if (hook_)
+                break;
+        } while (Thread32Next(snap, &te));
+    }
+    CloseHandle(snap);
+
+    if (hook_ == nullptr) {
+        lastError_ = "SetWindowsHookEx refuse (err " + std::to_string(GetLastError()) + ")";
+        return false;
+    }
+
+    for (int i = 0; i < 100; ++i) {
+        if (reader_->block->ready)
+            return true;
+        Sleep(10);
+    }
+    lastError_ = "lecteur muet";
+    return false;
+}
+
+bool Memory::regionBounds(uint64_t address, uint64_t& regionBase, uint64_t& regionEnd) const {
+    const auto query = ntQueryVm();
+    if (!query || !handle_)
+        return false;
+
+    RegionBasic region{};
+    SIZE_T size = 0;
+    if (query(handle_, reinterpret_cast<const void*>(address), 0, &region, sizeof(region), &size) != 0)
+        return false;
+
+    regionBase = reinterpret_cast<uint64_t>(region.base);
+    regionEnd = regionBase + (region.regionSize ? region.regionSize : 0x1000);
+    return regionEnd > regionBase;
+}
+
+bool Memory::fetchWindow(uint64_t address, size_t wanted) const {
+    if (!reader_ || !reader_->block)
+        return false;
+
+    uint64_t regionBase = 0;
+    uint64_t regionEnd = 0;
+    if (!regionBounds(address, regionBase, regionEnd)) {
+        regionBase = address;
+        regionEnd = address + wanted;
+    }
+
+    for (const size_t candidate : {WindowMax, size_t{0x10000}, size_t{0x1000}}) {
+        uint64_t start = address & ~(static_cast<uint64_t>(candidate) - 1);
+        if (start < regionBase)
+            start = regionBase;
+        if (start > address)
+            continue;
+
+        uint64_t length = regionEnd - start;
+        if (length > candidate)
+            length = candidate;
+        if (length < wanted || address + wanted > start + length)
+            continue;
+
+        reader_->block->address = start;
+        reader_->block->size = length;
+        reader_->block->bytesRead = 0;
+        const LONG id = InterlockedIncrement(&reader_->block->requestId);
+        SetEvent(reader_->request);
+        // Le hook ne passe qu'aux messages : 1 s laisse le temps a plusieurs images de jeu.
+        if (WaitForSingleObject(reader_->response, 1000) != WAIT_OBJECT_0 ||
+            reader_->block->responseId != id || reader_->block->bytesRead < wanted)
+            continue;
+
+        reader_->windowAddress = start;
+        reader_->windowSize = static_cast<size_t>(reader_->block->bytesRead);
+        reader_->windowBytes = reader_->block->buffer;
+        return true;
+    }
+
+    return false;
+}
+
+bool Memory::readerRead(uint64_t address, void* buffer, size_t size) const {
+    if (!reader_ || !reader_->block || !reader_->request || !reader_->response)
+        return false;
+
+    std::lock_guard<std::mutex> guard(reader_->mutex);
+    size_t done = 0;
+    while (done < size) {
+        const uint64_t current = address + done;
+        const size_t remaining = size - done;
+
+        if (reader_->windowSize && current >= reader_->windowAddress &&
+            current + remaining <= reader_->windowAddress + reader_->windowSize) {
+            std::memcpy(static_cast<uint8_t*>(buffer) + done,
+                        reader_->windowBytes + (current - reader_->windowAddress), remaining);
+            done += remaining;
+            continue;
+        }
+
+        if (!fetchWindow(current, remaining))
+            return false;
+    }
+    return true;
+}
+
+// Base du module : psapi si permis, puis marche des regions, puis PEB (le premier module est
+// toujours l'exe). Le module nomme est cherche partout dans la liste ; son absence ne retombe
+// pas sur l'exe, sinon une signature de client.dll scannait le mauvais module sans rien dire.
 uint64_t Memory::findBase(const std::string& moduleName) const {
     if (!handle_)
         return 0;
@@ -160,18 +411,68 @@ uint64_t Memory::findBase(const std::string& moduleName) const {
                 _stricmp(found, moduleName.c_str()) == 0)
                 return reinterpret_cast<uint64_t>(mods[i]);
         }
+        return 0;
+    }
+
+    // psapi passe par le PEB : inutilisable quand les lectures sont filtrees. Les regions et
+    // leurs noms mappes restent lisibles, donc on cherche l'image par son nom de fichier.
+    const auto query = ntQueryVm();
+    if (query) {
+        wchar_t expected[MAX_PATH]{};
+        if (!moduleName.empty()) {
+            swprintf_s(expected, L"%hs", moduleName.c_str());
+        } else {
+            DWORD length = MAX_PATH;
+            if (QueryFullProcessImageNameW(handle_, 0, expected, &length)) {
+                const wchar_t* slash = wcsrchr(expected, L'\\');
+                if (slash)
+                    wmemmove(expected, slash + 1, wcslen(slash + 1) + 1);
+            } else {
+                expected[0] = 0;
+            }
+        }
+
+        uint64_t address = 0;
+        for (int guard = 0; expected[0] && guard < 400000 && address < 0x7FFFFFFE0000ull; ++guard) {
+            RegionBasic region{};
+            SIZE_T size = 0;
+            if (query(handle_, reinterpret_cast<const void*>(address), 0, &region, sizeof(region), &size) != 0) {
+                address += 0x10000;
+                continue;
+            }
+
+            if (region.type == MEM_IMAGE) {
+                unsigned char text[0x800]{};
+                // MemoryMappedFilenameInformation
+                if (query(handle_, region.base, 2, text, sizeof(text), &size) == 0) {
+                    const auto* mapped = reinterpret_cast<const MappedName*>(text);
+                    const wchar_t* file = mapped->buffer;
+                    const size_t length = mapped->length / sizeof(wchar_t);
+                    const wchar_t* tail = file;
+                    for (size_t i = 0; i < length; ++i) {
+                        if (file[i] == L'\\')
+                            tail = file + i + 1;
+                    }
+                    if (_wcsicmp(std::wstring(tail, length - static_cast<size_t>(tail - file)).c_str(), expected) == 0)
+                        return reinterpret_cast<uint64_t>(region.base);
+                }
+            }
+
+            const SIZE_T step = region.regionSize ? region.regionSize : 0x1000;
+            address = reinterpret_cast<uint64_t>(region.base) + step;
+        }
     }
 
     // Sans nom de module demande, le PEB reste un repli valable (premier maillon = l'exe).
     if (!moduleName.empty())
         return 0;
 
-    auto query = ntQuery();
-    if (!query)
+    auto queryProcess = ntQuery();
+    if (!queryProcess)
         return 0;
 
     ProcessBasicInfo pbi{};
-    if (query(handle_, 0, &pbi, sizeof(pbi), nullptr) != 0 || !pbi.peb)
+    if (queryProcess(handle_, 0, &pbi, sizeof(pbi), nullptr) != 0 || !pbi.peb)
         return 0;
 
     uint8_t peb[0x20]{};
@@ -214,6 +515,9 @@ bool Memory::read(uint64_t address, void* buffer, size_t size) const {
     if (!handle_ || address == 0)
         return false;
 
+    if (readerRead(address, buffer, size))
+        return true;
+
     SIZE_T readBytes = 0;
     return ReadProcessMemory(handle_, reinterpret_cast<const void*>(address), buffer, size, &readBytes) &&
            readBytes == size;
@@ -232,6 +536,21 @@ int Memory::readInt(uint64_t address) const {
 float Memory::readFloat(uint64_t address) const {
     float value = 0;
     return read(address, &value, sizeof(value)) ? value : 0;
+}
+
+bool Memory::write(uint64_t address, const void* buffer, size_t size) {
+    if (!handle_ || !address || !buffer || size == 0)
+        return false;
+    SIZE_T written = 0;
+    return WriteProcessMemory(handle_, reinterpret_cast<void*>(address), buffer, size, &written) && written == size;
+}
+
+bool Memory::writeFloat(uint64_t address, float value) {
+    return write(address, &value, sizeof(value));
+}
+
+bool Memory::writeInt(uint64_t address, int value) {
+    return write(address, &value, sizeof(value));
 }
 
 uint64_t Memory::scan(const std::vector<uint8_t>& pattern, const std::vector<uint8_t>& mask, size_t maxHits,

@@ -80,6 +80,8 @@ struct Settings {
     int aimOffset = 0;
     Recoil recoil;
     std::map<int, double> weaponDown;
+    bool useMemoryRecoil = false;
+    int memoryRecoilScale = 0; // 0 = 100% recul en jeu, 100 = 0 recul en jeu
 
     double recoilDown(int weaponId) const {
         const auto it = weaponDown.find(weaponId);
@@ -115,7 +117,21 @@ struct Offsets {
     uint64_t playerState = 0x300;
     uint64_t statComponent = 0xFE0;
     uint64_t teamId = 0x2F8;
-    uint64_t localPawn = 0x378;
+    // AController::ControlRotation : le jeu pousse ce FRotator vers le haut a chaque tir.
+ uint64_t controlRotation = 0x360;
+ uint64_t localPawn = 0x378;
+
+ // Chaine du recul visuel, verifiee dans le dump : l'arme porte un UWeaponGunPlayNewAdsConfig
+ // (DataAsset partage entre toutes les armes du meme type). C'est lui qui alimente le motif
+ // a chaque tir, donc le seul point d'ecriture que le jeu ne reconstruit pas.
+ uint64_t gunPlayConfig = 0x400;
+ uint64_t gunKickPattern = 0xD8; // UWeaponGunKickNewAdsPattern* sur le config
+ uint64_t patternEnabled = 0x28; // USolarPattern::bEnabled
+ uint64_t shootShakeTemplate = 0x2E8;
+ uint64_t rollKickScale = 0xF4; // FRollKickParams::KickScale
+ uint64_t kickPitchRange = 0x1AC; // FCrossHairKickParams::PitchNoiseRange (min puis max)
+ uint64_t kickYawRange = 0x1B4; // FCrossHairKickParams::YawNoiseRange (min puis max)
+ uint64_t kickMobileRotScale = 0x348;
 
     double maxDistance = 20000;
     bool useTeamFilter = true;

@@ -1,0 +1,9 @@
+// UserDefinedEnum E_CapacityAnimationState.E_CapacityAnimationState
+enum class E_CapacityAnimationState : uint8 {
+	NewEnumerator3 = 0,
+	NewEnumerator0 = 1,
+	NewEnumerator1 = 2,
+	NewEnumerator2 = 3,
+	E_MAX = 4
+};
+

@@ -29,6 +29,18 @@ public:
     std::atomic<int> measuredHz{0};
     std::atomic<int> lastRed{0};
     int activeWeaponId() const { return activeWeaponId_.load(std::memory_order_relaxed); }
+
+    // Etat publie au moteur de recul : chargeur vide ou recul deja tenu par la memoire,
+    // auquel cas le glissement souris doit se taire sous peine de plonger le viseur.
+    int32_t recoilClipAmmo() const { return recoilClipAmmo_.load(std::memory_order_relaxed); }
+ // Camera lisible : c'est elle qui permet d'annuler le recul reel du tir, independamment
+ // du motif opaque dont on ne sait pas si le jeu le consomme.
+  bool memoryRecoilActive() const { return cameraReady_.load(std::memory_order_relaxed); }
+
+ // Annulation memoire du recul : lecture puis restauration de la rotation de controle du
+ // joueur local, celle que le jeu pousse vers le haut et lateralement a chaque tir.
+ bool readAim(float& pitch, float& yaw) { return target_.controlRotation(&pitch, &yaw); }
+ bool writeAim(float pitch, float yaw) { return target_.setControlRotation(pitch, yaw); }
     long frames() const { return frames_; }
 
     void dispose();
@@ -44,6 +56,7 @@ private:
     void tickScreen();
     void tickMemory();
     bool aiming() const;
+    bool firing() const;
     bool findTarget(double& x, double& y, int& redTotal);
     bool looksLikePlate(int minX, int maxX, int minY, int maxY, int cells, int gw, int gh) const;
     bool isMarker(uint32_t bgra) const;
@@ -80,7 +93,13 @@ private:
     int64_t recoilTraceAt_ = 0;
     std::atomic<int> activeWeaponId_{0};
     int64_t recoilLogAt_ = 0;
+    int64_t lastLogAt_ = 0;
     std::string lastRecoilTrace_;
+    uint64_t recoilSpread_ = 0;
+    std::atomic<int32_t> recoilClipAmmo_{-1};
+    std::atomic<bool> recoilApplied_{false};
+ std::atomic<bool> cameraReady_{false};
+    int64_t recoilFailLogAt_ = 0;
     double periodMs_ = 1000.0 / 60.0;
     int64_t periodAt_ = 0;
     int offFps_ = -1;

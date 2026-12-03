@@ -8,6 +8,7 @@
 
 #include "core.h"
 #include "input.h"
+#include "memory.h"
 
 namespace nr {
 
@@ -28,6 +29,11 @@ public:
     void resetOffsets();
     void setVerticalCorrection(double steps) { verticalCorrection_.store(steps); }
 
+ // Le recul memoire et un chargeur vide court-circuitent le glissement souris : sinon les
+ // deux compensations se cumulent et le viseur plonge en fin de rafale.
+ void setClipAmmo(int32_t n) { clipAmmo_.store(n, std::memory_order_relaxed); }
+ void setMemoryRecoil(bool on) { memoryRecoil_.store(on, std::memory_order_relaxed); }
+
     bool enabled() const { return enabled_; }
     long shotsFired() const { return shots_; }
     InputBackend& input() { return input_; }
@@ -35,6 +41,11 @@ public:
     // Etat physique du bouton gauche : la rafale s'arrete des qu'il remonte, comme le
     // GetKeyState("LButton", "P") de multitap.ahk. Un UP perdu ne laisse plus la rafale courir.
     std::function<bool()> stillHeld;
+
+	// Recuparation de la rotation de controle lue en memoire : le jeu pousse ce FRotator vers
+	// le haut et lateralement a chaque tir, donc on annule la montee reelle et pas un motif.
+	std::function<bool(float&, float&)> aimRead;
+	std::function<bool(float, float)> aimWrite;
 
     // Les cycles sont prioritaires : on reveille le thread au lieu d'attendre la fin de pause.
     std::atomic<bool> wake{false};
@@ -58,6 +69,21 @@ private:
     Settings& settings_;
     InputBackend& input_;
     std::atomic<double> verticalCorrection_;
+ std::atomic<int32_t> clipAmmo_{-1};
+ bool kickSynced_ = false;
+	double expectedPitch_ = 0;
+	double expectedYaw_ = 0;
+	int64_t kickLogAt_ = 0;
+ std::atomic<bool> memoryRecoil_{false};
+
+ // Vrai quand une compensation souris a un sens : memoire inactive et chargeur non vide.
+ bool mouseCorrectionAllowed() const;
+	double mouseScale() const;
+	// Ramene le viseur a la position visee ; resync reprend la position courante comme reference.
+	void cancelKick(bool resync);
+
+ // Evite une ligne de journal par cycle a 125 Hz pendant tout un chargeur vide.
+ bool suppressionLogged_ = false;
 
     std::thread worker_;
     std::mutex gate_;
@@ -78,4 +104,30 @@ private:
     double driftYF_ = 0;
 };
 
-}  // namespace nr
+// Modifie les paramètres d'échelle de recul dans la structure du weapon.
+// Les offsets correspondent à FRecoilScaleParams dans UWeaponSpreadAndRecoil :
+//   Offset 0x00 : VertBaseRecoilScale (float)
+//   Offset 0x04 : VertIncrementRecoilScale (float)
+//   Offset 0x08 : HoriBaseRecoilScale (float)
+//   Offset 0x0C : HoriIncrementRecoilScale (float)
+//
+// Dans la mémoire du jeu, ces offsets sont ajustés par rapport à la structure spread :
+//   spread + 0x38 -> VertBaseRecoilScale
+//   spread + 0x3C -> VertIncrementRecoilScale
+//   spread + 0x40 -> HoriBaseRecoilScale
+//   spread + 0x44 -> HoriIncrementRecoilScale
+
+bool setRecoilScales(Memory& mem, uint64_t spreadAddr,
+    float vertBase = 0.0f, float vertInc = 0.0f,
+    float horiBase = 0.0f, float horiInc = 0.0f);
+
+// Définit complètement le recul (toutes les échelles à 0 = aucun recul)
+// Équivalent de "réduire le recul complètement"
+bool setNoRecoil(Memory& mem, uint64_t spreadAddr);
+
+// Augmente la force du recul (échelles par défaut ou spécifiées)
+bool setFullRecoil(Memory& mem, uint64_t spreadAddr,
+    float vertBase = 1.0f, float vertInc = 1.0f,
+    float horiBase = 1.0f, float horiInc = 1.0f);
+
+} // namespace nr

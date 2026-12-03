@@ -8,3 +8,4 @@ packages/
 *.vcxproj.user
 .codegraph
 dist
+nul

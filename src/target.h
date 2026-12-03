@@ -30,6 +30,7 @@ public:
 
     bool ready() { if (!mem_.attached()) world(); return mem_.attached(); }
     const std::string& lastError() const { return mem_.lastError(); }
+    Memory& memory() { return mem_; }
 
     // 0 = pas de jeu/service, 1 = protege ou injoignable, 2 = chaine utilisable.
     int state() const { return !mem_.opened() ? 0 : !mem_.attached() ? 1 : 2; }
@@ -67,7 +68,19 @@ public:
     std::string probe();
 
     // Trace de la chaine arme/recul du joueur local, sans ecriture dans le jeu.
-    std::string recoilTrace(int* activeWeaponId = nullptr);
+    std::string recoilTrace(int* activeWeaponId = nullptr, uint64_t* spreadOut = nullptr, int32_t* clipAmmoOut = nullptr,
+ uint64_t* weaponOut = nullptr);
+
+ // Annule le recul a sa source : desactive le motif de montee (USolarPattern::bEnabled) et
+ // met a zero les echelles de secousse du UWeaponGunPlayNewAdsConfig partage. keep = 1
+ // restaure les valeurs d'origine capturees, pour ne rien laisser dans le jeu.
+ bool applyGunPlayRecoil(uint64_t weapon, float keep);
+ void restoreGunPlayRecoil();
+
+    // Rotation de controle du joueur local : c'est elle que le jeu pousse vers le haut a
+    // chaque tir. Pitch hors plage = mauvaise adresse, donc on refuse la lecture.
+    bool controlRotation(float* pitch, float* yaw);
+    bool setControlRotation(float pitch, float yaw);
 
     // Rapport hop par hop : dit precisement quel maillon casse apres un patch.
     std::string diagnose();
@@ -92,12 +105,24 @@ public:
 private:
     uint64_t world();
     uint64_t chain(uint64_t offset);
+    uint64_t controller();
     uint64_t localPawn();
     int teamOf(uint64_t pawn);
 
     const Offsets& offsets_;
     Memory mem_;
-    uint64_t gWorldSlot_ = 0;
+    struct GunPatch {
+  uint64_t pattern = 0;
+  uint64_t shake = 0;
+  uint8_t enabled = 1;
+  float orig[6]{};
+  bool patched = false;
+ };
+ // Une entree par config : deux armes peuvent partager le meme DataAsset, et revenir sur une
+ // arme deja reduite ne doit pas capturer des valeurs deja modifiees comme originales.
+ std::map<uint64_t, GunPatch> gunPatches_;
+
+ uint64_t gWorldSlot_ = 0;
     int64_t lastAttachTry_ = 0;
     int64_t lastWorldScanTry_ = 0;
     std::string lastAttachError_;

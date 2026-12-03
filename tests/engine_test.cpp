@@ -33,8 +33,11 @@ struct Fake : nr::InputBackend {
         deltas.emplace_back(dx, dy);
     }
 
+    // Appele a chaque coup : permet de simuler le recul reel que le jeu applique a la camera.
+    std::function<void()> onDown;
     void moveAndDown(int dx, int dy) override {
         shotOpen = true;
+  if (onDown) onDown();
         ++downs;
         if (dx != 0 || dy != 0)
             move(dx, dy);
@@ -195,7 +198,133 @@ int main() {
         std::this_thread::sleep_for(std::chrono::milliseconds(60));
     }
 
-    // 6. Projection monde -> ecran : echelle par w, axe vertical inverse, rejet arriere.
+    // 7. Recul memoire : la souris ne corrige que la fraction restante ; un chargeur vide ne
+// laisse plus rien a corriger, sinon le glissement s'ajoute et le viseur plonge.
+{
+    nr::Settings settings;
+    settings.cps = 100;
+    settings.jitter = 0;
+    settings.useScale = true;
+    settings.scale = 100;
+    settings.recoil.down = 3.0;
+    settings.recoil.right = 0.0;
+    settings.recoil.left = 0.0;
+    settings.recoil.sway = 0;
+    settings.useMemoryRecoil = true;
+    settings.memoryRecoilScale = 100;
+    Fake fake;
+
+    nr::RecoilEngine engine(settings, fake);
+    engine.setMemoryRecoil(true);
+    engine.setClipAmmo(30);
+    engine.toggle();
+    engine.beginHold();
+    std::this_thread::sleep_for(std::chrono::milliseconds(120));
+    engine.endHold();
+    std::this_thread::sleep_for(std::chrono::milliseconds(40));
+    check(fake.downs.load() > 0 && fake.moves.load() == 0, "reduction totale : plus de glissement souris");
+
+    settings.memoryRecoilScale = 60;
+    fake.deltas.clear();
+    engine.beginHold();
+    std::this_thread::sleep_for(std::chrono::milliseconds(120));
+    engine.endHold();
+    std::this_thread::sleep_for(std::chrono::milliseconds(40));
+    check(!fake.deltas.empty() && fake.deltas.back().second == 1,
+        "reduction partielle : glissement proportionnel au recul restant");
+
+    settings.memoryRecoilScale = 0;
+    fake.deltas.clear();
+    engine.beginHold();
+    std::this_thread::sleep_for(std::chrono::milliseconds(120));
+    engine.endHold();
+    std::this_thread::sleep_for(std::chrono::milliseconds(40));
+    check(!fake.deltas.empty() && fake.deltas.back().second == 3,
+        "reduction nulle : compensation souris entiere");
+
+    engine.setClipAmmo(0);
+    fake.deltas.clear();
+    const int downsBefore = fake.downs.load();
+    engine.beginHold();
+    std::this_thread::sleep_for(std::chrono::milliseconds(120));
+    engine.endHold();
+    std::this_thread::sleep_for(std::chrono::milliseconds(40));
+    check(fake.downs.load() > downsBefore && fake.deltas.empty(), "chargeur vide : plus de glissement souris");
+}
+
+// 8. Recul memoire reel : la camera est relue apres le coup et ramenee a sa position d'avant,
+// proportionnellement a la reduction ; la souris se tait pour ne pas corriger deux fois.
+{
+    nr::Settings settings;
+    settings.cps = 100;
+    settings.jitter = 0;
+    settings.useScale = true;
+    settings.scale = 100;
+    settings.recoil.down = 3.0;
+    settings.recoil.right = 0.0;
+    settings.recoil.left = 0.0;
+    settings.recoil.sway = 0;
+    settings.useMemoryRecoil = true;
+    settings.memoryRecoilScale = 100;
+    Fake fake;
+
+    float pitch = 10.0f;
+    float yaw = 5.0f;
+    // Le jeu pousse la camera des que le coup part : c'est exactement ce que la memoire annule.
+    fake.onDown = [&] {
+        pitch += 0.8f;
+        yaw += 0.4f;
+    };
+
+    nr::RecoilEngine engine(settings, fake);
+    engine.aimRead = [&](float& p, float& y) {
+        p = pitch;
+        y = yaw;
+        return true;
+    };
+    engine.aimWrite = [&](float p, float y) {
+        pitch = p;
+        yaw = y;
+        return true;
+    };
+    engine.setMemoryRecoil(true);
+    engine.setClipAmmo(30);
+    engine.toggle();
+    engine.beginHold();
+    std::this_thread::sleep_for(std::chrono::milliseconds(120));
+    engine.endHold();
+    std::this_thread::sleep_for(std::chrono::milliseconds(40));
+    check(fake.downs.load() > 0 && std::fabs(pitch - 10.0f) < 0.01f && std::fabs(yaw - 5.0f) < 0.01f,
+        "reduction totale memoire : camera revenue a sa position");
+
+    settings.memoryRecoilScale = 50;
+    pitch = 10.0f;
+    yaw = 5.0f;
+    const int downsBefore = fake.downs.load();
+    engine.beginHold();
+    std::this_thread::sleep_for(std::chrono::milliseconds(120));
+    engine.endHold();
+    std::this_thread::sleep_for(std::chrono::milliseconds(40));
+    const int fired = fake.downs.load() - downsBefore;
+    // Moitie du recul seulement : chaque coup laisse +0.4 de pitch et +0.2 de yaw.
+    check(fired > 0 && std::fabs(pitch - (10.0f + 0.4f * fired)) < 0.05f &&
+        std::fabs(yaw - (5.0f + 0.2f * fired)) < 0.05f,
+        "reduction partielle memoire : une fraction du recul reel reste");
+
+    settings.memoryRecoilScale = 0;
+    pitch = 10.0f;
+    yaw = 5.0f;
+    const int downsZero = fake.downs.load();
+    fake.deltas.clear();
+    engine.beginHold();
+    std::this_thread::sleep_for(std::chrono::milliseconds(120));
+    engine.endHold();
+    std::this_thread::sleep_for(std::chrono::milliseconds(40));
+    check(fake.downs.load() > downsZero &&
+        std::fabs(pitch - (10.0f + 0.8f * (fake.downs.load() - downsZero))) < 0.05f,
+        "reduction nulle memoire : la camera garde tout le recul");
+}
+// 6. Projection monde -> ecran : echelle par w, axe vertical inverse, rejet arriere.
     {
         const double cx = GetSystemMetrics(SM_CXSCREEN) / 2.0;
         const double cy = GetSystemMetrics(SM_CYSCREEN) / 2.0;
@@ -274,9 +403,11 @@ int main() {
             nr::Settings loaded;
             nr::Offsets loadedOffsets;
             nr::loadProfile(loaded, loadedOffsets, path);
-            check(loaded.recoilDown(23001) == 4.5 && loaded.recoilDown(21001) == loaded.recoil.down &&
-                  loaded.recoilDown(0) == loaded.recoil.down && loadedOffsets.module == "client.dll",
-                  "antirecul : correction par arme et module sauvegardes avec repli general");
+ // Les offsets de [Memory] sont exportes pour reference mais jamais recharges :
+ // ils dependent de la version du jeu, le chargement garde les valeurs compilees.
+ check(loaded.recoilDown(23001) == 4.5 && loaded.recoilDown(21001) == loaded.recoil.down &&
+ loaded.recoilDown(0) == loaded.recoil.down,
+ "antirecul : correction par arme sauvegardee avec repli general");
             DeleteFileA(path);
         } else {
             check(false, "antirecul : fichier temporaire pour le profil par arme");

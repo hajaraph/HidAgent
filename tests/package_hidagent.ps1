@@ -90,6 +90,13 @@ foreach ($file in $runtimeFiles) {
 Copy-Item -LiteralPath $vendorDll -Destination (Join-Path $payloadPath 'interception.dll') -Force
 Copy-Item -LiteralPath $vendorLicense -Destination (Join-Path $payloadPath 'LICENSE-Interception-LGPL-3.0.txt') -Force
 
+# Lecteur injecte dans le jeu : sans lui, ReadProcessMemory est refuse par l'anti-triche.
+$readerDll = Join-Path $repoRoot 'third_party\uedumperreader\uedumperreader.dll'
+if (-not (Test-Path -LiteralPath $readerDll)) {
+    throw 'uedumperreader.dll absent de third_party.'
+}
+Copy-Item -LiteralPath $readerDll -Destination (Join-Path $payloadPath 'uedumperreader.dll') -Force
+
 $archivePath = Join-Path $bundlePath 'payload.zip'
 Compress-Archive -Path (Join-Path $payloadPath '*') -DestinationPath $archivePath -CompressionLevel Optimal
 $archive = [IO.Compression.ZipFile]::OpenRead($archivePath)

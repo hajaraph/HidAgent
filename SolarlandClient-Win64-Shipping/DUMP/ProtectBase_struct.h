@@ -1,0 +1,19 @@
+// ScriptStruct ProtectBase.SShotImageInfo2
+// Size: 0x90 (Inherited: 0x00)
+struct FSShotImageInfo2 {
+	struct FString UserId; // 0x00(0x10)
+	struct FString PlayerID; // 0x10(0x10)
+	struct FString BattleID; // 0x20(0x10)
+	int64_t ScreenshotTime; // 0x30(0x08)
+	int32_t ImageSize; // 0x38(0x04)
+	int32_t ImageWidth; // 0x3c(0x04)
+	int32_t ImageHeight; // 0x40(0x04)
+	char pad_44[0x4]; // 0x44(0x04)
+	struct FString ImageType; // 0x48(0x10)
+	struct FString ImageBuffer; // 0x58(0x10)
+	int32_t CaptureFlag; // 0x68(0x04)
+	char pad_6C[0x4]; // 0x6c(0x04)
+	struct FString CaptureType; // 0x70(0x10)
+	char pad_80[0x10]; // 0x80(0x10)
+};
+
