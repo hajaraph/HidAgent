@@ -29,6 +29,15 @@ public:
     }
     bool opened() const { return handle_ != nullptr; }
     uint64_t base() const { return base_; }
+    uint32_t size() const { return size_; }
+    bool canWrite() const { return writeGranted_; }
+    uint32_t lastWriteError() const { return lastWriteError_; }
+    // Retaille l'image apres coup : la mesure initiale peut avoir eu lieu avant que le
+    // lecteur injecte ne reponde, laissant une taille de repli de 2 Mo.
+    void refreshSize() {
+        if (base_ != 0)
+            size_ = moduleSizeOf(base_);
+    }
 
     // Handle obtenu mais base/module inconnus : typique d'un processus protege.
     bool protectedProcess() const { return protected_; }
@@ -38,6 +47,9 @@ public:
     bool read(uint64_t address, void* buffer, size_t size) const;
     bool write(uint64_t address, const void* buffer, size_t size);
     uint64_t readPtr(uint64_t address) const;
+    // Lecture de pointeur avec statut : 0 lu avec succes (champ reellement nul) et echec de
+    // lecture sont deux choses differentes — un cfg=0 en echec n'est pas un cfg nul.
+    bool readPtrChecked(uint64_t address, uint64_t& out) const;
     int readInt(uint64_t address) const;
     float readFloat(uint64_t address) const;
     bool writeFloat(uint64_t address, float value);
@@ -63,12 +75,15 @@ private:
     bool regionBounds(uint64_t address, uint64_t& regionBase, uint64_t& regionEnd) const;
     bool fetchWindow(uint64_t address, size_t wanted) const;
     bool readerRead(uint64_t address, void* buffer, size_t size) const;
+    bool readerWrite(uint64_t address, const void* buffer, size_t size) const;
 
     void* handle_ = nullptr;
     uint64_t base_ = 0;
     uint32_t size_ = 0;
     bool protected_ = false;
     unsigned protection_ = 0;
+    bool writeGranted_ = false;
+    uint32_t lastWriteError_ = 0;
     std::string moduleName_;
     std::string lastError_;
     // Lecteur injecte dans le jeu : indispensable quand l'anti-triche filtre les lectures.

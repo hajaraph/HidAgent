@@ -206,5 +206,9 @@
       <UACExecutionLevel>RequireAdministrator</UACExecutionLevel>
       <UACUIAccess>false</UACUIAccess>
     </Link>
+    <PostBuildEvent>
+      <Command>if exist "$(ProjectDir)third_party\uedumperreader\uedumperreader.dll" xcopy /Y /D "$(ProjectDir)third_party\uedumperreader\uedumperreader.dll" "$(OutDir)" &gt;nul</Command>
+      <Message>Copie des DLL runtime a cote de l'executable</Message>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
 </Project>

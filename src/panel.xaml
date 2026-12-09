@@ -23,6 +23,9 @@
       <TextBlock x:Name="PageTitle" Text="Tir" Style="{ThemeResource TitleTextBlockStyle}" />
       <TextBlock x:Name="PageSubtitle" Text="Cadence et correction du recul."
                  Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+      <TextBlock x:Name="TargetState" Text="Cible : en attente"
+                 Style="{ThemeResource CaptionTextBlockStyle}"
+                 Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
     </StackPanel>
     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
       <Grid>
@@ -88,18 +91,10 @@
                     </Grid>
                     <Slider x:Name="MemoryRecoilScale" Minimum="0" Maximum="100" StepFrequency="1"
                             AutomationProperties.Name="Réduction du recul mémoire" />
-                    <TextBlock Text="0 % = recul normal · 100 % = aucun recul : le jeu pousse la caméra, l'outil la remet en place et la souris ne bouge plus" FontSize="11" Opacity="0.72" TextWrapping="Wrap" />
+                    <TextBlock Text="Profondeur du patch mémoire sur les champs visuels (recouvrement, secousse). Le recul réel n'y est pas : la correction passe toujours par la souris, coup par coup, quelle que soit cette valeur." FontSize="11" Opacity="0.72" TextWrapping="Wrap" />
                   </StackPanel>
                 </StackPanel>
               </ContentControl>
-              <StackPanel Spacing="4">
-                <Grid>
-                  <TextBlock Text="Humanisation" />
-                  <TextBlock x:Name="JitterValue" HorizontalAlignment="Right" />
-                </Grid>
-                <Slider x:Name="Jitter" Minimum="0" Maximum="30" StepFrequency="1"
-                        AutomationProperties.Name="Humanisation" />
-              </StackPanel>
             </StackPanel>
             </ContentControl>
           </Border>

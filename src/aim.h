@@ -4,6 +4,7 @@
 #include <atomic>
 #include <cstdint>
 #include <memory>
+#include <functional>
 #include <string>
 #include <thread>
 #include <vector>
@@ -37,10 +38,24 @@ public:
  // du motif opaque dont on ne sait pas si le jeu le consomme.
   bool memoryRecoilActive() const { return cameraReady_.load(std::memory_order_relaxed); }
 
+ // Detecte si le processus cible est attache : l'interface entiere n'est active que dans ce cas.
+ // target_ n'est lu que par le fil du moteur, on publie donc son etat au lieu de le relire ici.
+ bool targetAlive() const { return targetLive_.load(std::memory_order_relaxed); }
+
  // Annulation memoire du recul : lecture puis restauration de la rotation de controle du
  // joueur local, celle que le jeu pousse vers le haut et lateralement a chaque tir.
  bool readAim(float& pitch, float& yaw) { return target_.controlRotation(&pitch, &yaw); }
  bool writeAim(float pitch, float yaw) { return target_.setControlRotation(pitch, yaw); }
+ // Le moteur de recul vit sur son propre thread : la boucle de visee lui transmet l'etat du
+ // patch source et l'activation de la garde par ces deux crochets.
+ std::function<void(bool)> setSourcePatched;
+ std::function<void(bool)> setKickGuard;
+ // Pousse le chargeur frais au moteur de recul des la lecture memoire : le thread UI passe
+ // environ une fois par seconde, la stabilisation rate sinon tous les coups du chargeur.
+ std::function<void(int32_t)> setRecoilClip;
+
+ bool readCameraPov(float& pitch, float& yaw) { return target_.cameraPovRotation(&pitch, &yaw); }
+ bool writeCameraPov(float pitch, float yaw) { return target_.setCameraPovRotation(pitch, yaw); }
     long frames() const { return frames_; }
 
     void dispose();
@@ -95,12 +110,18 @@ private:
     int64_t recoilLogAt_ = 0;
     int64_t lastLogAt_ = 0;
     std::string lastRecoilTrace_;
+    bool lastSourcePatched_ = false;
+    // Alpha du modificateur de camera deja posee : une seule trace par transition.
+    bool lastModifierOk_ = false;
+    bool lastWantMemoryRecoil_ = false;
     uint64_t recoilSpread_ = 0;
     uint64_t recoilWeapon_ = 0;
+    uint64_t lastPumpedWeapon_ = 0;
     std::atomic<int32_t> recoilClipAmmo_{-1};
     std::atomic<bool> recoilApplied_{false};
     std::atomic<bool> gunPatched_{false};
  std::atomic<bool> cameraReady_{false};
+ std::atomic<bool> targetLive_{false};
     int64_t recoilFailLogAt_ = 0;
     double periodMs_ = 1000.0 / 60.0;
     int64_t periodAt_ = 0;

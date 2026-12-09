@@ -4,7 +4,7 @@ HidAgent est une application Windows en C++20 et WinUI 3 pour Farlight 84. Elle 
 
 ## Fonctionnement
 
-- **Tir** : répétition du clic gauche à une cadence réglable, correction verticale du recul, échelle et humanisation. Les réglages de cette page sont disponibles quand le multitap est activé.
+- **Tir** : répétition du clic gauche à une cadence réglable, correction verticale du recul, échelle. Les réglages de cette page sont disponibles quand le multitap est activé.
 - **Visée** : recherche de marqueurs rouges dans l'image ou de cibles via la lecture mémoire de Farlight 84, puis déplacement progressif du curseur. La vitesse, la zone morte, la cadence et le déclencheur sont réglables. Ce module n'utilise pas de modèle d'IA.
 - **Profil** : les réglages sont lus au démarrage et enregistrés à la fermeture dans `hidagent.ini`, à côté de l'application effectivement lancée. Le journal `hidagent.log` se trouve au même endroit.
 
@@ -17,7 +17,7 @@ La version compilée est publiée dans l’onglet **Releases** de ce dépôt Git
 - L'EXE déploie ses fichiers dans `%LOCALAPPDATA%\HidAgent`, puis lance l'application depuis ce dossier.
 - Le MSI installe l'application pour l'utilisateur courant dans `%LOCALAPPDATA%\Programs\HidAgent` et crée des raccourcis sur le Bureau et dans le menu Démarrer.
 
-Le paquet contient `interception.dll`, mais les actions souris nécessitent aussi le pilote système [Interception v1.0.1 (téléchargement officiel)](https://github.com/oblitum/Interception/releases/download/v1.0.1/Interception.zip). Son installation demande des droits administrateur ; consultez les [instructions officielles](https://github.com/oblitum/Interception#driver-installation). Si le pilote n'est pas disponible, `hidagent.log` indique `input=indisponible` et les actions souris ne sont pas envoyées.
+Les actions souris passent par `SendInput` : aucun pilote à installer. Windows marque ces événements comme injectés et applique l'accélération pointeur aux mouvements relatifs. Si l'envoi est refusé, `hidagent.log` indique `souris action=... resultat=echec`.
 
 ## Utilisation
 
@@ -28,7 +28,6 @@ Dans **Tir**, activez le multitap, puis réglez la répétition et l'anti-recul.
 | Pavé numérique `0` | Activer ou désactiver le multitap |
 | Pavé numérique `7` | Activer ou désactiver la répétition |
 | Pavé numérique `8` | Activer ou désactiver l'anti-recul |
-| Pavé numérique `9` | Basculer l'humanisation entre 0 et 30 % |
 | Pavé numérique `+` | Activer ou désactiver la visée |
 | Pavé numérique `-` | Afficher ou masquer le cercle de zone |
 
@@ -44,7 +43,7 @@ Depuis la racine du dépôt :
 .\tests\build_hidagent.bat
 ```
 
-Le résultat est `dist\HidAgent.exe`. La première construction peut aussi télécharger la DLL Interception officielle utilisée pour l'empaquetage.
+Le résultat est `dist\HidAgent.exe`.
 
 Pour construire le MSI, installez WiX Toolset 3.14, puis exécutez après la construction de l'EXE :
 

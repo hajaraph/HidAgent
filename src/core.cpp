@@ -258,6 +258,18 @@ void logLine(const std::string& line) {
     g_logCv.notify_one();
 }
 
+bool logDue(const char* tag, int64_t periodMs) {
+static std::mutex mu;
+static std::map<std::string, int64_t> last;
+std::lock_guard<std::mutex> lock(mu);
+const int64_t now = nowTicks();
+int64_t& slot = last[tag];
+if (slot != 0 && now - slot < ticksOf(static_cast<double>(periodMs)))
+return false;
+slot = now;
+return true;
+}
+
 void logShutdown() {
     {
         std::lock_guard<std::mutex> lock(g_logMutex);
@@ -281,7 +293,6 @@ void loadProfile(Settings& s, Offsets& o, const std::string& path) {
 
     s.cps = std::clamp(static_cast<int>(ini.num("Multitap", "cps", s.cps)), 1, 100);
     s.scale = std::clamp(static_cast<int>(ini.num("Multitap", "scale", s.scale)), 0, 300);
-    s.jitter = std::clamp(static_cast<int>(ini.num("Multitap", "jitter", s.jitter)), 0, Settings::JitterMax);
     s.fireTrigger = std::clamp(static_cast<int>(ini.num("Multitap", "firetrigger", s.fireTrigger)), 1, 3);
     s.enabled = ini.num("Multitap", "enabled", 1) != 0;
     s.useCps = ini.num("Multitap", "usecps", 1) != 0;
@@ -351,7 +362,6 @@ void saveProfile(const Settings& s, const Offsets& o, const std::string& path) {
     out << "[Multitap]\n";
     out << "cps=" << std::clamp(s.cps, 1, 100) << "\n";
     out << "scale=" << std::clamp(s.scale, 0, 300) << "\n";
-    out << "jitter=" << std::clamp(s.jitter, 0, Settings::JitterMax) << "\n";
     out << "firetrigger=" << std::clamp(s.fireTrigger, 1, 3) << "\n";
     out << "enabled=" << (s.enabled ? 1 : 0) << "\n";
     out << "usecps=" << (s.useCps ? 1 : 0) << "\n";
@@ -395,6 +405,7 @@ void saveProfile(const Settings& s, const Offsets& o, const std::string& path) {
     out << "process=" << o.process << "\n";
     out << "module=" << o.module << "\n";
     out << "gworldsig=" << o.gworldSig << "\n";
+    out << "gworldslot=" << hexOf(o.gworldSlot) << "\n";
     out << "owninggameinstance=" << hexOf(o.owningGameInstance) << "\n";
     out << "localplayers=" << hexOf(o.localPlayers) << "\n";
     out << "playercontroller=" << hexOf(o.playerController) << "\n";
@@ -414,6 +425,7 @@ void saveProfile(const Settings& s, const Offsets& o, const std::string& path) {
     out << "statcomponent=" << hexOf(o.statComponent) << "\n";
     out << "teamid=" << hexOf(o.teamId) << "\n";
     out << "localpawn=" << hexOf(o.localPawn) << "\n";
+ out << "weaponconfig=" << hexOf(o.weaponConfig) << "\n";
  out << "gunplayconfig=" << hexOf(o.gunPlayConfig) << "\n";
  out << "gunkickpattern=" << hexOf(o.gunKickPattern) << "\n";
  out << "patternenabled=" << hexOf(o.patternEnabled) << "\n";

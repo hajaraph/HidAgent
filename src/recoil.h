@@ -29,10 +29,14 @@ public:
     void resetOffsets();
     void setVerticalCorrection(double steps) { verticalCorrection_.store(steps); }
 
- // Le recul memoire et un chargeur vide court-circuitent le glissement souris : sinon les
- // deux compensations se cumulent et le viseur plonge en fin de rafale.
- void setClipAmmo(int32_t n) { clipAmmo_.store(n, std::memory_order_relaxed); }
- void setMemoryRecoil(bool on) { memoryRecoil_.store(on, std::memory_order_relaxed); }
+    // Le recul memoire et un chargeur vide court-circuitent le glissement souris : sinon les
+    // deux compensations se cumulent et le viseur plonge en fin de rafale.
+    void setClipAmmo(int32_t n) { clipAmmo_.store(n, std::memory_order_relaxed); }
+    void setMemoryRecoil(bool on) { memoryRecoil_.store(on, std::memory_order_relaxed); }
+    // Le patch source est etabli par la boucle de visee ; la garde continue vit ici.
+    // Une valeur ecrite puis relue n'est pas une preuve d'effet : la preuve vient de la mesure.
+    void setSourcePatched(bool on);
+    void setKickGuard(bool on);
 
     bool enabled() const { return enabled_; }
     long shotsFired() const { return shots_; }
@@ -60,12 +64,20 @@ private:
     void cycle();
     void single();
     void resetBurst();
-    double noise();
     void nextShot(double& dx, double& dy);
 
     double effectiveCps() const { return settings_.useCps ? settings_.cps : NeutralCps; }
     double effectiveScale() const { return settings_.useScale ? settings_.scale : NeutralScale; }
-    int effectiveJitter() const { return settings_.jitter; }
+    // Le patch memoire ne touche que le visuel (recouvrement, secousse) : il ne coupe jamais
+    // le recul reel, donc la souris corrige toujours. Sans camera lisible, le mode memoire
+    // retombe sur la correction du profil.
+    bool memoryFallback() const {
+        return memoryRecoil_.load(std::memory_order_relaxed) && settings_.memoryRecoilScale > 0;
+    }
+    double compensationScale() const {
+        const double base = effectiveScale() > 0 ? effectiveScale() : 100.0;
+        return base / 100.0;
+    }
 
     // Neutre doit vouloir dire "comportement natif", pas "valeur par defaut" : sinon couper
     // un reglage reste sur sa valeur par defaut ne change strictement rien a l'ecran.
@@ -82,25 +94,69 @@ private:
  std::atomic<bool> memoryRecoil_{false};
  std::atomic<bool> sourcePatched_{false};
 
- // Vrai quand une compensation souris a un sens : memoire inactive et chargeur non vide.
+ // Vrai quand une compensation souris a un sens : le chargeur n'est pas vide.
  bool mouseCorrectionAllowed() const;
-	double mouseScale() const;
 	// Ramene le viseur a la position visee ; resync reprend la position courante comme reference.
 	void cancelKick(bool resync);
+
+	// Sonde de sensibilite : deplace la souris d'un pas connu et mesure la rotation obtenue.
+	// Elle dit si les mouvements atteignent le jeu et combien de pixels valent un degre — sans
+	// cette echelle, la correction vise une amplitude devinee au lieu du recul mesure.
+	// Camera de rendu : la POV du PlayerCameraManager porte le recul ajoute par le
+	// modificateur de visee, alors que ControlRotation reste figee pendant les tirs.
+	// controlPitch, si fourni, recoit la rotation de controle lue au meme instant (NaN si
+	// elle n'est pas lisible) ; usedPov dit si la valeur rendue vient de la camera.
+	bool readCamera(float& p, float& y, float* controlPitch = nullptr, bool* usedPov = nullptr);
+	// Reprend la camera courante comme reference de mesure, controle et POV dans le meme
+	// echantillon : sans les deux, l'ecart POV-controle n'a pas de base.
+	bool syncReference();
+	void probeSensitivity();
+	bool probeDone_ = false;
+	int64_t probeAt_ = 0;
+	int probeTries_ = 0;
+	bool probeOk_ = false;
+	double degPerPxPitch_ = 0.0;  // signe : degres de pitch par pixel vers le bas
+	double degPerPxYaw_ = 0.0;    // signe : degres de yaw par pixel vers la droite
+
 
  // Evite une ligne de journal par cycle a 125 Hz pendant tout un chargeur vide.
  bool suppressionLogged_ = false;
 
     std::thread worker_;
 
-    // Garde continue : le jeu reapplique son recul chaque image, donc une correction au rythme
-    // des tirs perdait la course. Ce thread reinjecte la visee tant que la detente est tenue.
-    void guardLoop();
-    void setKickGuard(bool on);
+    // Stabilisation mesuree : le jeu tire plusieurs coups par clic (mode simple) et reecrit
+    // ses valeurs de recul a chaque image. Ce thread surveille la chute du chargeur — un tir
+    // reel du jeu — mesure la montee de la camera une image apres, et corrige a la souris
+    // coup par coup. La lecture memoire est fiable, l'ecriture ne l'est pas toujours : la
+    // correction passe par des deplacements souris relatifs, comme un joueur le ferait.
+    void stabilizeLoop();
     std::thread guard_;
     std::atomic<bool> guardOn_{false};
     std::atomic<bool> guardStop_{false};
     std::atomic<int64_t> guardUntil_{0};
+    double refPitch_ = 0;
+    double refYaw_ = 0;
+    // Rotation de controle au moment de la reference : POV - controle isole le recul de la
+    // visee du joueur, qui deplace les deux valeurs a l'identique.
+    double refCtrlPitch_ = 0;
+    bool hasRefCtrl_ = false;
+    // Deja remonte pendant la montee en cours, en pixels. Remis a zero a chaque retour a la
+    // reference : sans lui, chaque coup annulerait a nouveau toute la montee deja corrigee.
+    double madeUp_ = 0;
+    int32_t lastClip_ = -1;
+    int64_t lastShotAt_ = 0;
+    bool lastGuardOn_ = false;
+    // Facteur adaptatif du profil : la mesure du coup precedent dit si la correction etait
+    // trop faible ou trop forte, le facteur converge vers le recul reel de l'arme.
+    double autoFactor_ = 1.0;
+    double lastDp_ = 0;
+    bool hasLastDp_ = false;
+    // La stabilisation possede la correction souris quand la memoire est active : sinon le
+    // profil et la mesure corrigent deux fois le même recul.
+    bool stabilizerActive() const {
+        return memoryRecoil_.load(std::memory_order_relaxed) && settings_.memoryRecoilScale > 0 &&
+               (povRead != nullptr || aimRead != nullptr);
+    }
     std::mutex gate_;
     std::condition_variable go_;
     bool goFlag_ = false;
@@ -118,30 +174,5 @@ private:
     double driftXF_ = 0;
     double driftYF_ = 0;
 };
-
-// Les offsets correspondent à FRecoilScaleParams dans UWeaponSpreadAndRecoil :
-//   Offset 0x00 : VertBaseRecoilScale (float)
-//   Offset 0x04 : VertIncrementRecoilScale (float)
-//   Offset 0x08 : HoriBaseRecoilScale (float)
-//   Offset 0x0C : HoriIncrementRecoilScale (float)
-//
-// Dans la mémoire du jeu, ces offsets sont ajustés par rapport à la structure spread :
-//   spread + 0x38 -> VertBaseRecoilScale
-//   spread + 0x3C -> VertIncrementRecoilScale
-//   spread + 0x40 -> HoriBaseRecoilScale
-//   spread + 0x44 -> HoriIncrementRecoilScale
-
-bool setRecoilScales(Memory& mem, uint64_t spreadAddr,
-    float vertBase = 0.0f, float vertInc = 0.0f,
-    float horiBase = 0.0f, float horiInc = 0.0f);
-
-// Définit complètement le recul (toutes les échelles à 0 = aucun recul)
-// Équivalent de "réduire le recul complètement"
-bool setNoRecoil(Memory& mem, uint64_t spreadAddr);
-
-// Augmente la force du recul (échelles par défaut ou spécifiées)
-bool setFullRecoil(Memory& mem, uint64_t spreadAddr,
-    float vertBase = 1.0f, float vertInc = 1.0f,
-    float horiBase = 1.0f, float horiInc = 1.0f);
 
 } // namespace nr

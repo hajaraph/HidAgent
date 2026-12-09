@@ -41,6 +41,9 @@ std::string iniPath();
 // Journal non bloquant : le hook ecrit deux lignes par clic, une ecriture disque sur son
 // thread retarderait l'event suivant — donc nos propres clics, pris pour ceux du joueur.
 void logLine(const std::string& line);
+// Vrai au plus une fois par periode pour un tag donne : trace une etape sans noyer le
+// journal ni ralentir les boucles qui tournent a 1 kHz.
+bool logDue(const char* tag, int64_t periodMs);
 void logShutdown();
 
 // ---------- Reglages ----------
@@ -55,11 +58,9 @@ struct Recoil {
 struct Settings {
     int cps = 10;
     int scale = 100;
-    static constexpr int JitterMax = 30;
 
     // Etat arme au demarrage : sans persistance, l'outil repartait a l'arret et semblait casse.
     bool enabled = true;
-    int jitter = JitterMax;
     int fireTrigger = 1;
     bool useCps = true;
     bool useScale = true;
@@ -94,6 +95,9 @@ struct Offsets {
     // Module qui porte la signature : vide = l'exe du jeu, ou une DLL ("client.dll").
     std::string module;
     std::string gworldSig = "48 8B 05 ? ? ? ? 48 8B 88 F8 01 00 00 48 85 C9";
+    // Slot GWorld en RVA statique (extrait du binaire : unique occurrence du motif).
+    // Repli quand le balayage de la signature echoue (lectures partielles, anti-triche).
+    uint64_t gworldSlot = 0xBCA8FD0;
 
     uint64_t owningGameInstance = 0x1F8;
     uint64_t localPlayers = 0x38;
@@ -102,6 +106,19 @@ struct Offsets {
     uint64_t cameraCache = 0x2E70; // CameraCachePrivate + 0x2E60, puis POV + 0x10.
     uint64_t povRotation = 0xC;
     uint64_t povFov = 0x80;
+    // APlayerCameraManager::CameraCache public (0x350) : la copie que le rendu interroge.
+    // La privee (0x2E60) sert de reference interne ; les deux divergent quand une secousse
+    // est appliquee apres l'ecriture de la premiere.
+    uint64_t cameraCachePublic = 0x350;
+    // TArray<UCameraModifier*> ModifierList : tous les modificateurs actifs du manager.
+    uint64_t modifierList = 0x3CA0;
+    uint64_t modifierListCount = 0x3CA8;
+    // ASolarPlayerCameraManager::CachedCustomizedCameraShakeModifier (dump 0x4540) : le
+    // modificateur qui ajoute le recul a la camera de rendu.
+    uint64_t cameraShakeModifier = 0x4540;
+    uint64_t modifierAlphaIn = 0x38;
+    uint64_t modifierAlphaOut = 0x3C;
+    uint64_t modifierAlpha = 0x40;
     // Matrice vue-projection (4x4 flottants) relative au PlayerCameraManager. 0 = pas de
     // matrice : on retombe sur le calcul par angles.
     uint64_t viewMatrix = 0;
@@ -121,10 +138,10 @@ struct Offsets {
  uint64_t controlRotation = 0x360;
  uint64_t localPawn = 0x378;
 
- // Chaine du recul visuel, verifiee dans le dump : l'arme porte un UWeaponGunPlayNewAdsConfig
- // (DataAsset partage entre toutes les armes du meme type). C'est lui qui alimente le motif
- // a chaque tir, donc le seul point d'ecriture que le jeu ne reconstruit pas.
- uint64_t gunPlayConfig = 0x400;
+ // Chaine du recul visuel, verifiee dans le dump : ASolarWeapon::Config (USingleWeaponConfig*)
+ // porte UWeaponHandheldConfig::WeaponGunPlayConfig. Lire weapon+0x400 donnait cfg=0x7 (enum DamageType).
+ uint64_t weaponConfig = 0x4F0; // ASolarWeapon::Config (prouve: weaponId 0x500, clip 0x570)
+ uint64_t gunPlayConfig = 0x400; // UWeaponHandheldConfig::WeaponGunPlayConfig sur Config (pas sur weapon)
  uint64_t gunKickPattern = 0xD8; // UWeaponGunKickNewAdsPattern* sur le config
  uint64_t patternEnabled = 0x28; // USolarPattern::bEnabled
  uint64_t shootShakeTemplate = 0x2E8;

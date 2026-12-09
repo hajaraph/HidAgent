@@ -65,7 +65,6 @@ int main() {
     {
         nr::Settings settings;
         settings.cps = 50;
-        settings.jitter = 0;
         // Valeurs entieres : la compensation est arrondie au pixel avant l'envoi.
         settings.recoil.down = 2.0;
         settings.recoil.right = 2.0;
@@ -128,7 +127,6 @@ int main() {
     {
         nr::Settings settings;
         settings.cps = 100;
-        settings.jitter = 0;
         Fake fake;
 
         nr::RecoilEngine engine(settings, fake);
@@ -171,7 +169,6 @@ int main() {
     {
         nr::Settings settings;
         settings.cps = 100;
-        settings.jitter = 0;
         settings.useScale = false;
         settings.recoil.down = 0.0;
         Fake fake;
@@ -203,7 +200,6 @@ int main() {
 {
     nr::Settings settings;
     settings.cps = 100;
-    settings.jitter = 0;
     settings.useScale = true;
     settings.scale = 100;
     settings.recoil.down = 3.0;
@@ -222,7 +218,10 @@ int main() {
     std::this_thread::sleep_for(std::chrono::milliseconds(120));
     engine.endHold();
     std::this_thread::sleep_for(std::chrono::milliseconds(40));
-    check(fake.downs.load() > 0 && fake.moves.load() == 0, "reduction totale : plus de glissement souris");
+    // Motif non coupe : le recul du jeu reste entier, la souris doit tout compenser,
+    // independamment du reglage memoire qui ne pilote que les ecritures en jeu.
+    check(fake.downs.load() > 0 && !fake.deltas.empty() && fake.deltas.back().second == 3,
+        "reduction totale : souris compense tout quand le motif n'est pas coupe");
 
     settings.memoryRecoilScale = 60;
     fake.deltas.clear();
@@ -230,8 +229,8 @@ int main() {
     std::this_thread::sleep_for(std::chrono::milliseconds(120));
     engine.endHold();
     std::this_thread::sleep_for(std::chrono::milliseconds(40));
-    check(!fake.deltas.empty() && fake.deltas.back().second == 1,
-        "reduction partielle : glissement proportionnel au recul restant");
+    check(!fake.deltas.empty() && fake.deltas.back().second == 3,
+        "reduction partielle : souris compense tout sans patch source");
 
     settings.memoryRecoilScale = 0;
     fake.deltas.clear();
@@ -252,12 +251,11 @@ int main() {
     check(fake.downs.load() > downsBefore && fake.deltas.empty(), "chargeur vide : plus de glissement souris");
 }
 
-// 8. Recul memoire reel : la camera est relue apres le coup et ramenee a sa position d'avant,
-// proportionnellement a la reduction ; la souris se tait pour ne pas corriger deux fois.
+// 8. Recul memoire reel avec motif coupe a la source : la camera est relue apres le coup et
+// ramenee a sa position d'avant, proportionnellement a la reduction ; la souris se tait.
 {
     nr::Settings settings;
     settings.cps = 100;
-    settings.jitter = 0;
     settings.useScale = true;
     settings.scale = 100;
     settings.recoil.down = 3.0;
@@ -288,28 +286,46 @@ int main() {
         return true;
     };
     engine.setMemoryRecoil(true);
+    engine.setSourcePatched(true);
+    engine.setKickGuard(true);
     engine.setClipAmmo(30);
     engine.toggle();
-    engine.beginHold();
-    std::this_thread::sleep_for(std::chrono::milliseconds(120));
-    engine.endHold();
+    // Trois coups : le chien de garde rend la souris apres deux mesures de recul non annule.
+    for (int shot = 0; shot < 3; ++shot) {
+        engine.beginHold();
+        std::this_thread::sleep_for(std::chrono::milliseconds(60));
+        engine.endHold();
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    }
     std::this_thread::sleep_for(std::chrono::milliseconds(40));
-    check(fake.downs.load() > 0 && std::fabs(pitch - 10.0f) < 0.01f && std::fabs(yaw - 5.0f) < 0.01f,
-        "reduction totale memoire : camera revenue a sa position");
+    // La camera n'est plus jamais reecrite (sauts vers le bas) : un patch contredit par la
+    // mesure du recul rend la souris a elle-meme apres deux coups au-dela du seuil.
+    check(fake.downs.load() > 0 && pitch > 10.0f,
+        "reduction totale memoire : camera non reecrite, recul mesure laisse trace");
+    // La correction vient desormais de la stabilisation : elle reagit a la chute du chargeur
+    // (un tir REEL du jeu), mesure la montee et rappelle le profil corrige.
+    pitch += 0.8f;
+    yaw += 0.4f;
+    engine.setClipAmmo(29);
+    engine.beginHold();
+    std::this_thread::sleep_for(std::chrono::milliseconds(150));
+    check(!fake.deltas.empty() && fake.deltas.back().second == 3,
+        "reduction totale memoire : stabilisation corrige le coup mesure");
+    engine.endHold();
 
     settings.memoryRecoilScale = 50;
     pitch = 10.0f;
     yaw = 5.0f;
     const int downsBefore = fake.downs.load();
+    fake.deltas.clear();
     engine.beginHold();
-    std::this_thread::sleep_for(std::chrono::milliseconds(120));
+    std::this_thread::sleep_for(std::chrono::milliseconds(300));
     engine.endHold();
     std::this_thread::sleep_for(std::chrono::milliseconds(40));
     const int fired = fake.downs.load() - downsBefore;
-    // Moitie du recul seulement : chaque coup laisse +0.4 de pitch et +0.2 de yaw.
-    check(fired > 0 && std::fabs(pitch - (10.0f + 0.4f * fired)) < 0.05f &&
-        std::fabs(yaw - (5.0f + 0.2f * fired)) < 0.05f,
-        "reduction partielle memoire : une fraction du recul reel reste");
+    // Pas de reecriture camera non plus : le recul reste entier sur la camera factice.
+    check(fired > 0 && std::fabs(pitch - (10.0f + 0.8f * fired)) < 0.05f,
+        "reduction partielle memoire : camera non reecrite, recul integral mesure");
 
     settings.memoryRecoilScale = 0;
     pitch = 10.0f;

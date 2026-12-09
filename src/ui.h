@@ -59,6 +59,7 @@ private:
     std::thread clickTest_;
     OverlayWindow overlay_;
     bool overlayReady_ = false;
+    bool targetLive_ = false;
 
     HWND hwnd_ = nullptr;
     int ticks_ = 0;

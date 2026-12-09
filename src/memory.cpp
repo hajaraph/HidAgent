@@ -86,6 +86,7 @@ struct ReaderBlock {
     unsigned long long bytesRead;
     unsigned long long readerPid;
     unsigned long long targetPid;
+    unsigned long long isWrite;
     unsigned char buffer[WindowMax];
 };
 
@@ -153,6 +154,9 @@ bool Memory::attach(const std::string& processName, const std::string& moduleNam
     handle_ = OpenProcess(PROCESS_VM_READ | PROCESS_VM_WRITE | PROCESS_VM_OPERATION | PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
     if (!handle_) {
         handle_ = OpenProcess(PROCESS_VM_READ | PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+        writeGranted_ = false;
+    } else {
+        writeGranted_ = true;
     }
     if (!handle_) {
         lastError_ = "OpenProcess refuse (err " + std::to_string(GetLastError()) + ")";
@@ -366,6 +370,39 @@ bool Memory::fetchWindow(uint64_t address, size_t wanted) const {
     return false;
 }
 
+// Ecriture servie par le lecteur injecte : le memcpy se fait DANS le processus cible, la ou
+// l'anti-triche laisse agir le jeu lui-meme, alors que WriteProcessMemory externe se fait
+// jeter (err 5). Une page en lecture seule est temporairement rendue accessible cote lecteur.
+bool Memory::readerWrite(uint64_t address, const void* buffer, size_t size) const {
+    if (!reader_ || !reader_->block || !reader_->request || !reader_->response)
+        return false;
+
+    std::lock_guard<std::mutex> guard(reader_->mutex);
+    const uint8_t* src = static_cast<const uint8_t*>(buffer);
+    size_t done = 0;
+    while (done < size) {
+        const size_t chunk = std::min(size - done, sizeof(reader_->block->buffer));
+        std::memcpy(reader_->block->buffer, src + done, chunk);
+        reader_->block->isWrite = 1;
+        reader_->block->address = address + done;
+        reader_->block->size = chunk;
+        reader_->block->bytesRead = 0;
+        const LONG id = InterlockedIncrement(&reader_->block->requestId);
+        SetEvent(reader_->request);
+        if (WaitForSingleObject(reader_->response, 1000) != WAIT_OBJECT_0 ||
+            reader_->block->responseId != id || reader_->block->bytesRead != chunk) {
+            reader_->block->isWrite = 0;
+            return false;
+        }
+        done += chunk;
+    }
+    reader_->block->isWrite = 0;
+    // La fenetre de lecture cachee pointait le meme buffer : son contenu vient d'etre ecrase.
+    reader_->windowAddress = 0;
+    reader_->windowSize = 0;
+    return true;
+}
+
 bool Memory::readerRead(uint64_t address, void* buffer, size_t size) const {
     if (!reader_ || !reader_->block || !reader_->request || !reader_->response)
         return false;
@@ -528,6 +565,11 @@ uint64_t Memory::readPtr(uint64_t address) const {
     return read(address, &value, sizeof(value)) ? value : 0;
 }
 
+bool Memory::readPtrChecked(uint64_t address, uint64_t& out) const {
+    out = 0;
+    return read(address, &out, sizeof(out));
+}
+
 int Memory::readInt(uint64_t address) const {
     int value = 0;
     return read(address, &value, sizeof(value)) ? value : 0;
@@ -541,8 +583,15 @@ float Memory::readFloat(uint64_t address) const {
 bool Memory::write(uint64_t address, const void* buffer, size_t size) {
     if (!handle_ || !address || !buffer || size == 0)
         return false;
+    // Le lecteur injecte passe ou WriteProcessMemory se fait refuser (err 5 : page protegee,
+    // err 998 : page du module garde par l'anti-triche).
+    if (readerWrite(address, buffer, size))
+        return true;
     SIZE_T written = 0;
-    return WriteProcessMemory(handle_, reinterpret_cast<void*>(address), buffer, size, &written) && written == size;
+    const bool ok = WriteProcessMemory(handle_, reinterpret_cast<void*>(address), buffer, size, &written) && written == size;
+    if (!ok)
+        lastWriteError_ = writeGranted_ ? GetLastError() : 0;
+    return ok;
 }
 
 bool Memory::writeFloat(uint64_t address, float value) {

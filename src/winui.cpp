@@ -25,7 +25,6 @@ UIElement Shell::panel() {
     if (!data || !length)
         throw hresult_error(E_FAIL, L"La ressource de l’interface est introuvable.");
     panel_ = Markup::XamlReader::Load(to_hstring(std::string_view(data, length))).as<FrameworkElement>();
-    control<Slider>(L"Jitter").Maximum(Settings::JitterMax);
     bindPanel();
     control<NavigationView>(L"Navigation").SelectedItem(control<NavigationViewItem>(L"FireMenu"));
     refreshPanel();
@@ -86,7 +85,7 @@ void Shell::bindPanel() {
 
     struct SliderBinding { const wchar_t* name; int Settings::*member; };
     const SliderBinding sliders[] = {
-        {L"Cps", &Settings::cps}, {L"Scale", &Settings::scale}, {L"Jitter", &Settings::jitter},
+        {L"Cps", &Settings::cps}, {L"Scale", &Settings::scale},
         {L"MemoryRecoilScale", &Settings::memoryRecoilScale}, {L"Speed", &Settings::aimSpeed}, {L"Deadzone", &Settings::aimDeadzone}, {L"Fps", &Settings::aimFps},
     };
     for (const auto& binding : sliders) {
@@ -173,28 +172,36 @@ void Shell::refreshPanel() {
         return;
     syncing_ = true;
     const bool armed = engine_->enabled();
+    const bool live = targetLive_;
     control<ToggleSwitch>(L"Multitap").IsOn(armed);
     control<ToggleSwitch>(L"Repeat").IsOn(settings_.useCps);
     control<ToggleSwitch>(L"Recoil").IsOn(settings_.useScale);
     control<ToggleSwitch>(L"MemoryRecoil").IsOn(settings_.useMemoryRecoil);
     control<ToggleSwitch>(L"Aim").IsOn(settings_.useAim);
     control<ToggleSwitch>(L"Zone").IsOn(settings_.showZone);
-    control<ContentControl>(L"FireSettings").IsEnabled(armed);
-    control<ContentControl>(L"CadenceSettings").IsEnabled(settings_.useCps);
-    control<ContentControl>(L"RecoilSettings").IsEnabled(settings_.useScale);
-    control<ContentControl>(L"MemoryRecoilSettings").IsEnabled(settings_.useMemoryRecoil);
-    control<ContentControl>(L"AimSettings").IsEnabled(settings_.useAim);
-    control<ContentControl>(L"FireSettings").Opacity(armed ? 1.0 : 0.6);
-    control<ContentControl>(L"CadenceSettings").Opacity(settings_.useCps ? 1.0 : 0.6);
-    control<ContentControl>(L"RecoilSettings").Opacity(settings_.useScale ? 1.0 : 0.6);
-    control<ContentControl>(L"MemoryRecoilSettings").Opacity(settings_.useMemoryRecoil ? 1.0 : 0.6);
-    control<ContentControl>(L"AimSettings").Opacity(settings_.useAim ? 1.0 : 0.6);
+    control<ToggleSwitch>(L"Multitap").IsEnabled(live);
+    control<ToggleSwitch>(L"Repeat").IsEnabled(live);
+    control<ToggleSwitch>(L"Recoil").IsEnabled(live);
+    control<ToggleSwitch>(L"MemoryRecoil").IsEnabled(live);
+    control<ToggleSwitch>(L"Aim").IsEnabled(live);
+    control<ToggleSwitch>(L"Zone").IsEnabled(live);
+    control<ContentControl>(L"FireSettings").IsEnabled(armed && live);
+    control<ContentControl>(L"CadenceSettings").IsEnabled(settings_.useCps && live);
+    control<ContentControl>(L"RecoilSettings").IsEnabled(settings_.useScale && live);
+    control<ContentControl>(L"MemoryRecoilSettings").IsEnabled(settings_.useMemoryRecoil && live);
+    control<ContentControl>(L"AimSettings").IsEnabled(settings_.useAim && live);
+    control<ContentControl>(L"FireSettings").Opacity(armed && live ? 1.0 : 0.6);
+    control<ContentControl>(L"CadenceSettings").Opacity(settings_.useCps && live ? 1.0 : 0.6);
+    control<ContentControl>(L"RecoilSettings").Opacity(settings_.useScale && live ? 1.0 : 0.6);
+    control<ContentControl>(L"MemoryRecoilSettings").Opacity(settings_.useMemoryRecoil && live ? 1.0 : 0.6);
+    control<ContentControl>(L"AimSettings").Opacity(settings_.useAim && live ? 1.0 : 0.6);
+    control<TextBlock>(L"TargetState").Text(live ? hstring(L"Cible : connectée")
+                                                 : hstring(L"Cible : en attente du jeu"));
 
     control<Slider>(L"Cps").Value(settings_.cps);
     control<Slider>(L"Scale").Value(settings_.scale);
     control<Slider>(L"MemoryRecoilScale").Value(settings_.memoryRecoilScale);
     control<TextBlock>(L"MemoryRecoilScaleValue").Text(to_hstring(settings_.memoryRecoilScale) + L" %");
-    control<Slider>(L"Jitter").Value(settings_.jitter);
     control<Slider>(L"Speed").Value(settings_.aimSpeed);
     control<Slider>(L"Deadzone").Value(settings_.aimDeadzone);
     control<Slider>(L"Fps").Value(settings_.aimFps);
@@ -208,7 +215,6 @@ void Shell::refreshPanel() {
     control<ComboBox>(L"Trigger").SelectedIndex(std::clamp(settings_.aimTrigger - 1, 0, 3));
     control<TextBlock>(L"CpsValue").Text(to_hstring(settings_.cps) + L" tirs/s");
     control<TextBlock>(L"ScaleValue").Text(to_hstring(settings_.scale) + L" %");
-    control<TextBlock>(L"JitterValue").Text(to_hstring(settings_.jitter) + L" %");
     control<TextBlock>(L"SpeedValue").Text(to_hstring(settings_.aimSpeed));
     control<TextBlock>(L"DeadzoneValue").Text(to_hstring(settings_.aimDeadzone) + L" px");
     control<TextBlock>(L"FpsValue").Text(settings_.aimFps == 0 ? L"Écran" : to_hstring(settings_.aimFps) + L" Hz");

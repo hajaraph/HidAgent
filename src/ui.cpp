@@ -9,7 +9,6 @@ namespace {
 constexpr int HotkeyToggle = 1;
 constexpr int HotkeyCpsToggle = 8;
 constexpr int HotkeyScaleToggle = 9;
-constexpr int HotkeyJitterToggle = 10;
 constexpr int HotkeyAim = 11;
 constexpr int HotkeyZone = 12;
 constexpr UINT ModNoRepeat = 0x4000;
@@ -42,8 +41,11 @@ bool Shell::init(HWND hwnd, ID3D11Device* device, ID3D11DeviceContext* context) 
     engine_->aimRead = [this](float& p, float& y) { return aim_->readAim(p, y); };
     engine_->aimWrite = [this](float p, float y) { return aim_->writeAim(p, y); };
     // Le rendu lit la POV de la camera, pas ControlRotation : la garde reecrit les deux.
-    engine_->povRead = [this](float& p, float& y) { return target_.cameraPovRotation(&p, &y); };
-    engine_->povWrite = [this](float p, float y) { return target_.setCameraPovRotation(p, y); };
+    engine_->povRead = [this](float& p, float& y) { return aim_->readCameraPov(p, y); };
+    engine_->povWrite = [this](float p, float y) { return aim_->writeCameraPov(p, y); };
+    aim_->setSourcePatched = [this](bool on) { engine_->setSourcePatched(on); };
+    aim_->setKickGuard = [this](bool on) { engine_->setKickGuard(on); };
+    aim_->setRecoilClip = [this](int32_t clip) { engine_->setClipAmmo(clip); };
 
     hook_ = std::make_unique<MouseHook>();
     hook_->panel = hwnd;
@@ -113,7 +115,6 @@ bool Shell::init(HWND hwnd, ID3D11Device* device, ID3D11DeviceContext* context) 
     reg(HotkeyToggle, 0x60, "toggle");
     reg(HotkeyCpsToggle, 0x67, "cpssw");
     reg(HotkeyScaleToggle, 0x68, "scalesw");
-    reg(HotkeyJitterToggle, 0x69, "jitsw");
     reg(HotkeyAim, 0x6B, "aimsw");
     reg(HotkeyZone, 0x6D, "zonesw");
     log("raccourcis" + hotkeys);
@@ -199,10 +200,6 @@ bool Shell::handleHotkey(int id) {
         case HotkeyScaleToggle:
             settings_.useScale = !settings_.useScale;
             break;
-        case HotkeyJitterToggle:
-            // Plus d'interrupteur : la touche bascule entre muet et maximum.
-            settings_.jitter = settings_.jitter > 0 ? 0 : Settings::JitterMax;
-            break;
         case HotkeyAim:
             settings_.useAim = !settings_.useAim;
             refreshOverlays();
@@ -234,6 +231,13 @@ void Shell::tick() {
     // sinon il continue a tirer la souris vers le bas alors que plus rien ne monte.
     engine_->setClipAmmo(aim_->recoilClipAmmo());
     engine_->setMemoryRecoil(aim_->memoryRecoilActive());
+    // Le detecteur suit la cible a chaque image : l'interface s'ouvre des que le processus repond.
+    const bool live = aim_->targetAlive();
+    if (live != targetLive_) {
+        targetLive_ = live;
+        log(std::string("cible ") + (live ? "detectee" : "perdue"));
+        refreshPanel();
+    }
     const int weaponId = aim_->activeWeaponId();
     if (weaponId != shownWeaponId_) {
         shownWeaponId_ = weaponId;

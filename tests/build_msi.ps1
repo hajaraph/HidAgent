@@ -16,7 +16,7 @@ $payload = Join-Path $root 'obj\winui\bundle\payload'
 $bundle = Join-Path $root 'obj\winui\bundle'
 $build = Join-Path $root 'obj\winui\msi'
 $dist = Join-Path $root 'dist'
-foreach ($name in @('HidAgent.exe', 'interception.dll', 'LICENSE-Interception-LGPL-3.0.txt')) {
+foreach ($name in @('HidAgent.exe', 'uedumperreader.dll')) {
     if (-not (Test-Path -LiteralPath (Join-Path $payload $name) -PathType Leaf)) {
         throw "Fichier MSI manquant : $name"
     }

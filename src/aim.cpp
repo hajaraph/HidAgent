@@ -6,7 +6,6 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
-#include <random>
 #include <stack>
 #include <vector>
 
@@ -16,11 +15,6 @@ namespace {
 constexpr int Cell = 4;  // taille de la maille de regroupement (px)
 constexpr int MinCells = 3;
 constexpr int MinRedPerCell = 3;
-
-double unitNoise() {
-    thread_local std::mt19937 g(std::random_device{}());
-    return std::uniform_real_distribution<double>(-0.5, 0.5)(g);
-}
 }  // namespace
 
 AimAssist::AimAssist(Settings& settings, InputBackend& input, const Offsets& offsets)
@@ -48,18 +42,23 @@ void AimAssist::loop() {
     while (!stop_) {
         measure();
         const bool memoryReady = target_.ready();
+        targetLive_.store(memoryReady, std::memory_order_relaxed);
         const int64_t now = nowTicks();
         const bool wantMemoryRecoil = settings_.useMemoryRecoil;
+        if (wantMemoryRecoil != lastWantMemoryRecoil_) {
+            lastWantMemoryRecoil_ = wantMemoryRecoil;
+            logLine(std::string("diag memoire recoil=") + (wantMemoryRecoil ? "on" : "off"));
+        }
         auto doTrace = [&]() {
             int weaponId = 0;
             uint64_t spread = 0;
             int32_t clip = -1;
             const std::string trace = target_.recoilTrace(&weaponId, &spread, &clip, &recoilWeapon_);
             activeWeaponId_.store(weaponId, std::memory_order_relaxed);
- float camPitch = 0, camYaw = 0;
- // Meme sans motif resolu, la camera peut etre lisible : c'est tout ce qu'il faut pour
- // annuler la montee reelle du tir.
- cameraReady_ = wantMemoryRecoil && target_.controlRotation(&camPitch, &camYaw);
+            float camPitch = 0, camYaw = 0;
+            // Meme sans motif resolu, la camera peut etre lisible : c'est tout ce qu'il faut pour
+            // annuler la montee reelle du tir.
+            cameraReady_ = wantMemoryRecoil && target_.controlRotation(&camPitch, &camYaw);
             if (spread != 0) {
                 recoilSpread_ = spread;
                 recoilClipAmmo_ = clip;
@@ -80,6 +79,14 @@ void AimAssist::loop() {
                 logLine(buf);
                 lastLogAt_ = now;
             }
+            // Le stabilisateur compte les coups par la chute du chargeur : il lui faut la
+            // valeur fraiche a chaque lecture, pas au rythme lent du thread d'interface. Un
+            // changement d'arme envoie -1 : le chargeur de la nouvelle arme n'a rien a voir
+            // avec l'ancien, la difference serait comptee comme une rafale fantome.
+            const bool weaponChanged = recoilWeapon_ != lastPumpedWeapon_;
+            if (setRecoilClip)
+                setRecoilClip(weaponChanged ? -1 : recoilClipAmmo_.load(std::memory_order_relaxed));
+            lastPumpedWeapon_ = recoilWeapon_;
         };
         // Une ecriture ratee veut dire que les objets de motif ont ete reconstruits : le
         // pointeur en cache est mort et il faut le re-resoudre tout de suite.
@@ -94,24 +101,58 @@ void AimAssist::loop() {
         // etre reinjectee a ce moment precis. Le garde sur clip==0 supprimait l'ecriture la.
         // Le jeu reapplique son recul a chaque image : on coupe le motif a la source (il est relu
         // a chaque tir) et on arme la garde qui reinjecte la visee pendant toute la rafale.
+        // Recul a la source, independant de l'arme resolue : le modificateur de camera qui
+        // ajoute le kick a la POV est le meme pour tout le chargeur. Alpha = keep supprime
+        // exactement la part demandee, une fois, sans courir apres chaque image.
+        if (wantMemoryRecoil && settings_.memoryRecoilScale > 0) {
+            const float modKeep = 1.0f - (settings_.memoryRecoilScale / 100.0f);
+            const bool modOk = target_.setCameraModifierScale(modKeep);
+            if (modOk != lastModifierOk_) {
+                lastModifierOk_ = modOk;
+                char mbuf[160];
+                std::snprintf(mbuf, sizeof(mbuf), "diag modificateur recul=%s alpha=%.2f",
+                              modOk ? "coupe" : "indisponible", modKeep);
+                logLine(mbuf);
+            }
+        } else if (lastModifierOk_) {
+            // Desarmement : on rend au jeu son amplitude d'origine.
+            target_.setCameraModifierScale(1.0f);
+            lastModifierOk_ = false;
+        }
         if (wantMemoryRecoil && recoilWeapon_ != 0 && settings_.memoryRecoilScale > 0) {
             const float keep = 1.0f - (settings_.memoryRecoilScale / 100.0f);
+            // Patch visuel (secousse du canon, shake) : il ne coupe PAS le recul de visee.
+            // Il ne peut donc jamais faire taire la souris — seule la mesure en decide.
             const bool patched = target_.applyGunPlayRecoil(recoilWeapon_, keep);
-            sourcePatched_.store(patched, std::memory_order_relaxed);
+            if (patched != lastSourcePatched_) {
+                lastSourcePatched_ = patched;
+                char pbuf[160];
+                std::snprintf(pbuf, sizeof(pbuf),
+                              "diag gunplay etat=%s arme=0x%llX keep=%.0f%%",
+                              patched ? "applique" : "indisponible", static_cast<unsigned long long>(recoilWeapon_),
+                              keep * 100.0f);
+                logLine(pbuf);
+            }
+            if (setSourcePatched)
+                setSourcePatched(patched);
             recoilApplied_ = true;
-            // La garde ne double jamais la souris : elle ne sert qu'a la compensation partielle,
-            // et jamais a 100 % ou elle figerait le viseur au lieu de laisser viser.
-            setKickGuard(!patched && settings_.memoryRecoilScale < 100);
+            // La stabilisation surveille les tirs reels du jeu des que le recul memoire est
+            // demande — patche ou non : si le patch marche, la mesure reste a zero et la
+            // stabilisation n'envoie rien.
+            if (setKickGuard)
+                setKickGuard(true);
             if (!patched && now - recoilFailLogAt_ >= ticksOf(1000)) {
                 recoilFailLogAt_ = now;
-                logLine("recul memoire: motif indisponible, repli sur la rotation");
+                logLine("recul memoire: motif indisponible, repli sur la stabilisation");
             }
         } else {
-            setKickGuard(false);
+            if (setKickGuard)
+                setKickGuard(false);
             if (recoilApplied_) {
                 target_.restoreGunPlayRecoil();
                 recoilApplied_ = false;
-                sourcePatched_.store(false, std::memory_order_relaxed);
+                if (setSourcePatched)
+                    setSourcePatched(false);
             }
         }
         if (!settings_.useAim || disposed_ || suspend || !aiming()) {
@@ -271,11 +312,6 @@ void AimAssist::tickScreen() {
         my = my / len * cap;
     }
 
-    // Bruit proportionnel a la vitesse : une trajectoire parfaitement rectiligne est une signature.
-    const double jitter = settings_.jitter * 0.04;
-    mx += unitNoise() * jitter;
-    my += unitNoise() * jitter;
-
     input_.move(static_cast<int>(std::llround(mx)), static_cast<int>(std::llround(my)));
 
     // Le curseur Windows derive avec les deltas relatifs et se bloque contre un bord, ou tout
@@ -336,10 +372,6 @@ void AimAssist::tickMemory() {
         mx = mx / len * cap;
         my = my / len * cap;
     }
-
-    const double jitter = settings_.jitter * 0.04;
-    mx += unitNoise() * jitter;
-    my += unitNoise() * jitter;
 
     input_.move(static_cast<int>(std::llround(mx)), static_cast<int>(std::llround(my)));
 

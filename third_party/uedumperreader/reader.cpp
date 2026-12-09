@@ -29,6 +29,7 @@ namespace
 		unsigned long long bytesRead;
 		unsigned long long readerPid;
 		unsigned long long targetPid;
+		unsigned long long isWrite;
 		unsigned char buffer[0x100000];
 	};
 
@@ -52,12 +53,45 @@ namespace
 		unsigned long long copied = 0;
 		__try
 		{
-			std::memcpy(g_block->buffer, reinterpret_cast<const void*>(address), static_cast<size_t>(size));
+			if (g_block->isWrite)
+			{
+				std::memcpy(reinterpret_cast<void*>(address), g_block->buffer, static_cast<size_t>(size));
+			}
+			else
+			{
+				std::memcpy(g_block->buffer, reinterpret_cast<const void*>(address), static_cast<size_t>(size));
+			}
 			copied = size;
 		}
 		__except (EXCEPTION_EXECUTE_HANDLER)
 		{
 			copied = 0;
+		}
+
+		// Page en lecture seule (assets chargés du pak) : on la rend accessible le temps
+		// de l'ecriture, depuis le processus cible la ou WriteProcessMemory externe se fait
+		// jeter par l'anti-triche.
+		if (copied == 0 && g_block->isWrite && size > 0)
+		{
+			const unsigned long long pageStart = address & ~0xFFFull;
+			const unsigned long long pageEnd = (address + size + 0xFFF) & ~0xFFFull;
+			DWORD oldProtect = 0;
+			if (VirtualProtect(reinterpret_cast<void*>(pageStart),
+				static_cast<SIZE_T>(pageEnd - pageStart), PAGE_READWRITE, &oldProtect))
+			{
+				__try
+				{
+					std::memcpy(reinterpret_cast<void*>(address), g_block->buffer, static_cast<size_t>(size));
+					copied = size;
+				}
+				__except (EXCEPTION_EXECUTE_HANDLER)
+				{
+					copied = 0;
+				}
+				DWORD restored = 0;
+				VirtualProtect(reinterpret_cast<void*>(pageStart),
+					static_cast<SIZE_T>(pageEnd - pageStart), oldProtect, &restored);
+			}
 		}
 
 		g_block->bytesRead = copied;

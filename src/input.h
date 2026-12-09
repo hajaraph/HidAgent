@@ -45,8 +45,8 @@ public:
     virtual void leftUp() = 0;
 };
 
-// Interception seule : la seule qui ne fasse pas marquer les clics "injected". Renvoie nullptr
-// si le pilote ou la souris ne repond pas.
+// Souris systeme (SendInput) : rien a installer. Les clics portent la marque propre, ce qui
+// permet de les distinguer de ceux d'un autre outil.
 std::unique_ptr<InputBackend> createInput();
 
 // Proxy stable : le moteur et l'aim gardent une reference pendant que l'objet est remplace.

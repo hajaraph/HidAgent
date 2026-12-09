@@ -81,6 +81,17 @@ public:
     bool cameraPovRotation(float* pitch, float* yaw);
     bool setCameraPovRotation(float pitch, float yaw);
 
+    // Le recul de visee n'est pas dans la rotation de controle : il est ajoute par le
+    // modificateur de camera (UCameraModifier_CustomizedCameraShake). Son Alpha (0x40) module
+    // l'amplitude appliquee par le moteur : le mettre a 0 supprime le recul a la source, une
+    // fois, au lieu de mesurer et rattraper image par image. keep = 1 laisse l'original.
+    bool setCameraModifierScale(float keep);
+
+// Neutralise le motif de montee a la source (il est relu a chaque tir) et le restaure.
+// keep = fraction de recul conservee : 0 = aucun recul, 1 = recul d'origine.
+bool applyGunPlayRecoil(uint64_t weapon, float keep);
+void restoreGunPlayRecoil();
+
     // Rapport hop par hop : dit precisement quel maillon casse apres un patch.
     std::string diagnose();
 
@@ -102,15 +113,13 @@ public:
     bool findActorList(uint64_t& levelOffset, uint64_t& actorsOffset);
 
 private:
-// Neutralise le motif de montee a la source (il est relu a chaque tir) et le restaure.
-// keep = fraction de recul conservee : 0 = aucun recul, 1 = recul d'origine.
-bool applyGunPlayRecoil(uint64_t weapon, float keep);
-void restoreGunPlayRecoil();
     uint64_t world();
     uint64_t chain(uint64_t offset);
     uint64_t controller();
     uint64_t localPawn();
     int teamOf(uint64_t pawn);
+    // Neutralise (keep<1) ou restaure (keep=1) le motif de montee d'une config gunplay.
+    bool patchGunPlayCfg(uint64_t cfg, float keep);
 
     const Offsets& offsets_;
     Memory mem_;
@@ -125,7 +134,22 @@ void restoreGunPlayRecoil();
  // arme deja reduite ne doit pas capturer des valeurs deja modifiees comme originales.
  std::map<uint64_t, GunPatch> gunPatches_;
 
+ // Etat d'origine du modificateur de camera, rendu au desarmement pour ne pas laisser le jeu
+ // sans secousse apres la fermeture du panneau.
+ // AlphaInTime d'origine par modificateur, rendu au desarmement (meme pointeur = meme valeur).
+ std::map<uint64_t, float> modifierInTime_;
+ uint64_t modifierSaved_ = 0;
+ float modifierAlphaIn_ = 0;
+ float modifierAlphaOut_ = 0;
+ float modifierAlpha_ = 1;
+ // Pose throttle : Alpha n'a pas besoin d'etre reecrite a 60 Hz, mais elle doit l'etre apres
+ // un changement d'arme ou un EnableModifier du jeu.
+ float modifierWant_ = -1.0f;
+ int64_t modifierAt_ = 0;
+ bool modifierOk_ = false;
+
  uint64_t gWorldSlot_ = 0;
+    bool worldStatic_ = false; // repli : slot GWorld lu a l'RVA statique, sans signature
     int64_t lastAttachTry_ = 0;
     int64_t lastWorldScanTry_ = 0;
     std::string lastAttachError_;
